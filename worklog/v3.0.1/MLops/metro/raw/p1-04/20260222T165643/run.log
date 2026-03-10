@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-22T08:57:17Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643",
+  "candidate_count": 3,
+  "successful_count": 3,
+  "best_candidate": {
+    "candidate": "bilstm_ae",
+    "status": "ok",
+    "return_code": 0,
+    "best_valid_loss": 0.29583954427646114,
+    "valid_score_p95": 0.46280115544796063,
+    "valid_alert_count": 11,
+    "bidirectional": true,
+    "num_layers": 1,
+    "hidden_size": 64,
+    "latent_size": 16,
+    "run_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643/bilstm_ae"
+  }
+}

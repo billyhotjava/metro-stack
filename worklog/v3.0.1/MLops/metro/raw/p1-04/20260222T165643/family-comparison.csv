@@ -1,0 +1,4 @@
+candidate,status,return_code,best_valid_loss,valid_score_p95,valid_alert_count,bidirectional,num_layers,hidden_size,latent_size,run_dir
+lstm_ae_baseline,ok,0,0.2959850133436122,0.4624585464596756,11,False,1,64,16,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643/lstm_ae_baseline
+lstm_ae_stacked,ok,0,0.29593253349248283,0.46264326870441513,11,False,2,64,16,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643/lstm_ae_stacked
+bilstm_ae,ok,0,0.29583954427646114,0.46280115544796063,11,True,1,64,16,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643/bilstm_ae

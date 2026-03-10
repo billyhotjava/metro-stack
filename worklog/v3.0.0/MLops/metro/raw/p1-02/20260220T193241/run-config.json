@@ -1,0 +1,13 @@
+{
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "model_dir": "worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-02/20260220T193241",
+  "split": "valid",
+  "threshold": null,
+  "emit_interval_ms": 0,
+  "min_event_windows": 2,
+  "max_gap_windows": 1,
+  "severity_medium_ratio": 1.5,
+  "severity_high_ratio": 2.0,
+  "device": "cpu"
+}

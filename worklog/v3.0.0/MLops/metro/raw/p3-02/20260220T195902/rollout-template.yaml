@@ -1,0 +1,10 @@
+scenario: metro_predictive_ops
+defaults:
+  model_stage: prod
+  threshold_strategy: static_q0999
+  stream_connector: kafka
+  batch_engine: spark
+  stream_engine: flink
+resource_profile:
+  instance_cpu_cores: 2
+  instance_memory_gb: 4

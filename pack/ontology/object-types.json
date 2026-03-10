@@ -1,0 +1,13 @@
+[
+  {"typeId":"metro:line","displayName":"Metro Line","description":"A metro line or service corridor under operations scope."},
+  {"typeId":"metro:station","displayName":"Metro Station","description":"A metro station served by one or more lines."},
+  {"typeId":"metro:device","displayName":"Metro Device","description":"A monitored device such as PSD, escalator, traction, or signaling equipment."},
+  {"typeId":"metro:dataset-contract","displayName":"Dataset Contract","description":"The contract that defines inbound telemetry fields and quality checks."},
+  {"typeId":"metro:telemetry-window","displayName":"Telemetry Window","description":"A normalized multi-sensor window used for training or scoring."},
+  {"typeId":"metro:anomaly-event","displayName":"Anomaly Event","description":"A detected anomaly event with alerting and evidence metadata."},
+  {"typeId":"metro:threshold-policy","displayName":"Threshold Policy","description":"Threshold, hysteresis, and denoise policy applied to alerting."},
+  {"typeId":"metro:drift-signal","displayName":"Drift Signal","description":"A signal showing population drift, concept drift, or model decay."},
+  {"typeId":"metro:model-version","displayName":"Model Version","description":"A versioned model artifact produced by metro training or retraining."},
+  {"typeId":"metro:ops-ticket","displayName":"Ops Ticket","description":"An operations ticket or feedback item linked to alert outcomes."},
+  {"typeId":"metro:acceptance-gate","displayName":"Acceptance Gate","description":"An acceptance checklist and gate result for rollout decisions."}
+]

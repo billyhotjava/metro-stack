@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-02-22T10:01:19Z",
+  "registry_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-04/20260222T180111/model-registry.json",
+  "model_count": 2,
+  "audit_count": 7,
+  "canary_pass": true,
+  "prod_version": "metro-lstm-ae-v2-retrain",
+  "rollback_verify": true
+}

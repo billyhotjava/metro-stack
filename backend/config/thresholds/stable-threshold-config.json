@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-02-21T07:29:32Z",
+  "source": "runtime/artifacts/p3-06/20260221T152925/rolling-best-config.json",
+  "threshold": 2.8278408691599988,
+  "threshold_quantile": 0.99,
+  "min_event_windows": 2,
+  "max_gap_windows": 0
+}

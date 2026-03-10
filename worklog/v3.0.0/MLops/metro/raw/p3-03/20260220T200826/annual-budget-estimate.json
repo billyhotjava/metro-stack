@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-02-20T12:08:26Z",
+  "capacity_basis": "line_peak_concurrency",
+  "worst_pressure_multiplier": 5.0,
+  "monthly_compute_cost": 378.0,
+  "monthly_platform_overhead": 700.0,
+  "annual_budget_estimate": 12936.0,
+  "currency": "USD"
+}

@@ -1,0 +1,221 @@
+# ============================================================================
+# PostgreSQL ConfigMap - Initialization Scripts
+# ============================================================================
+# Apply: kubectl apply -f namespace-config.yaml -n dts-data
+# ============================================================================
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgresql-init
+  namespace: dts-data
+data:
+  01-extensions.sql: |
+    -- Enable required extensions
+    CREATE EXTENSION IF NOT EXISTS pg_trgm;
+    CREATE EXTENSION IF NOT EXISTS btree_gin;
+    CREATE EXTENSION IF NOT EXISTS btree_gist;
+    CREATE EXTENSION IF NOT EXISTS vector;   -- pgvector
+    CREATE EXTENSION IF NOT EXISTS age;      -- Apache AGE graph
+
+    -- Load AGE
+    SET search_path = ag_catalog, "$user", public;
+
+  02-schemas.sql: |
+    -- Platform schemas
+    CREATE SCHEMA IF NOT EXISTS platform;
+    CREATE SCHEMA IF NOT EXISTS ai;
+    CREATE SCHEMA IF NOT EXISTS governance;
+    CREATE SCHEMA IF NOT EXISTS graph;
+
+  03-ai-tables.sql: |
+    -- AI service tables
+    SET search_path TO ai, public;
+
+    -- LLM provider configuration
+    CREATE TABLE IF NOT EXISTS ai.llm_providers (
+        id BIGSERIAL PRIMARY KEY,
+        name VARCHAR(100) NOT NULL UNIQUE,
+        provider_type VARCHAR(50) NOT NULL,  -- openai, azure, anthropic, local
+        base_url VARCHAR(500) NOT NULL,
+        api_key_encrypted TEXT,
+        default_model VARCHAR(200),
+        config JSONB DEFAULT '{}',
+        is_active BOOLEAN DEFAULT true,
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    -- Prompt templates
+    CREATE TABLE IF NOT EXISTS ai.prompt_templates (
+        id BIGSERIAL PRIMARY KEY,
+        name VARCHAR(200) NOT NULL,
+        category VARCHAR(100) NOT NULL,      -- rag, diagnosis, summary, extraction
+        template TEXT NOT NULL,
+        variables JSONB DEFAULT '[]',
+        version INTEGER DEFAULT 1,
+        is_active BOOLEAN DEFAULT true,
+        created_by VARCHAR(100),
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        updated_at TIMESTAMPTZ DEFAULT NOW(),
+        UNIQUE(name, version)
+    );
+
+    -- AI asset registry
+    CREATE TABLE IF NOT EXISTS ai.assets (
+        id BIGSERIAL PRIMARY KEY,
+        name VARCHAR(300) NOT NULL,
+        asset_type VARCHAR(50) NOT NULL,     -- model, dataset, prompt, pipeline
+        description TEXT,
+        metadata JSONB DEFAULT '{}',
+        storage_path VARCHAR(1000),
+        version VARCHAR(50),
+        status VARCHAR(30) DEFAULT 'active',
+        tags TEXT[],
+        created_by VARCHAR(100),
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    -- Model registry
+    CREATE TABLE IF NOT EXISTS ai.model_registry (
+        id BIGSERIAL PRIMARY KEY,
+        name VARCHAR(200) NOT NULL,
+        model_type VARCHAR(50) NOT NULL,     -- embedding, llm, classifier, detector
+        framework VARCHAR(50),               -- pytorch, onnx, tensorrt
+        version VARCHAR(50) NOT NULL,
+        artifact_path VARCHAR(1000),
+        metrics JSONB DEFAULT '{}',
+        parameters JSONB DEFAULT '{}',
+        status VARCHAR(30) DEFAULT 'staging', -- staging, production, archived
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        updated_at TIMESTAMPTZ DEFAULT NOW(),
+        UNIQUE(name, version)
+    );
+
+    -- Vector store configuration
+    CREATE TABLE IF NOT EXISTS ai.vector_store_config (
+        id BIGSERIAL PRIMARY KEY,
+        store_name VARCHAR(100) NOT NULL UNIQUE,
+        backend VARCHAR(50) DEFAULT 'pgvector', -- pgvector, milvus, qdrant
+        connection_config JSONB NOT NULL,
+        collection_name VARCHAR(200),
+        dimension INTEGER DEFAULT 1024,
+        distance_metric VARCHAR(20) DEFAULT 'cosine',
+        is_active BOOLEAN DEFAULT true,
+        created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    -- Insert default pgvector store
+    INSERT INTO ai.vector_store_config (store_name, backend, connection_config, collection_name)
+    VALUES ('default', 'pgvector', '{"host": "localhost", "port": 5432, "dbname": "dts_aistack"}',
+            'document_embeddings')
+    ON CONFLICT (store_name) DO NOTHING;
+
+  04-vector-tables.sql: |
+    -- Vector storage tables (pgvector)
+    SET search_path TO ai, public;
+
+    -- Document embeddings
+    CREATE TABLE IF NOT EXISTS ai.document_embeddings (
+        id BIGSERIAL PRIMARY KEY,
+        doc_id VARCHAR(200) NOT NULL,
+        chunk_index INTEGER NOT NULL,
+        content TEXT NOT NULL,
+        embedding vector(1024),
+        metadata JSONB DEFAULT '{}',
+        source VARCHAR(500),
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        UNIQUE(doc_id, chunk_index)
+    );
+
+    -- HNSW index for fast ANN search
+    CREATE INDEX IF NOT EXISTS idx_doc_embeddings_hnsw
+        ON ai.document_embeddings
+        USING hnsw (embedding vector_cosine_ops)
+        WITH (m = 16, ef_construction = 200);
+
+    -- GIN index for metadata filtering
+    CREATE INDEX IF NOT EXISTS idx_doc_embeddings_metadata
+        ON ai.document_embeddings USING gin (metadata);
+
+    -- Full-text search index
+    CREATE INDEX IF NOT EXISTS idx_doc_embeddings_content
+        ON ai.document_embeddings USING gin (to_tsvector('english', content));
+
+  05-graph-init.sql: |
+    -- Apache AGE graph initialization
+    LOAD 'age';
+    SET search_path = ag_catalog, "$user", public;
+
+    -- Create knowledge graph
+    SELECT create_graph('knowledge_graph');
+
+    -- Create device topology graph
+    SELECT create_graph('device_topology');
+
+  06-governance-tables.sql: |
+    -- Governance tables
+    SET search_path TO governance, public;
+
+    -- Data quality rules
+    CREATE TABLE IF NOT EXISTS governance.quality_rules (
+        id BIGSERIAL PRIMARY KEY,
+        rule_name VARCHAR(200) NOT NULL,
+        target_table VARCHAR(300) NOT NULL,
+        rule_type VARCHAR(50) NOT NULL,      -- not_null, unique, range, pattern, custom
+        rule_expression TEXT NOT NULL,
+        severity VARCHAR(20) DEFAULT 'warning', -- info, warning, error
+        is_active BOOLEAN DEFAULT true,
+        created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    -- Data lineage tracking
+    CREATE TABLE IF NOT EXISTS governance.lineage (
+        id BIGSERIAL PRIMARY KEY,
+        source_type VARCHAR(50) NOT NULL,
+        source_name VARCHAR(300) NOT NULL,
+        target_type VARCHAR(50) NOT NULL,
+        target_name VARCHAR(300) NOT NULL,
+        transform_type VARCHAR(50),
+        transform_detail JSONB DEFAULT '{}',
+        job_id VARCHAR(200),
+        created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+  postgresql.conf.extra: |
+    # Performance tuning
+    shared_buffers = '2GB'
+    effective_cache_size = '6GB'
+    work_mem = '64MB'
+    maintenance_work_mem = '512MB'
+    wal_buffers = '64MB'
+
+    # Write performance
+    checkpoint_completion_target = 0.9
+    wal_level = 'replica'
+    max_wal_size = '4GB'
+    min_wal_size = '1GB'
+
+    # Query planner
+    random_page_cost = 1.1
+    effective_io_concurrency = 200
+    default_statistics_target = 100
+
+    # Connections
+    max_connections = 200
+
+    # Parallel queries
+    max_parallel_workers_per_gather = 4
+    max_parallel_workers = 8
+    max_worker_processes = 12
+
+    # AGE
+    shared_preload_libraries = 'age'
+
+    # Logging
+    log_min_duration_statement = 1000
+    log_checkpoints = on
+    log_connections = on
+    log_disconnections = on
+    log_lock_waits = on

@@ -1,0 +1,17 @@
+{
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T165903/trial-01/train",
+  "epochs": 3,
+  "batch_size": 64,
+  "hidden_size": 32,
+  "latent_size": 8,
+  "num_layers": 1,
+  "bidirectional": false,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "grad_clip": 1.0,
+  "patience": 2,
+  "threshold_quantile": 0.995,
+  "seed": 20260221,
+  "device": "cpu"
+}

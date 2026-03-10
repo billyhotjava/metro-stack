@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-02-22T08:52:51Z",
+  "rows": [
+    {
+      "strategy_id": "static",
+      "threshold_mean": 7.5438814808,
+      "raw_alert_window_count": 4,
+      "alert_window_count": 6,
+      "alert_ratio": 0.009772,
+      "event_count": 1,
+      "objective": 0.704859,
+      "weak_f1": 0.705882,
+      "weak_precision": 1.0,
+      "weak_recall": 0.545455
+    },
+    {
+      "strategy_id": "pot",
+      "threshold_mean": 3.936498301,
+      "raw_alert_window_count": 6,
+      "alert_window_count": 6,
+      "alert_ratio": 0.009772,
+      "event_count": 1,
+      "objective": 0.704859,
+      "weak_f1": 0.705882,
+      "weak_precision": 1.0,
+      "weak_recall": 0.545455
+    },
+    {
+      "strategy_id": "ewma",
+      "threshold_mean": 0.9508130103,
+      "raw_alert_window_count": 0,
+      "alert_window_count": 0,
+      "alert_ratio": 0.0,
+      "event_count": 0,
+      "objective": -0.002,
+      "weak_f1": 0.0,
+      "weak_precision": 0.0,
+      "weak_recall": 0.0
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-02-22T11:46:40Z",
+  "rows": [
+    {
+      "trial_id": "trial-01",
+      "status": "ok",
+      "hidden_size": 32,
+      "latent_size": 8,
+      "num_layers": 1,
+      "bidirectional": false,
+      "lr": 0.001,
+      "proxy_accuracy": 1.0,
+      "proxy_f1": 1.0,
+      "target_gap": 0.323,
+      "objective": 0.8385,
+      "labeled_window_count": 379,
+      "train_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-01/train",
+      "score_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-01/score"
+    },
+    {
+      "trial_id": "trial-02",
+      "status": "ok",
+      "hidden_size": 32,
+      "latent_size": 8,
+      "num_layers": 1,
+      "bidirectional": false,
+      "lr": 0.0005,
+      "proxy_accuracy": 1.0,
+      "proxy_f1": 1.0,
+      "target_gap": 0.323,
+      "objective": 0.8385,
+      "labeled_window_count": 379,
+      "train_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-02/train",
+      "score_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-02/score"
+    },
+    {
+      "trial_id": "trial-03",
+      "status": "ok",
+      "hidden_size": 32,
+      "latent_size": 8,
+      "num_layers": 1,
+      "bidirectional": true,
+      "lr": 0.001,
+      "proxy_accuracy": 1.0,
+      "proxy_f1": 1.0,
+      "target_gap": 0.323,
+      "objective": 0.8385,
+      "labeled_window_count": 379,
+      "train_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-03/train",
+      "score_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-03/score"
+    },
+    {
+      "trial_id": "trial-04",
+      "status": "ok",
+      "hidden_size": 32,
+      "latent_size": 8,
+      "num_layers": 1,
+      "bidirectional": true,
+      "lr": 0.0005,
+      "proxy_accuracy": 1.0,
+      "proxy_f1": 1.0,
+      "target_gap": 0.323,
+      "objective": 0.8385,
+      "labeled_window_count": 379,
+      "train_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-04/train",
+      "score_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-04/score"
+    }
+  ]
+}

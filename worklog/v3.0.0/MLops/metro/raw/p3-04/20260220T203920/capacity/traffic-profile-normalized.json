@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-02-20T12:39:24Z",
+  "traffic_profile_source": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p3-04/20260220T203920/traffic-profile-real.json",
+  "line_count": 1,
+  "lines": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "base_wps": 1.0,
+      "peak_multiplier": 3.0,
+      "resource_tier": "standard",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708"
+    }
+  ]
+}

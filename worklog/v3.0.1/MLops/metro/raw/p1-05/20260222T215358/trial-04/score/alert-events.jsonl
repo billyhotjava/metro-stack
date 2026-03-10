@@ -1,0 +1,2 @@
+{"event_id": 1, "start_window_id": 2581, "end_window_id": 2585, "start_idx": 51620, "end_idx": 51819, "start_time": "2025-07-08T14:26:04", "end_time": "2025-07-08T14:29:23", "window_count": 5, "max_score": 3.103917360305786, "mean_score": 3.07745246887207, "severity": "low"}
+{"event_id": 2, "start_window_id": 3008, "end_window_id": 3013, "start_idx": 60160, "end_idx": 60379, "start_time": "2025-07-08T16:48:24", "end_time": "2025-07-08T16:52:03", "window_count": 6, "max_score": 7.573059558868408, "mean_score": 7.5421450932820635, "severity": "high"}

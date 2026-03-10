@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-02-20T12:08:26Z",
+  "traffic_profile_source": "/opt/prod/dts-aistack/source/mlops/metro/data/test/rollout/traffic-profile-metro-demo.json",
+  "line_count": 3,
+  "lines": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "base_wps": 250.0,
+      "peak_multiplier": 6.0,
+      "resource_tier": "standard",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708"
+    },
+    {
+      "line_id": "shl10",
+      "line_name": "metro-shl10",
+      "base_wps": 300.0,
+      "peak_multiplier": 8.0,
+      "resource_tier": "standard-plus",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708"
+    },
+    {
+      "line_id": "shl11",
+      "line_name": "metro-shl11",
+      "base_wps": 180.0,
+      "peak_multiplier": 5.0,
+      "resource_tier": "standard",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708"
+    }
+  ]
+}

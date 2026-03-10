@@ -1,0 +1,18 @@
+{
+  "events": {
+    "1": {
+      "status": "ticketed",
+      "confirmed_at": "2026-02-22T10:05:41Z",
+      "ticket_id": "dts-ticket-1-100541",
+      "ticketed_at": "2026-02-22T10:05:41Z"
+    }
+  },
+  "tickets": [
+    {
+      "timestamp": "2026-02-22T10:05:41Z",
+      "event_id": 1,
+      "ticket_id": "dts-ticket-1-100541",
+      "ticket_system": "dts-ticket"
+    }
+  ]
+}

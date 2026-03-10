@@ -1,0 +1,58 @@
+# ============================================================================
+# Longhorn Helm Values
+# ============================================================================
+# Install: helm install longhorn longhorn/longhorn -n longhorn-system
+#          --create-namespace -f longhorn-values.yaml
+# ============================================================================
+
+defaultSettings:
+  # Default data path
+  defaultDataPath: /longhorn
+
+  # Default replica count
+  defaultReplicaCount: 2
+
+  # Storage over provisioning percentage
+  storageOverProvisioningPercentage: 200
+
+  # Storage minimal available percentage
+  storageMinimalAvailablePercentage: 15
+
+  # Auto salvage
+  autoSalvage: true
+
+  # Auto delete workload pod on volume detach
+  autoDeletePodWhenVolumeDetachedUnexpectedly: true
+
+  # Guaranteed instance manager CPU
+  guaranteedInstanceManagerCPU: 12
+
+  # Node drain policy
+  nodeDrainPolicy: block-if-contains-last-replica
+
+  # Backup target (MinIO)
+  backupTarget: s3://longhorn-backup@us-east-1/
+  backupTargetCredentialSecret: longhorn-backup-secret
+
+  # Recurring backup schedule
+  recurringSuccessfulJobsHistoryLimit: 1
+  recurringFailedJobsHistoryLimit: 1
+
+persistence:
+  defaultClass: true
+  defaultClassReplicaCount: 2
+  defaultFsType: ext4
+
+ingress:
+  enabled: false
+
+longhornUI:
+  replicas: 1
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi

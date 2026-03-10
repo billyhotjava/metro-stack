@@ -1,0 +1,10 @@
+[
+  {"typeId":"metro:line-has-station","displayName":"Line Has Station","sourceType":"metro:line","targetType":"metro:station"},
+  {"typeId":"metro:station-has-device","displayName":"Station Has Device","sourceType":"metro:station","targetType":"metro:device"},
+  {"typeId":"metro:device-produces-window","displayName":"Device Produces Window","sourceType":"metro:device","targetType":"metro:telemetry-window"},
+  {"typeId":"metro:device-emits-event","displayName":"Device Emits Event","sourceType":"metro:device","targetType":"metro:anomaly-event"},
+  {"typeId":"metro:model-scores-event","displayName":"Model Scores Event","sourceType":"metro:model-version","targetType":"metro:anomaly-event"},
+  {"typeId":"metro:policy-governs-model","displayName":"Policy Governs Model","sourceType":"metro:threshold-policy","targetType":"metro:model-version"},
+  {"typeId":"metro:ticket-tracks-event","displayName":"Ticket Tracks Event","sourceType":"metro:ops-ticket","targetType":"metro:anomaly-event"},
+  {"typeId":"metro:gate-accepts-model","displayName":"Gate Accepts Model","sourceType":"metro:acceptance-gate","targetType":"metro:model-version"}
+]

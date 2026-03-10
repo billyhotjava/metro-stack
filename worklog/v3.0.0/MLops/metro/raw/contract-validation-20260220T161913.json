@@ -1,0 +1,291 @@
+{
+  "data_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+  "file_count": 6,
+  "error_count": 0,
+  "warning_count": 0,
+  "ok": true,
+  "files": [
+    {
+      "file": "info_shl9_2025070800-03.xls",
+      "size_mb": 71.53,
+      "sheets": [
+        "general",
+        "traffic_source"
+      ],
+      "errors": [],
+      "warnings": [],
+      "general_rows": 14071,
+      "general_cols": 99,
+      "general_features": 98,
+      "general_time_points": 14069,
+      "general_time_min": "2025-07-08T00:00:02",
+      "general_time_max": "2025-07-08T04:00:12",
+      "general_prefix_top": [
+        [
+          "tcp",
+          44
+        ],
+        [
+          "udp",
+          31
+        ],
+        [
+          "icmp",
+          7
+        ],
+        [
+          "ipv6",
+          4
+        ],
+        [
+          "llc",
+          2
+        ],
+        [
+          "ipx",
+          2
+        ]
+      ],
+      "traffic_rows": 14070,
+      "traffic_cols": 256,
+      "traffic_time_points": 14070,
+      "traffic_time_min": "2025-07-08T00:00:02",
+      "traffic_time_max": "2025-07-08T04:00:12"
+    },
+    {
+      "file": "info_shl9_2025070804-08.xls",
+      "size_mb": 192.11,
+      "sheets": [
+        "general",
+        "traffic_source"
+      ],
+      "errors": [],
+      "warnings": [],
+      "general_rows": 17995,
+      "general_cols": 101,
+      "general_features": 100,
+      "general_time_points": 17993,
+      "general_time_min": "2025-07-08T04:00:13",
+      "general_time_max": "2025-07-08T09:00:05",
+      "general_prefix_top": [
+        [
+          "tcp",
+          45
+        ],
+        [
+          "udp",
+          34
+        ],
+        [
+          "icmp",
+          5
+        ],
+        [
+          "ipv6",
+          4
+        ],
+        [
+          "llc",
+          2
+        ],
+        [
+          "ipx",
+          2
+        ]
+      ],
+      "traffic_rows": 17994,
+      "traffic_cols": 256,
+      "traffic_time_points": 17994,
+      "traffic_time_min": "2025-07-08T04:00:12",
+      "traffic_time_max": "2025-07-08T09:00:05"
+    },
+    {
+      "file": "info_shl9_2025070809-12.xls",
+      "size_mb": 70.65,
+      "sheets": [
+        "general",
+        "traffic_source"
+      ],
+      "errors": [],
+      "warnings": [],
+      "general_rows": 14409,
+      "general_cols": 78,
+      "general_features": 77,
+      "general_time_points": 14407,
+      "general_time_min": "2025-07-08T09:00:06",
+      "general_time_max": "2025-07-08T13:00:12",
+      "general_prefix_top": [
+        [
+          "udp",
+          28
+        ],
+        [
+          "tcp",
+          28
+        ],
+        [
+          "icmp",
+          6
+        ],
+        [
+          "ipv6",
+          3
+        ],
+        [
+          "llc",
+          2
+        ],
+        [
+          "ipx",
+          2
+        ]
+      ],
+      "traffic_rows": 14408,
+      "traffic_cols": 256,
+      "traffic_time_points": 14408,
+      "traffic_time_min": "2025-07-08T09:00:05",
+      "traffic_time_max": "2025-07-08T13:00:12"
+    },
+    {
+      "file": "info_shl9_2025070813-15.xls",
+      "size_mb": 52.5,
+      "sheets": [
+        "general",
+        "traffic_source"
+      ],
+      "errors": [],
+      "warnings": [],
+      "general_rows": 10796,
+      "general_cols": 79,
+      "general_features": 78,
+      "general_time_points": 10794,
+      "general_time_min": "2025-07-08T13:00:13",
+      "general_time_max": "2025-07-08T16:00:06",
+      "general_prefix_top": [
+        [
+          "udp",
+          31
+        ],
+        [
+          "tcp",
+          25
+        ],
+        [
+          "icmp",
+          7
+        ],
+        [
+          "ipv6",
+          3
+        ],
+        [
+          "llc",
+          2
+        ],
+        [
+          "ipx",
+          2
+        ]
+      ],
+      "traffic_rows": 10795,
+      "traffic_cols": 256,
+      "traffic_time_points": 10795,
+      "traffic_time_min": "2025-07-08T13:00:12",
+      "traffic_time_max": "2025-07-08T16:00:06"
+    },
+    {
+      "file": "info_shl9_2025070816.xls",
+      "size_mb": 17.71,
+      "sheets": [
+        "general",
+        "traffic_source"
+      ],
+      "errors": [],
+      "warnings": [],
+      "general_rows": 3599,
+      "general_cols": 57,
+      "general_features": 56,
+      "general_time_points": 3597,
+      "general_time_min": "2025-07-08T16:00:07",
+      "general_time_max": "2025-07-08T17:00:03",
+      "general_prefix_top": [
+        [
+          "tcp",
+          18
+        ],
+        [
+          "udp",
+          17
+        ],
+        [
+          "icmp",
+          7
+        ],
+        [
+          "ipv6",
+          3
+        ],
+        [
+          "llc",
+          2
+        ],
+        [
+          "all",
+          1
+        ]
+      ],
+      "traffic_rows": 3598,
+      "traffic_cols": 256,
+      "traffic_time_points": 3598,
+      "traffic_time_min": "2025-07-08T16:00:06",
+      "traffic_time_max": "2025-07-08T17:00:03"
+    },
+    {
+      "file": "info_shl9_2025070817.xls",
+      "size_mb": 3.26,
+      "sheets": [
+        "general",
+        "traffic_source"
+      ],
+      "errors": [],
+      "warnings": [],
+      "general_rows": 617,
+      "general_cols": 46,
+      "general_features": 45,
+      "general_time_points": 615,
+      "general_time_min": "2025-07-08T17:00:04",
+      "general_time_max": "2025-07-08T17:10:18",
+      "general_prefix_top": [
+        [
+          "tcp",
+          15
+        ],
+        [
+          "udp",
+          13
+        ],
+        [
+          "icmp",
+          4
+        ],
+        [
+          "ipv6",
+          3
+        ],
+        [
+          "llc",
+          2
+        ],
+        [
+          "all",
+          1
+        ]
+      ],
+      "traffic_rows": 616,
+      "traffic_cols": 256,
+      "traffic_time_points": 616,
+      "traffic_time_min": "2025-07-08T17:00:03",
+      "traffic_time_max": "2025-07-08T17:10:18"
+    }
+  ]
+}

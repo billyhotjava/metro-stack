@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-02-22T10:02:14Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "model_dir": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain",
+  "events_csv": "worklog/v3.0.1/MLops/metro/raw/p1-03/20260222T165416/denoised-events.csv",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-01/20260222T180212",
+  "event_count": 1,
+  "topk": 5,
+  "root_cause_group_counts": {
+    "tcp": 1
+  }
+}

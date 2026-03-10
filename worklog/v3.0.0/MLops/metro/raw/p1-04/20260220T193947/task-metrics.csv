@@ -1,0 +1,11 @@
+task,status,attempts,duration_sec,error_class,log_file,requestId,executionId,modelVersion
+spark_build,success,1,25.777567,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark_build.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T185402
+train_candidate,success,1,7.647458,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/train_candidate.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T193947
+registry_init,success,1,0.040686,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry_init.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T185402
+registry_register_v1,success,1,0.046662,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry_register_v1.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T185402
+registry_promote_v1_prod,success,1,0.039418,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry_promote_v1_prod.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T185402
+registry_register_v2,success,1,0.041119,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry_register_v2.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T193947
+registry_promote_v2_prod,success,1,0.036011,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry_promote_v2_prod.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T193947
+stream_score_prod,success,1,4.472554,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/stream_score_prod.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T193947
+registry_rollback_v1,success,1,0.037596,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry_rollback_v1.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T185402
+stream_score_rollback,success,1,4.573260,,/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/stream_score_rollback.log,req-1145694e95,20260220T193947,metro-lstm-ae-20260220T185402

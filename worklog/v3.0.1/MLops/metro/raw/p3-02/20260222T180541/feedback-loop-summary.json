@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-02-22T10:05:41Z",
+  "event_id_operated": 1,
+  "ops_event_total": 1,
+  "ops_status_counts": {
+    "open": 0,
+    "confirmed": 0,
+    "ticketed": 1
+  },
+  "ticket_actions_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/ticket-actions.jsonl",
+  "feedback_label_stats": {
+    "positive": 11,
+    "negative": 368,
+    "unknown": 235
+  },
+  "feedback_event_count": 1,
+  "closed_loop_effective": true
+}

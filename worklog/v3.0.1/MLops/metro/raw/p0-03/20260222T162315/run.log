@@ -1,0 +1,80 @@
+epoch=1 train_loss=0.372992 valid_loss=0.299009
+epoch=2 train_loss=0.359645 valid_loss=0.296513
+epoch=3 train_loss=0.358853 valid_loss=0.296083
+epoch=4 train_loss=0.358663 valid_loss=0.295985
+epoch=5 train_loss=0.358594 valid_loss=0.295978
+epoch=6 train_loss=0.358526 valid_loss=0.295850
+epoch=7 train_loss=0.358473 valid_loss=0.295784
+epoch=8 train_loss=0.358397 valid_loss=0.295599
+{
+  "timestamp": "2026-02-22T08:23:33Z",
+  "run_id": "train-20260222T082333Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+  "dataset_config_hash": "9ddb77a249dd388d",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+  "device": "cpu",
+  "seed": 20260220,
+  "epochs_config": 8,
+  "batch_size": 64,
+  "hidden_size": 64,
+  "latent_size": 16,
+  "num_layers": 1,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "grad_clip": 1.0,
+  "patience": 3,
+  "threshold_quantile": 0.995,
+  "threshold": 3.0262163174152383,
+  "feature_count": 145,
+  "train_windows": 2454,
+  "valid_windows": 614,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.37299229975823184,
+      "valid_loss": 0.2990091771178603
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.359644843099947,
+      "valid_loss": 0.29651307865540444
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.35885325171350946,
+      "valid_loss": 0.29608306419771735
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3586633753854274,
+      "valid_loss": 0.2959850133436122
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.35859409836898903,
+      "valid_loss": 0.2959782752520875
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.358525808059596,
+      "valid_loss": 0.2958496838128528
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.35847302197729947,
+      "valid_loss": 0.29578364778807575
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3583970438103027,
+      "valid_loss": 0.29559892755766254
+    }
+  ],
+  "best_valid_loss": 0.29559892755766254,
+  "train_score_mean": 0.3583144909370548,
+  "train_score_p95": 1.2460522532463065,
+  "valid_score_mean": 0.2955989162725812,
+  "valid_score_p95": 0.4608232244849213,
+  "valid_alert_count": 11
+}

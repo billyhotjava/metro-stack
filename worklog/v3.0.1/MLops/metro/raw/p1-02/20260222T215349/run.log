@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-02-22T13:53:50Z",
+  "scoring_dir": "worklog/v3.0.1/MLops/metro/raw/p0-04/20260222T194539",
+  "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+  "model_run_id": "train-20260222T100020Z",
+  "strategy_count": 3,
+  "selected_strategy": "static",
+  "selected_objective": 0.7048591986970684,
+  "weak_label_source": "worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/feedback-labels/weak-labels-window.csv",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-02/20260222T215349"
+}

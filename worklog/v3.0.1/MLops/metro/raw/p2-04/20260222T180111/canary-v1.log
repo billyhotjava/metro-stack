@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-02-22T10:01:15Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "model_dir": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-04/20260222T180111/canary-v1",
+  "split": "valid",
+  "window_count": 614,
+  "alert_window_count": 11,
+  "event_count": 2,
+  "threshold": 3.0262163174152383,
+  "threshold_config_file": "",
+  "threshold_version": "static_quantile_q995_from_training",
+  "threshold_versions_observed": [
+    "static_quantile_q995_from_training"
+  ],
+  "threshold_update_count": 0,
+  "emit_interval_ms": 0,
+  "latency_mean_ms": 0.5591777519244058,
+  "latency_p95_ms": 0.6893898593261838,
+  "latency_max_ms": 3.0847640009596944,
+  "sla_target_ms": 60000,
+  "sla_p95_pass": true
+}

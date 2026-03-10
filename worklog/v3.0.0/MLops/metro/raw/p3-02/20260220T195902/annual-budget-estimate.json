@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-02-20T11:59:03Z",
+  "worst_case_multiplier": 5.0,
+  "monthly_compute_cost": 42.0,
+  "monthly_platform_overhead": 500.0,
+  "annual_budget_estimate": 6504.0,
+  "currency": "USD"
+}

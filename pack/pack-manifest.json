@@ -1,0 +1,118 @@
+{
+  "id": "metro-pack",
+  "name": "Metro AppPack",
+  "version": "3.0.1",
+  "minPlatformVersion": "2.5.0",
+  "vendor": "Yuzhi Tech",
+  "description": "Metro industry AppPack for anomaly detection, model governance, and operational decision workflows.",
+  "skills": [
+    {
+      "id": "metro-contract-validate",
+      "displayName": "Metro Contract Validate",
+      "description": "Validate metro telemetry contracts and baseline quality.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:dataset-contract", "metro:line"]
+    },
+    {
+      "id": "metro-dataset-build",
+      "displayName": "Metro Dataset Build",
+      "description": "Build training datasets and normalized telemetry windows.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:telemetry-window", "metro:device"]
+    },
+    {
+      "id": "metro-model-train",
+      "displayName": "Metro Model Train",
+      "description": "Train anomaly detection models for metro devices.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:model-version", "metro:device"]
+    },
+    {
+      "id": "metro-alert-score",
+      "displayName": "Metro Alert Score",
+      "description": "Score anomalies and generate alert evidence.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:anomaly-event", "metro:model-version"]
+    },
+    {
+      "id": "metro-threshold-tune",
+      "displayName": "Metro Threshold Tune",
+      "description": "Tune threshold policies and denoise strategies.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:threshold-policy", "metro:anomaly-event"]
+    },
+    {
+      "id": "metro-drift-retrain",
+      "displayName": "Metro Drift Retrain",
+      "description": "Detect drift and produce retrained model candidates.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:drift-signal", "metro:model-version"]
+    },
+    {
+      "id": "metro-root-cause-explain",
+      "displayName": "Metro Root Cause Explain",
+      "description": "Explain anomaly events and supporting evidence.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:anomaly-event", "metro:device"]
+    },
+    {
+      "id": "metro-ops-feedback-loop",
+      "displayName": "Metro Ops Feedback Loop",
+      "description": "Ingest operations feedback into model and threshold assets.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:ops-ticket", "metro:anomaly-event"]
+    },
+    {
+      "id": "metro-rollout-capacity",
+      "displayName": "Metro Rollout Capacity",
+      "description": "Evaluate rollout readiness, capacity, and budget signals.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:line", "metro:model-version"]
+    },
+    {
+      "id": "metro-acceptance-gate",
+      "displayName": "Metro Acceptance Gate",
+      "description": "Run acceptance checks before production rollout.",
+      "toolType": "rpc",
+      "endpoint": "http://metro-pack-backend:8080/api/skill/execute",
+      "timeoutSeconds": 15,
+      "objectTypes": ["metro:acceptance-gate", "metro:model-version"]
+    }
+  ],
+  "ontology": {
+    "objectTypes": "ontology/object-types.json",
+    "linkTypes": "ontology/link-types.json",
+    "actionTypes": "ontology/action-types.json"
+  },
+  "menus": "config/menus.json",
+  "frontend": {
+    "remoteEntryUrl": "http://metro-pack-frontend/remoteEntry.js",
+    "scope": "metroPack",
+    "exposedModules": [
+      {
+        "name": "PackDashboard",
+        "routePath": "/expert/metro/dashboard",
+        "menuLabel": "Metro Dashboard"
+      }
+    ],
+    "sharedDeps": ["react", "react-dom", "antd"]
+  }
+}

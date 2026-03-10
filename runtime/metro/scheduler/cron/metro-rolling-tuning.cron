@@ -1,0 +1,5 @@
+# Metro rolling no-label tuning (hourly)
+# Install example: crontab -e
+# 15 * * * * cd /opt/metro-pack && METRO_PACK_ROOT=/opt/metro-pack AUTO_APPLY=1 LOOKBACK_RUNS=24 bash backend/scripts/run-p3-07-rolling-tuning-schedule.sh >> runtime/artifacts/p3-07/cron.log 2>&1
+
+15 * * * * cd /opt/metro-pack && METRO_PACK_ROOT=/opt/metro-pack AUTO_APPLY=1 LOOKBACK_RUNS=24 bash backend/scripts/run-p3-07-rolling-tuning-schedule.sh >> runtime/artifacts/p3-07/cron.log 2>&1

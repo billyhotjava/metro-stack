@@ -1,0 +1,100 @@
+# ============================================================================
+# DTS AIStack Namespace Definitions
+# ============================================================================
+# Apply: kubectl apply -f namespaces.yaml
+# ============================================================================
+
+# Platform applications
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dts-platform
+  labels:
+    project: dts-aistack
+    tier: application
+---
+# Data processing components
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dts-data
+  labels:
+    project: dts-aistack
+    tier: data
+---
+# AI services
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dts-ai
+  labels:
+    project: dts-aistack
+    tier: ai
+---
+# Infrastructure services
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dts-infra
+  labels:
+    project: dts-aistack
+    tier: infrastructure
+---
+# GPU resource quota for AI namespace
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: dts-ai
+spec:
+  hard:
+    requests.nvidia.com/gpu: "4"
+    limits.nvidia.com/gpu: "4"
+---
+# LimitRange for dts-platform
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-limits
+  namespace: dts-platform
+spec:
+  limits:
+  - default:
+      memory: 512Mi
+      cpu: 500m
+    defaultRequest:
+      memory: 256Mi
+      cpu: 100m
+    type: Container
+---
+# LimitRange for dts-data
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-limits
+  namespace: dts-data
+spec:
+  limits:
+  - default:
+      memory: 1Gi
+      cpu: 1000m
+    defaultRequest:
+      memory: 512Mi
+      cpu: 250m
+    type: Container
+---
+# LimitRange for dts-ai
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-limits
+  namespace: dts-ai
+spec:
+  limits:
+  - default:
+      memory: 2Gi
+      cpu: 1000m
+    defaultRequest:
+      memory: 512Mi
+      cpu: 250m
+    type: Container

@@ -1,0 +1,136 @@
+{
+  "data_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+  "out_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T1600",
+  "files": [
+    {
+      "file": "info_shl9_2025070800-03.xls",
+      "rows": 14071,
+      "cols": 99,
+      "feature_count": 98
+    },
+    {
+      "file": "info_shl9_2025070804-08.xls",
+      "rows": 17995,
+      "cols": 101,
+      "feature_count": 100
+    },
+    {
+      "file": "info_shl9_2025070809-12.xls",
+      "rows": 14409,
+      "cols": 78,
+      "feature_count": 77
+    },
+    {
+      "file": "info_shl9_2025070813-15.xls",
+      "rows": 10796,
+      "cols": 79,
+      "feature_count": 78
+    },
+    {
+      "file": "info_shl9_2025070816.xls",
+      "rows": 3599,
+      "cols": 57,
+      "feature_count": 56
+    },
+    {
+      "file": "info_shl9_2025070817.xls",
+      "rows": 617,
+      "cols": 46,
+      "feature_count": 45
+    }
+  ],
+  "row_count": 61475,
+  "feature_count": 160,
+  "window_size": 120,
+  "stride": 20,
+  "window_count": 3068,
+  "train_ratio": 0.8,
+  "train_window_count": 2454,
+  "valid_window_count": 614,
+  "time_min": "2025-07-08T00:00:02",
+  "time_max": "2025-07-08T17:10:18",
+  "features_csv": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T1600/features.csv",
+  "windows_jsonl": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T1600/windows.jsonl",
+  "missing_ratio_top20": [
+    {
+      "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "missing_ratio": 0.989996
+    },
+    {
+      "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "missing_ratio": 0.989996
+    },
+    {
+      "feature": "tcp:msnms",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:pptp",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:pptp:data",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:vicp",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:c1222",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:ff",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:gift",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:icap",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:idmp",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:laplink",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:rmi",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:socks",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "udp:raknet",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "icmp:data:vssmonitoring",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu:104apci",
+      "missing_ratio": 0.771143
+    }
+  ]
+}

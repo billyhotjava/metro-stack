@@ -1,0 +1,98 @@
+{
+  "models": [
+    {
+      "version": "metro-lstm-ae-v1-20260222T162315",
+      "artifact_dir": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+      "status": "archived",
+      "created_at": "2026-02-22T10:01:11Z",
+      "updated_at": "2026-02-22T10:01:19Z",
+      "metrics_snapshot": {
+        "metrics_file": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315/training-metrics.json",
+        "exists": true,
+        "best_valid_loss": 0.29559892755766254,
+        "threshold": 3.0262163174152383,
+        "feature_count": 145,
+        "train_windows": 2454,
+        "valid_windows": 614,
+        "timestamp": "2026-02-22T08:23:33Z"
+      },
+      "release_note": "v1 baseline"
+    },
+    {
+      "version": "metro-lstm-ae-v2-retrain",
+      "artifact_dir": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain",
+      "status": "prod",
+      "created_at": "2026-02-22T10:01:11Z",
+      "updated_at": "2026-02-22T10:01:19Z",
+      "metrics_snapshot": {
+        "metrics_file": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain/training-metrics.json",
+        "exists": true,
+        "best_valid_loss": 0.2990091771178603,
+        "threshold": 3.0296532189846053,
+        "feature_count": 145,
+        "train_windows": 2454,
+        "valid_windows": 614,
+        "timestamp": "2026-02-22T10:00:20Z"
+      },
+      "release_note": "v2 retrain candidate"
+    }
+  ],
+  "audit": [
+    {
+      "timestamp": "2026-02-22T10:01:11Z",
+      "action": "register",
+      "version": "metro-lstm-ae-v1-20260222T162315",
+      "to_stage": "draft",
+      "operator": "codex+billy",
+      "reason": "v1 baseline"
+    },
+    {
+      "timestamp": "2026-02-22T10:01:11Z",
+      "action": "promote",
+      "version": "metro-lstm-ae-v1-20260222T162315",
+      "to_stage": "prod",
+      "operator": "codex+billy",
+      "reason": "set baseline prod"
+    },
+    {
+      "timestamp": "2026-02-22T10:01:11Z",
+      "action": "register",
+      "version": "metro-lstm-ae-v2-retrain",
+      "to_stage": "draft",
+      "operator": "codex+billy",
+      "reason": "v2 retrain candidate"
+    },
+    {
+      "timestamp": "2026-02-22T10:01:11Z",
+      "action": "promote",
+      "version": "metro-lstm-ae-v2-retrain",
+      "to_stage": "staging",
+      "operator": "codex+billy",
+      "reason": "gray canary"
+    },
+    {
+      "timestamp": "2026-02-22T10:01:19Z",
+      "action": "promote",
+      "version": "metro-lstm-ae-v2-retrain",
+      "to_stage": "prod",
+      "operator": "codex+billy",
+      "reason": "canary gate pass"
+    },
+    {
+      "timestamp": "2026-02-22T10:01:19Z",
+      "action": "rollback",
+      "version": "metro-lstm-ae-v1-20260222T162315",
+      "to_stage": "prod",
+      "operator": "codex+billy",
+      "reason": "rollback drill"
+    },
+    {
+      "timestamp": "2026-02-22T10:01:19Z",
+      "action": "promote",
+      "version": "metro-lstm-ae-v2-retrain",
+      "to_stage": "prod",
+      "operator": "codex+billy",
+      "reason": "restore v2 after rollback drill"
+    }
+  ]
+}

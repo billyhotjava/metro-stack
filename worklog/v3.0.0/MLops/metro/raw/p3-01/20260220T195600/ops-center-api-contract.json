@@ -1,0 +1,29 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Metro Ops Center API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/mlops/metro/dashboard": {
+      "get": {
+        "summary": "Get ops dashboard payload"
+      }
+    },
+    "/api/mlops/metro/events/{eventId}/confirm": {
+      "post": {
+        "summary": "Confirm an anomaly event"
+      }
+    },
+    "/api/mlops/metro/events/{eventId}/ticket": {
+      "post": {
+        "summary": "Create ticket for event"
+      }
+    },
+    "/api/mlops/metro/models/rollback": {
+      "post": {
+        "summary": "Rollback model to target version"
+      }
+    }
+  }
+}

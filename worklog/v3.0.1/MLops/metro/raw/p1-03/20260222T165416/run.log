@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-02-22T08:54:16Z",
+  "events_csv": "worklog/v3.0.1/MLops/metro/raw/p1-02/20260222T165250/selected-alert-events.csv",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-03/20260222T165416",
+  "merge_gap_seconds": 120,
+  "max_events_per_hour": 3,
+  "source_event_count": 1,
+  "merged_event_count": 1,
+  "final_event_count": 1,
+  "suppressed_by_rate_limit": 0
+}

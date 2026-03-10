@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-02-20T11:40:25Z",
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "model_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/train",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/stream-prod",
+  "split": "valid",
+  "window_count": 614,
+  "alert_window_count": 11,
+  "event_count": 2,
+  "threshold": 3.0296532189846053,
+  "threshold_version": "static_quantile_q995_from_training",
+  "emit_interval_ms": 0,
+  "latency_mean_ms": 0.7302338947202246,
+  "latency_p95_ms": 1.0803486089571381,
+  "latency_max_ms": 10.034684994025156,
+  "sla_target_ms": 60000,
+  "sla_p95_pass": true
+}

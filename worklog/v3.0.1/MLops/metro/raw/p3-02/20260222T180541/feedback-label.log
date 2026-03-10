@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-02-22T10:05:41Z",
+  "dataset_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+  "scoring_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-04/20260222T164731",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/feedback-labels",
+  "normal_score_quantile": 0.6,
+  "normal_score_cutoff": 0.18439588544,
+  "window_count": 614,
+  "event_count": 2,
+  "weak_label_stats": {
+    "positive": 11,
+    "negative": 368,
+    "unknown": 235
+  },
+  "feedback_event_count": 1,
+  "input_scoring_summary": {
+    "event_count": 2,
+    "alert_window_count": 11,
+    "threshold": 3.0262163174152383,
+    "severity_count": {
+      "low": 1,
+      "medium": 0,
+      "high": 1
+    }
+  },
+  "window_label_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/feedback-labels/weak-labels-window.csv",
+  "event_label_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/feedback-labels/weak-labels-event.csv"
+}

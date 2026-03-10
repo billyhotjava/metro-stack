@@ -1,0 +1,21 @@
+services:
+  metro-pack-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_ML_DEPS: ${METRO_PACK_INSTALL_ML_DEPS:-0}
+    environment:
+      METRO_PACK_ALLOW_TASK_EXECUTION: ${METRO_PACK_ALLOW_TASK_EXECUTION:-0}
+      METRO_PACK_REQUIRE_TRUSTED_HEADERS: ${METRO_PACK_REQUIRE_TRUSTED_HEADERS:-0}
+    volumes:
+      - ./runtime:/app/runtime
+    ports:
+      - "${METRO_PACK_BACKEND_PORT:-18080}:8080"
+
+  metro-pack-frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "${METRO_PACK_FRONTEND_PORT:-18173}:80"

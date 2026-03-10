@@ -1,0 +1,195 @@
+# ============================================================================
+# Kafka User Definitions (Strimzi)
+# ============================================================================
+# Apply: kubectl apply -f users.yaml -n dts-data
+# ============================================================================
+
+# Filebeat - log producer
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaUser
+metadata:
+  name: filebeat
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+      - resource:
+          type: topic
+          name: logs-raw
+          patternType: literal
+        operations: [Write, Describe]
+      - resource:
+          type: group
+          name: filebeat
+          patternType: prefix
+        operations: [Read]
+---
+# Telegraf - metrics producer
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaUser
+metadata:
+  name: telegraf
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+      - resource:
+          type: topic
+          name: metrics-device
+          patternType: literal
+        operations: [Write, Describe]
+      - resource:
+          type: group
+          name: telegraf
+          patternType: prefix
+        operations: [Read]
+---
+# Flink - stream processor (read/write multiple topics)
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaUser
+metadata:
+  name: flink
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+      - resource:
+          type: topic
+          name: logs-raw
+          patternType: literal
+        operations: [Read, Describe]
+      - resource:
+          type: topic
+          name: logs-parsed
+          patternType: literal
+        operations: [Read, Write, Describe]
+      - resource:
+          type: topic
+          name: metrics-device
+          patternType: literal
+        operations: [Read, Describe]
+      - resource:
+          type: topic
+          name: metrics-aggregated
+          patternType: literal
+        operations: [Read, Write, Describe]
+      - resource:
+          type: topic
+          name: alerts
+          patternType: literal
+        operations: [Write, Describe]
+      - resource:
+          type: topic
+          name: cdc-events
+          patternType: literal
+        operations: [Read, Describe]
+      - resource:
+          type: group
+          name: flink
+          patternType: prefix
+        operations: [Read]
+---
+# SeaTunnel - data integration
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaUser
+metadata:
+  name: seatunnel
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+      - resource:
+          type: topic
+          name: cdc-events
+          patternType: literal
+        operations: [Write, Describe]
+      - resource:
+          type: group
+          name: seatunnel
+          patternType: prefix
+        operations: [Read]
+---
+# AI service - inference pipeline
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaUser
+metadata:
+  name: ai-service
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+      - resource:
+          type: topic
+          name: ai-inference-requests
+          patternType: literal
+        operations: [Read, Write, Describe]
+      - resource:
+          type: topic
+          name: ai-inference-results
+          patternType: literal
+        operations: [Read, Write, Describe]
+      - resource:
+          type: topic
+          name: alerts
+          patternType: literal
+        operations: [Read, Describe]
+      - resource:
+          type: group
+          name: ai-service
+          patternType: prefix
+        operations: [Read]
+---
+# Platform - general platform access
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaUser
+metadata:
+  name: platform
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+      - resource:
+          type: topic
+          name: alerts
+          patternType: literal
+        operations: [Read, Describe]
+      - resource:
+          type: topic
+          name: ai-inference-results
+          patternType: literal
+        operations: [Read, Describe]
+      - resource:
+          type: group
+          name: platform
+          patternType: prefix
+        operations: [Read]

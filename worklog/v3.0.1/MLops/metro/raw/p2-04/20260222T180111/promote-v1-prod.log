@@ -1,0 +1,18 @@
+{
+  "version": "metro-lstm-ae-v1-20260222T162315",
+  "artifact_dir": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+  "status": "prod",
+  "created_at": "2026-02-22T10:01:11Z",
+  "updated_at": "2026-02-22T10:01:11Z",
+  "metrics_snapshot": {
+    "metrics_file": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315/training-metrics.json",
+    "exists": true,
+    "best_valid_loss": 0.29559892755766254,
+    "threshold": 3.0262163174152383,
+    "feature_count": 145,
+    "train_windows": 2454,
+    "valid_windows": 614,
+    "timestamp": "2026-02-22T08:23:33Z"
+  },
+  "release_note": "v1 baseline"
+}

@@ -1,0 +1,392 @@
+{
+  "portalNavSections": [
+    {
+      "key": "workbench",
+      "path": "workbench",
+      "icon": "solar:widget-3-bold-duotone",
+      "titleKey": "sys.nav.portal.workbench",
+      "title": "工作台",
+      "children": [
+        {
+          "key": "overview",
+          "path": "overview",
+          "icon": "solar:home-2-bold-duotone",
+          "titleKey": "sys.nav.portal.workbenchOverview",
+          "title": "我的概览",
+          "externalLink": "/workbench"
+        },
+        {
+          "key": "todo",
+          "path": "todo",
+          "icon": "solar:checklist-bold-duotone",
+          "titleKey": "sys.nav.portal.workbenchTodo",
+          "title": "待办事项",
+          "externalLink": "/workbench/todo"
+        },
+        {
+          "key": "favorites",
+          "path": "favorites",
+          "icon": "solar:star-bold-duotone",
+          "titleKey": "sys.nav.portal.workbenchFavorites",
+          "title": "我的收藏",
+          "externalLink": "/workbench/favorites"
+        }
+      ]
+    },
+    {
+      "key": "resource",
+      "path": "resource",
+      "icon": "solar:database-bold-duotone",
+      "titleKey": "sys.nav.portal.resourceCenter",
+      "title": "数据接入中心",
+      "children": [
+        {
+          "key": "sources",
+          "path": "sources",
+          "icon": "solar:server-2-bold-duotone",
+          "titleKey": "sys.nav.portal.resourceSources",
+          "title": "数据源管理",
+          "externalLink": "/foundation/data-sources"
+        },
+        {
+          "key": "jdbcDrivers",
+          "path": "jdbc-drivers",
+          "icon": "solar:plug-circle-bold-duotone",
+          "titleKey": "sys.nav.portal.resourceJdbcDrivers",
+          "title": "驱动管理",
+          "externalLink": "/foundation/jdbc-drivers"
+        },
+        {
+          "key": "metadata",
+          "path": "metadata",
+          "icon": "solar:upload-bold-duotone",
+          "titleKey": "sys.nav.portal.resourceMetadata",
+          "title": "元数据采集",
+          "externalLink": "/catalog/metadata"
+        },
+        {
+          "key": "ingestion",
+          "path": "ingestion",
+          "icon": "solar:layers-bold-duotone",
+          "titleKey": "sys.nav.portal.resourceIngestion",
+          "title": "数据入湖配置",
+          "externalLink": "/explore/etl/transform"
+        },
+        {
+          "key": "changes",
+          "path": "access-changes",
+          "icon": "solar:history-2-bold-duotone",
+          "titleKey": "sys.nav.portal.resourceChanges",
+          "title": "接入变更记录",
+          "externalLink": "/foundation/access-changes"
+        }
+      ]
+    },
+    {
+      "key": "studio",
+      "path": "studio",
+      "icon": "solar:code-bold-duotone",
+      "titleKey": "sys.nav.portal.studioCenter",
+      "title": "数据开发中心",
+      "children": [
+        {
+          "key": "projects",
+          "path": "projects",
+          "icon": "solar:folder-with-files-bold-duotone",
+          "titleKey": "sys.nav.portal.studioProjects",
+          "title": "项目空间管理"
+        },
+        {
+          "key": "sql",
+          "path": "sql-modeling",
+          "icon": "solar:documents-bold-duotone",
+          "titleKey": "sys.nav.portal.studioSqlModeling",
+          "title": "逻辑建模（SQL）"
+        },
+        {
+          "key": "scripts",
+          "path": "scripts",
+          "icon": "solar:terminal-bold-duotone",
+          "titleKey": "sys.nav.portal.studioScripts",
+          "title": "脚本开发（Python/Spark）",
+          "externalLink": "/explore/etl/scripts"
+        },
+        {
+          "key": "orchestration",
+          "path": "orchestration",
+          "icon": "solar:diagram-up-bold-duotone",
+          "titleKey": "sys.nav.portal.studioOrchestration",
+          "title": "任务编排",
+          "externalLink": "/explore/etl/orchestration"
+        },
+        {
+          "key": "adhoc",
+          "path": "adhoc",
+          "icon": "solar:magic-stick-3-bold-duotone",
+          "titleKey": "sys.nav.portal.studioAdhoc",
+          "title": "即席查询",
+          "externalLink": "/explore/workbench"
+        },
+        {
+          "key": "dbt-files",
+          "path": "dbt-files",
+          "icon": "solar:folder-2-bold-duotone",
+          "titleKey": "sys.nav.portal.studioDbtFiles",
+          "title": "dbt 项目文件",
+          "externalLink": "/modeling/dbt-files"
+        }
+      ]
+    },
+    {
+      "key": "governance",
+      "path": "governance",
+      "icon": "solar:shield-check-bold-duotone",
+      "titleKey": "sys.nav.portal.governanceCenter",
+      "title": "数据治理中心",
+      "children": [
+        {
+          "key": "subjects",
+          "path": "subjects",
+          "icon": "solar:map-point-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceSubjects",
+          "title": "主题域管理",
+          "externalLink": "/governance/subjects"
+        },
+        {
+          "key": "standards",
+          "path": "standards",
+          "icon": "solar:document-text-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceStandards",
+          "title": "标准管理",
+          "children": [
+            {
+              "key": "glossary",
+              "path": "glossary",
+              "icon": "solar:book-bold-duotone",
+              "titleKey": "sys.nav.portal.governanceGlossary",
+              "title": "业务术语",
+              "externalLink": "/governance/standards/glossary"
+            },
+            {
+              "key": "elements",
+              "path": "elements",
+              "icon": "solar:document-bold-duotone",
+              "titleKey": "sys.nav.portal.governanceElements",
+              "title": "数据元",
+              "externalLink": "/governance/standards/elements"
+            },
+            {
+              "key": "reference",
+              "path": "reference",
+              "icon": "solar:database-bold-duotone",
+              "titleKey": "sys.nav.portal.governanceReference",
+              "title": "公共码表",
+              "externalLink": "/governance/standards/reference"
+            }
+          ]
+        },
+        {
+          "key": "templates",
+          "path": "templates",
+          "icon": "solar:folder-with-files-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceTemplates",
+          "title": "标准模板",
+          "externalLink": "/governance/templates"
+        },
+        {
+          "key": "indicators",
+          "path": "indicators",
+          "icon": "solar:chart-2-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceIndicators",
+          "title": "指标中心",
+          "externalLink": "/governance/indicators/dictionary"
+        },
+        {
+          "key": "qualityRules",
+          "path": "quality-rules",
+          "icon": "solar:checklist-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceQualityRules",
+          "title": "质量管控",
+          "externalLink": "/governance/rules"
+        },
+        {
+          "key": "qualityReport",
+          "path": "quality-report",
+          "icon": "solar:chart-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceQualityReport",
+          "title": "质量报告",
+          "externalLink": "/governance/quality"
+        },
+        {
+          "key": "classification",
+          "path": "classification",
+          "icon": "solar:tag-bold-duotone",
+          "titleKey": "sys.nav.portal.governanceClassification",
+          "title": "分级分类",
+          "externalLink": "/security/data-security"
+        }
+      ]
+    },
+    {
+      "key": "portal",
+      "path": "portal",
+      "icon": "solar:book-bold-duotone",
+      "titleKey": "sys.nav.portal.dataPortal",
+      "title": "数据资产门户",
+      "children": [
+        {
+          "key": "map",
+          "path": "map",
+          "icon": "solar:map-point-bold-duotone",
+          "titleKey": "sys.nav.portal.dataPortalMap",
+          "title": "资产地图",
+          "externalLink": "/catalog/assets"
+        },
+        {
+          "key": "search",
+          "path": "search",
+          "icon": "solar:rounded-magnifer-bold-duotone",
+          "titleKey": "sys.nav.portal.dataPortalSearch",
+          "title": "数据搜索",
+          "externalLink": "/catalog/search"
+        },
+        {
+          "key": "detail",
+          "path": "detail",
+          "icon": "solar:document-text-bold-duotone",
+          "titleKey": "sys.nav.portal.dataPortalDetail",
+          "title": "资产详情",
+          "externalLink": "/catalog/assets"
+        },
+        {
+          "key": "lineage",
+          "path": "lineage",
+          "icon": "solar:share-circle-bold-duotone",
+          "titleKey": "sys.nav.portal.dataPortalLineage",
+          "title": "血缘视图",
+          "externalLink": "/catalog/lineage"
+        },
+        {
+          "key": "permission",
+          "path": "permission",
+          "icon": "solar:lock-keyhole-bold-duotone",
+          "titleKey": "sys.nav.portal.dataPortalPermission",
+          "title": "权限申请",
+          "externalLink": "/security/dataset-access-approval"
+        }
+      ]
+    },
+    {
+      "key": "ops",
+      "path": "ops",
+      "icon": "solar:settings-bold-duotone",
+      "titleKey": "sys.nav.portal.opsCenter",
+      "title": "任务运维中心",
+      "children": [
+        {
+          "key": "overview",
+          "path": "overview",
+          "icon": "solar:chart-square-bold-duotone",
+          "titleKey": "sys.nav.portal.opsOverview",
+          "title": "运行概览"
+        },
+        {
+          "key": "instances",
+          "path": "instances",
+          "icon": "solar:history-bold-duotone",
+          "titleKey": "sys.nav.portal.opsInstances",
+          "title": "任务实例监控"
+        },
+        {
+          "key": "alerts",
+          "path": "alerts",
+          "icon": "solar:bell-bing-bold-duotone",
+          "titleKey": "sys.nav.portal.opsAlerts",
+          "title": "告警记录"
+        },
+        {
+          "key": "backfill",
+          "path": "backfill",
+          "icon": "solar:refresh-bold-duotone",
+          "titleKey": "sys.nav.portal.opsBackfill",
+          "title": "补数管理"
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "path": "services",
+      "icon": "solar:settings-minimalistic-bold-duotone",
+      "titleKey": "sys.nav.portal.serviceCenter",
+      "title": "数据服务中心",
+      "children": [
+        {
+          "key": "api",
+          "path": "api",
+          "icon": "solar:share-bold-duotone",
+          "titleKey": "sys.nav.portal.serviceApi",
+          "title": "数据 API 管理",
+          "externalLink": "/services/apis"
+        },
+        {
+          "key": "outbound",
+          "path": "outbound",
+          "icon": "solar:forward-bold-duotone",
+          "titleKey": "sys.nav.portal.serviceOutbound",
+          "title": "数据推送",
+          "externalLink": "/services/products"
+        },
+        {
+          "key": "exchange",
+          "path": "exchange",
+          "icon": "solar:folder-open-bold-duotone",
+          "titleKey": "sys.nav.portal.serviceExchange",
+          "title": "共享交换",
+          "externalLink": "/services/tokens"
+        }
+      ]
+    },
+    {
+      "key": "visual-analytics",
+      "path": "visual-analytics",
+      "icon": "solar:pie-chart-bold-duotone",
+      "titleKey": "sys.nav.portal.visualAnalytics",
+      "title": "数据可视化",
+      "children": [
+        {
+          "key": "reports",
+          "path": "reports",
+          "icon": "solar:chart-square-bold-duotone",
+          "titleKey": "sys.nav.portal.visualReports",
+          "title": "看板中心",
+          "externalLink": "/visual-analytics/reports"
+        },
+        {
+          "key": "self-service",
+          "path": "self-service",
+          "icon": "solar:magic-stick-3-bold-duotone",
+          "titleKey": "sys.nav.portal.visualSelfService",
+          "title": "智能自助分析",
+          "externalLink": "/analytics"
+        }
+      ]
+    },
+    {
+      "key": "mlops",
+      "path": "mlops",
+      "icon": "solar:cpu-bolt-bold-duotone",
+      "titleKey": "sys.nav.portal.mlopsCenter",
+      "title": "智能运维",
+      "children": [
+        {
+          "key": "metro",
+          "path": "metro",
+          "icon": "solar:tram-bold-duotone",
+          "titleKey": "sys.nav.portal.mlopsMetro",
+          "title": "轨道场景运维",
+          "externalLink": "/mlops"
+        }
+      ]
+    }
+  ]
+}

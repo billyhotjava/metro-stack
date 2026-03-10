@@ -1,0 +1,23 @@
+[
+  {
+    "role": "rd",
+    "can_train": true,
+    "can_release": false,
+    "can_rollback": false,
+    "can_view_sensitive": false
+  },
+  {
+    "role": "ops",
+    "can_train": false,
+    "can_release": true,
+    "can_rollback": true,
+    "can_view_sensitive": false
+  },
+  {
+    "role": "audit",
+    "can_train": false,
+    "can_release": false,
+    "can_rollback": false,
+    "can_view_sensitive": true
+  }
+]

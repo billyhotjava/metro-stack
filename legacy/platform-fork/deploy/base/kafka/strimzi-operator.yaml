@@ -1,0 +1,13 @@
+# ============================================================================
+# Strimzi Kafka Operator Installation
+# ============================================================================
+# Option 1 (Helm - recommended):
+#   helm repo add strimzi https://strimzi.io/charts/
+#   helm install strimzi-kafka-operator strimzi/strimzi-kafka-operator \
+#     -n dts-data --set watchNamespaces="{dts-data}"
+#
+# Option 2 (kubectl):
+#   kubectl create -f 'https://strimzi.io/install/latest?namespace=dts-data' -n dts-data
+# ============================================================================
+# After operator is running, apply kafka-cluster.yaml
+# ============================================================================

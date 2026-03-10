@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-02-22T09:58:15Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "model_dir": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T175811",
+  "split": "valid",
+  "window_count": 614,
+  "alert_window_count": 11,
+  "event_count": 2,
+  "threshold": 2.874905501544476,
+  "threshold_config_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T175811/threshold-runtime.json",
+  "threshold_version": "runtime_v2_hotload",
+  "threshold_versions_observed": [
+    "runtime_v2_hotload",
+    "static_quantile_q995_from_training"
+  ],
+  "threshold_update_count": 0,
+  "emit_interval_ms": 1,
+  "latency_mean_ms": 0.7000803862696859,
+  "latency_p95_ms": 0.9547138615744188,
+  "latency_max_ms": 3.7207340355962515,
+  "sla_target_ms": 60000,
+  "sla_p95_pass": true
+}

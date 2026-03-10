@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-02-22T10:00:21Z",
+  "baseline_window_scores": "worklog/v3.0.1/MLops/metro/raw/p0-04/20260222T164731/window-scores.csv",
+  "current_stream_scores": "worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T175852/stream-scores.jsonl",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "drift_metrics": {
+    "ks": 0.0016286644951140072,
+    "psi": 0.0,
+    "baseline_alert_ratio": 0.017915309446254073,
+    "current_alert_ratio": 0.017915309446254073,
+    "alert_rate_delta": 0.0
+  },
+  "thresholds": {
+    "ks_threshold": 0.12,
+    "psi_threshold": 0.2,
+    "alert_rate_delta_threshold": 0.03
+  },
+  "trigger": {
+    "force_trigger": true,
+    "retrain_triggered": true
+  },
+  "retrain": {
+    "triggered": true,
+    "return_code": 0,
+    "metrics_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain/training-metrics.json",
+    "ok": true
+  },
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015"
+}

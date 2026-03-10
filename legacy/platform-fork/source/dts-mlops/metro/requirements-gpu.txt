@@ -1,0 +1,4 @@
+xlrd>=2.0.2
+numpy>=1.26.0
+torch>=2.2.0
+pyspark>=3.5.0

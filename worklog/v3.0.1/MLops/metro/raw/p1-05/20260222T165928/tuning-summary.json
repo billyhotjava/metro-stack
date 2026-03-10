@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-02-22T09:00:06Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "weak_label_window_file": "worklog/v3.0.1/MLops/metro/raw/p1-01/20260222T165006/weak-labels-window.csv",
+  "target_score": 0.677,
+  "trial_count": 4,
+  "success_count": 4,
+  "best": {
+    "trial_id": "trial-01",
+    "status": "ok",
+    "hidden_size": 32,
+    "latent_size": 8,
+    "num_layers": 1,
+    "bidirectional": false,
+    "lr": 0.001,
+    "proxy_accuracy": 1.0,
+    "proxy_f1": 1.0,
+    "target_gap": 0.323,
+    "objective": 0.8385,
+    "labeled_window_count": 379,
+    "train_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T165928/trial-01/train",
+    "score_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T165928/trial-01/score"
+  },
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T165928"
+}

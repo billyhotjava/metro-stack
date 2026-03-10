@@ -1,0 +1,781 @@
+{
+  "data_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+  "out_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "files": [
+    {
+      "file": "info_shl9_2025070800-03.xls",
+      "rows": 14071,
+      "cols": 99,
+      "feature_count": 98
+    },
+    {
+      "file": "info_shl9_2025070804-08.xls",
+      "rows": 17995,
+      "cols": 101,
+      "feature_count": 100
+    },
+    {
+      "file": "info_shl9_2025070809-12.xls",
+      "rows": 14409,
+      "cols": 78,
+      "feature_count": 77
+    },
+    {
+      "file": "info_shl9_2025070813-15.xls",
+      "rows": 10796,
+      "cols": 79,
+      "feature_count": 78
+    },
+    {
+      "file": "info_shl9_2025070816.xls",
+      "rows": 3599,
+      "cols": 57,
+      "feature_count": 56
+    },
+    {
+      "file": "info_shl9_2025070817.xls",
+      "rows": 617,
+      "cols": 46,
+      "feature_count": 45
+    }
+  ],
+  "row_count": 61475,
+  "feature_count": 160,
+  "window_size": 120,
+  "stride": 20,
+  "window_count": 3068,
+  "train_ratio": 0.8,
+  "train_window_count": 2454,
+  "valid_window_count": 614,
+  "max_missing_ratio": 0.8,
+  "selected_feature_count": 145,
+  "selected_features_file": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930/selected-features.txt",
+  "time_min": "2025-07-08T00:00:02",
+  "time_max": "2025-07-08T17:10:18",
+  "features_csv": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930/features.csv",
+  "windows_jsonl": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930/windows.jsonl",
+  "missing_ratio_all": [
+    {
+      "feature": "all",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "ans",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "arp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "data",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "esp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "icmp:data",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "icmp:data:vssmonitoring",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "icmp:ip:esp",
+      "missing_ratio": 0.537048
+    },
+    {
+      "feature": "icmp:ip:icmp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "icmp:ip:icmp:data",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "icmp:ip:tcp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "icmp:ip:udp:isakmp",
+      "missing_ratio": 0.531549
+    },
+    {
+      "feature": "icmp:ip:udp:ntp",
+      "missing_ratio": 0.302692
+    },
+    {
+      "feature": "icmp:ip:udp:snmp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "igmp:igmp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "ipv6:icmpv6",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "ipv6:ipv6.hopopts:icmpv6",
+      "missing_ratio": 0.478455
+    },
+    {
+      "feature": "ipv6:udp:dhcpv6",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "ipv6:udp:llmnr",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "ipx",
+      "missing_ratio": 0.010004
+    },
+    {
+      "feature": "ipx:data",
+      "missing_ratio": 0.068516
+    },
+    {
+      "feature": "llc:data",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "llc:stp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "lldp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:asap",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:atmtcp",
+      "missing_ratio": 0.478455
+    },
+    {
+      "feature": "tcp:atmtcp:data",
+      "missing_ratio": 0.478455
+    },
+    {
+      "feature": "tcp:ax4000",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:bundle",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:bundle:data",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:c1222",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:cast",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:cflow",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:cops",
+      "missing_ratio": 0.478455
+    },
+    {
+      "feature": "tcp:cvspserver",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:data",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:diameter:data",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:distcc",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:distcc:data",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:epmd",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:ff",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:ftp",
+      "missing_ratio": 0.478455
+    },
+    {
+      "feature": "tcp:ftp-data:data-text-lines",
+      "missing_ratio": 0.478455
+    },
+    {
+      "feature": "tcp:gdsdb",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:gearman",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:gift",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:gsm_ipa",
+      "missing_ratio": 0.297373
+    },
+    {
+      "feature": "tcp:gsm_ipa:gsm_abis_rsl",
+      "missing_ratio": 0.297373
+    },
+    {
+      "feature": "tcp:gsm_ipa:gsm_abis_rsl:gsm_a.dtap",
+      "missing_ratio": 0.297373
+    },
+    {
+      "feature": "tcp:gtp",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:gtp:gtpv2",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:gtpprime",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:h248",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:h501",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:http",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "missing_ratio": 0.989996
+    },
+    {
+      "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "missing_ratio": 0.989996
+    },
+    {
+      "feature": "tcp:http:data",
+      "missing_ratio": 0.010004
+    },
+    {
+      "feature": "tcp:icap",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:idmp",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:kdsp",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:knet",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:knet:knet",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:laplink",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:ldap",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:megaco",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:megaco:data",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:mih",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:mikey",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:mqtt",
+      "missing_ratio": 0.712631
+    },
+    {
+      "feature": "tcp:mqtt:mqtt",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:msnms",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:mysql",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:mysql:mysql",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:nbss",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:nbss:smb2",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:ndps",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:opa.fe",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:opa.fe:opa.mad",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:pcep",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:pptp",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:pptp:data",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:r3",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:r3:r3",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:rmi",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:rsip",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:rtmpt",
+      "missing_ratio": 0.761139
+    },
+    {
+      "feature": "tcp:sabp",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:sabp:sabp",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:slsk",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:socks",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:ssl",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:ssl:ssl",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce",
+      "missing_ratio": 0.302871
+    },
+    {
+      "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl:x509sat",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509ce:x509ce:ssl",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:stun",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:stun:rtcp",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:tds",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:tds:data",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:tds:data:tds",
+      "missing_ratio": 0.472956
+    },
+    {
+      "feature": "tcp:tds:data:tds:data:data:data",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:telnet",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "tcp:tfp",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:vicp",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:wow",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "tcp:xmcp",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "tcp:xot",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:xot:x25",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:xot:x25:data:data",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:zebra",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "udp:a21",
+      "missing_ratio": 0.302871
+    },
+    {
+      "feature": "udp:ath",
+      "missing_ratio": 0.068516
+    },
+    {
+      "feature": "udp:bootp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:collectd",
+      "missing_ratio": 0.537048
+    },
+    {
+      "feature": "udp:cpha",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:data",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:db-lsp-disc",
+      "missing_ratio": 0.228857
+    },
+    {
+      "feature": "udp:ecatf:data",
+      "missing_ratio": 0.531728
+    },
+    {
+      "feature": "udp:egd:data",
+      "missing_ratio": 0.765645
+    },
+    {
+      "feature": "udp:elasticsearch",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "udp:eth:ethertype:data",
+      "missing_ratio": 0.361204
+    },
+    {
+      "feature": "udp:gprs-ns",
+      "missing_ratio": 0.531728
+    },
+    {
+      "feature": "udp:hcrt",
+      "missing_ratio": 0.302871
+    },
+    {
+      "feature": "udp:isakmp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:isakmp:x509sat",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:kdp",
+      "missing_ratio": 0.419943
+    },
+    {
+      "feature": "udp:kink",
+      "missing_ratio": 0.595559
+    },
+    {
+      "feature": "udp:llc:data",
+      "missing_ratio": 0.010004
+    },
+    {
+      "feature": "udp:llmnr",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:lwapp:data",
+      "missing_ratio": 0.244099
+    },
+    {
+      "feature": "udp:manolito",
+      "missing_ratio": 0.707312
+    },
+    {
+      "feature": "udp:memcache",
+      "missing_ratio": 0.302871
+    },
+    {
+      "feature": "udp:mint",
+      "missing_ratio": 0.010004
+    },
+    {
+      "feature": "udp:nbdgm:smb:browser",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:nbns",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:ntp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:nxp_802154_sniffer:wpan",
+      "missing_ratio": 0.068516
+    },
+    {
+      "feature": "udp:pn_rt:pn_io",
+      "missing_ratio": 0.302871
+    },
+    {
+      "feature": "udp:quake2:data",
+      "missing_ratio": 0.536787
+    },
+    {
+      "feature": "udp:quake3:data",
+      "missing_ratio": 0.010004
+    },
+    {
+      "feature": "udp:quake:data",
+      "missing_ratio": 0.068516
+    },
+    {
+      "feature": "udp:quakeworld:data",
+      "missing_ratio": 0.234095
+    },
+    {
+      "feature": "udp:raknet",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "udp:scop:data",
+      "missing_ratio": 0.068516
+    },
+    {
+      "feature": "udp:snmp",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:syslog",
+      "missing_ratio": 0.0
+    },
+    {
+      "feature": "udp:tzsp",
+      "missing_ratio": 0.068516
+    },
+    {
+      "feature": "udp:uaudp",
+      "missing_ratio": 0.297373
+    },
+    {
+      "feature": "udp:vuze-dht",
+      "missing_ratio": 0.472956
+    },
+    {
+      "feature": "udp:wisun.eapol_relay:eapol:data",
+      "missing_ratio": 0.244099
+    },
+    {
+      "feature": "vrrp",
+      "missing_ratio": 0.0
+    }
+  ],
+  "missing_ratio_top20": [
+    {
+      "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "missing_ratio": 0.989996
+    },
+    {
+      "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "missing_ratio": 0.989996
+    },
+    {
+      "feature": "tcp:msnms",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:pptp",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:pptp:data",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:vicp",
+      "missing_ratio": 0.941488
+    },
+    {
+      "feature": "tcp:c1222",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:ff",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:gift",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:icap",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:idmp",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:laplink",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:rmi",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "tcp:socks",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "udp:raknet",
+      "missing_ratio": 0.824416
+    },
+    {
+      "feature": "icmp:data:vssmonitoring",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104apci",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu",
+      "missing_ratio": 0.771143
+    },
+    {
+      "feature": "tcp:104apci:104asdu:104apci",
+      "missing_ratio": 0.771143
+    }
+  ]
+}

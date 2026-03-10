@@ -1,0 +1,17 @@
+{
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643/lstm_ae_stacked",
+  "epochs": 4,
+  "batch_size": 64,
+  "hidden_size": 64,
+  "latent_size": 16,
+  "num_layers": 2,
+  "bidirectional": false,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "grad_clip": 1.0,
+  "patience": 2,
+  "threshold_quantile": 0.995,
+  "seed": 20260220,
+  "device": "cpu"
+}

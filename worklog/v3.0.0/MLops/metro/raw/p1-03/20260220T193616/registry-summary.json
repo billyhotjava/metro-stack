@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-02-20T11:36:17Z",
+  "registry_file": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-03/20260220T193616/model-registry.json",
+  "versions": {
+    "v1": "metro-lstm-ae-20260220T185402",
+    "v2": "metro-lstm-ae-20260220T192704"
+  },
+  "model_count": 2,
+  "audit_count": 7,
+  "prod_version_after_rollback": "metro-lstm-ae-20260220T185402",
+  "resolved_prod_file": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-03/20260220T193616/resolved-prod.json"
+}

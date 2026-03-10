@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-02-22T10:09:14Z",
+  "throughput_per_instance": 240.26322358760856,
+  "instance_cpu_cores": 2,
+  "instance_memory_gb": 4,
+  "rows": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "resource_tier": "standard",
+      "base_wps": 1.0,
+      "peak_multiplier": 3.0,
+      "target_wps": 3.0,
+      "required_instances": 1,
+      "cpu_cores_total": 2,
+      "memory_gb_total": 4
+    },
+    {
+      "line_id": "shl10",
+      "line_name": "metro-shl10",
+      "resource_tier": "standard-plus",
+      "base_wps": 0.85,
+      "peak_multiplier": 3.15,
+      "target_wps": 2.6774999999999998,
+      "required_instances": 1,
+      "cpu_cores_total": 2,
+      "memory_gb_total": 4
+    }
+  ],
+  "totals": {
+    "required_instances": 2,
+    "cpu_cores_total": 4,
+    "memory_gb_total": 8
+  }
+}

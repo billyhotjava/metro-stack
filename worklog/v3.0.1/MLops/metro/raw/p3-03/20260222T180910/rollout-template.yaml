@@ -1,0 +1,16 @@
+scenario: metro_predictive_ops
+traffic_profile_mode: line_profile
+defaults:
+  model_stage: prod
+  threshold_strategy: static_q0999
+  stream_connector: kafka
+  batch_engine: spark
+  stream_engine: flink
+resource_profile:
+  instance_cpu_cores: 2
+  instance_memory_gb: 4
+pricing:
+  price_per_core_month: 15.0
+  price_per_gb_month: 3.0
+  platform_overhead_month: 700.0
+  currency: USD

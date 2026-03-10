@@ -1,0 +1,346 @@
+/* editor */
+@import "react-quill/dist/quill.snow.css";
+
+/* import tailwind */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* config  tailwind */
+@config "../tailwind.config.ts";
+
+/* base layer */
+@layer base {
+
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		/* https://tailwindcss.com/docs/upgrade-guide#default-border-color */
+		border-color: rgba(var(--colors-palette-gray-500Channel) / var(--opacity-border));
+	}
+
+	html {
+		/* Base font scale: aligned with dts-analytics */
+		font-family: "Lato", "Open Sans Variable", "Inter Variable", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans", sans-serif;
+		font-size: 16px;
+		/* Smooth theme mode transition */
+		transition: background-color 0.3s ease, color 0.3s ease;
+	}
+
+	body {
+		background-color: var(--background);
+		color: var(--foreground);
+		line-height: 1.5;
+		transition: background-color 0.3s ease, color 0.3s ease;
+	}
+
+	/* Normalize content area typography (exclude header/nav/tabs) */
+	main[data-slot="slash-layout-main"] {
+		/* Ensure a consistent default text size matching dts-analytics (14px) */
+		font-size: 14px;
+		/* --font-size-md */
+		line-height: 1.5;
+	}
+
+	main[data-slot="slash-layout-main"] :is(p, li, span, label, td, th, input, select, textarea, button) {
+		font-size: inherit;
+	}
+
+	/* Table header: semibold, secondary color */
+	:where(.ant-table-wrapper) :where(.ant-table-thead > tr > th) {
+		font-size: 0.875rem !important;
+		font-weight: 600 !important;
+	}
+
+	/* Table body: inherit content size */
+	:where(.ant-table-wrapper) :where(.ant-table-tbody > tr > td) {
+		font-size: 0.875rem !important;
+		transition: background-color 0.15s ease;
+	}
+
+	/* Table dividers: ultra-light */
+	:where(.ant-table-thead > tr > th),
+	:where(.ant-table-tbody > tr > td) {
+		border-bottom-width: 1px;
+	}
+
+	/* Ensure table section titles match table header font size */
+	main[data-slot="slash-layout-main"] [data-slot="card"] [data-slot="card-title"] {
+		font-size: 0.875rem !important;
+		line-height: 1.25rem !important;
+	}
+}
+
+/* Utilities overrides to strictly unify content typography */
+@layer utilities {
+
+	/* In content area, map text-xs to text-sm unless explicitly allowed */
+	main[data-slot="slash-layout-main"] .text-xs:not(.allow-xs):not([data-allow-xs="true"]) {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+
+	/* Escape hatch: force extra small when needed */
+	.text-xs-force {
+		font-size: 0.75rem !important;
+		line-height: 1rem !important;
+	}
+
+	/* Dark mode: force button text to white for buttons in dark containers */
+	/* Exclude modal buttons since modals have light backgrounds by default */
+	[data-theme-mode="dark"] :where(button, [role="button"], .ant-btn):not(.ant-modal-content *):not(.ant-modal-wrap *) {
+		color: var(--colors-common-white) !important;
+	}
+
+	[data-theme-mode="dark"] :where(.ant-btn):not(.ant-modal-content *):not(.ant-modal-wrap *) :where(span) {
+		color: inherit !important;
+	}
+
+	/* Dark mode: style antd modal for dark theme */
+	[data-theme-mode="dark"] .ant-modal-content {
+		background: var(--card) !important;
+		color: var(--foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-header {
+		background: transparent !important;
+		border-bottom-color: var(--border) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-title {
+		color: var(--foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-body {
+		color: var(--foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-footer {
+		border-top-color: var(--border) !important;
+	}
+
+	/* Modal confirm (antd Modal.confirm) uses .ant-modal-confirm-body-wrapper */
+	[data-theme-mode="dark"] .ant-modal-confirm-body-wrapper {
+		color: var(--foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-confirm-title {
+		color: var(--foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-confirm-content {
+		color: var(--muted-foreground) !important;
+	}
+
+	/* Modal buttons should also use proper dark styling now that modal is dark themed */
+	[data-theme-mode="dark"] .ant-modal-content .ant-btn-default {
+		background: var(--muted) !important;
+		border-color: var(--border) !important;
+		color: var(--foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-content .ant-btn-default:hover {
+		background: var(--accent) !important;
+		border-color: var(--border) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-content .ant-btn-primary {
+		color: var(--primary-foreground) !important;
+	}
+
+	[data-theme-mode="dark"] .ant-modal-content .ant-btn-dangerous {
+		color: var(--destructive-foreground, #fff) !important;
+	}
+}
+
+@theme {
+	--animate-collapsible-down: collapsible-down 0.2s ease-in-out;
+	--animate-collapsible-up: collapsible-up 0.2s ease-in-out;
+
+	@keyframes collapsible-down {
+		from {
+			height: 0;
+		}
+
+		to {
+			height: var(--radix-collapsible-content-height);
+		}
+	}
+
+	@keyframes collapsible-up {
+		from {
+			height: var(--radix-collapsible-content-height);
+		}
+
+		to {
+			height: 0;
+		}
+	}
+
+	--animate-slow-spin: spin 4s linear infinite;
+
+	@keyframes spin {
+		from {
+			transform: rotate(0deg);
+		}
+
+		to {
+			transform: rotate(360deg);
+		}
+	}
+}
+
+/* Shadcn UI Light Theme — Pure Light */
+:root {
+	--radius: 0.5rem;
+	--background: #FFFFFF;
+	--foreground: rgba(0, 0, 0, 0.85);
+	--card: #FFFFFF;
+	--card-foreground: rgba(0, 0, 0, 0.85);
+	--popover: #FFFFFF;
+	--popover-foreground: rgba(0, 0, 0, 0.85);
+	--primary: var(--colors-palette-primary-default);
+	--primary-foreground: var(--colors-palette-primary-lighter);
+	--secondary: #F5F5F5;
+	--secondary-foreground: var(--colors-palette-gray-600);
+	--muted: #F5F5F5;
+	--muted-foreground: var(--colors-palette-gray-500);
+	--accent: #F5F5F5;
+	--accent-foreground: var(--colors-palette-gray-600);
+	--destructive: var(--colors-palette-error-default);
+	--border: rgba(0, 0, 0, 0.08);
+	--input: rgba(0, 0, 0, 0.08);
+	--ring: var(--colors-palette-primary-default);
+	--chart-1: #f97316;
+	--chart-2: #14b8a6;
+	--chart-3: #334155;
+	--chart-4: #eab308;
+	--chart-5: #f59e0b;
+	--sidebar: #F5F5F5;
+	--sidebar-foreground: var(--colors-palette-gray-800);
+	--sidebar-primary: var(--colors-palette-primary-default);
+	--sidebar-primary-foreground: var(--colors-palette-primary-lighter);
+	--sidebar-accent: #E8E8E8;
+	--sidebar-accent-foreground: var(--colors-palette-gray-800);
+	--sidebar-border: rgba(0, 0, 0, 0.08);
+	--sidebar-ring: var(--colors-palette-primary-default);
+}
+
+/* Shadcn UI Dark Theme — Classic Dark with layered elevation */
+[data-theme-mode="dark"] {
+	--background: #1C1C1C;
+	--foreground: rgba(255, 255, 255, 0.92);
+	--card: #232323;
+	--card-foreground: rgba(255, 255, 255, 0.92);
+	--popover: #2A2A2A;
+	--popover-foreground: rgba(255, 255, 255, 0.92);
+	--primary: var(--colors-palette-primary-default);
+	--primary-foreground: var(--colors-common-white);
+	--secondary: #2A2A2A;
+	--secondary-foreground: var(--colors-common-white);
+	--muted: #2A2A2A;
+	--muted-foreground: var(--colors-palette-gray-400);
+	--accent: #2A2A2A;
+	--accent-foreground: var(--colors-common-white);
+	--destructive: var(--colors-palette-error-default);
+	--destructive-foreground: var(--colors-common-white);
+	--border: rgba(255, 255, 255, 0.08);
+	--input: rgba(255, 255, 255, 0.08);
+	--ring: var(--colors-palette-primary-default);
+	--chart-1: #8b5cf6;
+	--chart-2: #10b981;
+	--chart-3: #f59e0b;
+	--chart-4: #d946ef;
+	--chart-5: #ef4444;
+	--sidebar: #161616;
+	--sidebar-foreground: rgba(255, 255, 255, 0.92);
+	--sidebar-primary: var(--colors-palette-primary-default);
+	--sidebar-primary-foreground: var(--colors-common-white);
+	--sidebar-accent: rgba(255, 255, 255, 0.08);
+	--sidebar-accent-foreground: rgba(255, 255, 255, 0.92);
+	--sidebar-border: rgba(255, 255, 255, 0.08);
+	--sidebar-ring: var(--colors-palette-primary-default);
+
+	/* Override text colors for dark mode */
+	--colors-text-primary: rgba(255, 255, 255, 0.92);
+	--colors-text-secondary: rgba(255, 255, 255, 0.60);
+	--colors-text-tertiary: rgba(255, 255, 255, 0.38);
+	--colors-text-disabled: rgba(255, 255, 255, 0.38);
+}
+
+/* Dark mode card elevation styling */
+[data-theme-mode="dark"] [data-slot="card"] {
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Dark mode: sidebar nav uses deeper background */
+[data-theme-mode="dark"] [data-slot="slash-layout-nav"] {
+	--background: #161616;
+	background-color: #161616 !important;
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme-mode="dark"] [data-slot="slash-layout-nav"] .bg-background {
+	background-color: #161616 !important;
+}
+
+/* Dark mode: refined table elevation */
+[data-theme-mode="dark"] :where(.ant-table-wrapper) :where(.ant-table-thead > tr > th) {
+	background: rgba(255, 255, 255, 0.02) !important;
+	border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme-mode="dark"] :where(.ant-table-wrapper) :where(.ant-table-tbody > tr > td) {
+	border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Dark sidebar in light mode — analytics-style dark blue sidebar */
+:root:not([data-theme-mode="dark"]) [data-dark-sidebar="true"] {
+	--background: hsla(205, 19%, 23%, 1);
+	--foreground: rgba(255, 255, 255, 0.92);
+	--border: rgba(255, 255, 255, 0.08);
+	--input: rgba(255, 255, 255, 0.08);
+	--accent: rgba(255, 255, 255, 0.08);
+	--accent-foreground: rgba(255, 255, 255, 0.92);
+	--primary: #7AB8E8;
+	--muted-foreground: rgba(255, 255, 255, 0.55);
+	--colors-text-primary: rgba(255, 255, 255, 0.92);
+	--colors-text-secondary: rgba(255, 255, 255, 0.60);
+	--colors-text-disabled: rgba(255, 255, 255, 0.38);
+	--colors-text-primaryChannel: 255 255 255;
+	--colors-text-secondaryChannel: 255 255 255;
+	--colors-text-disabledChannel: 255 255 255;
+}
+
+/* slash layout */
+:root {
+	--layout-nav-width: 260px;
+	--layout-nav-width-mini: 64px;
+	--layout-nav-height-horizontal: 48px;
+	--layout-header-height: 56px;
+	--layout-multi-tabs-height: 48px;
+}
+
+/* Provide sRGB fallbacks for browsers without OKLCH (e.g., Chrome 109) */
+:root {
+	--color-red-50: #fef2f2;
+	--color-red-100: #fee2e2;
+	--color-red-200: #fecaca;
+	--color-red-300: #fca5a5;
+	--color-red-500: #ef4444;
+	--color-red-600: #dc2626;
+	--color-red-700: #b91c1c;
+}
+
+@supports (color: oklch(63.7% 0.237 25.331)) {
+	:root {
+		--color-red-50: oklch(97.1% 0.013 17.38);
+		--color-red-100: oklch(93.6% 0.032 17.717);
+		--color-red-200: oklch(88.5% 0.062 18.334);
+		--color-red-300: oklch(80.8% 0.114 19.571);
+		--color-red-500: oklch(63.7% 0.237 25.331);
+		--color-red-600: oklch(57.7% 0.245 27.325);
+		--color-red-700: oklch(50.5% 0.213 27.518);
+	}
+}

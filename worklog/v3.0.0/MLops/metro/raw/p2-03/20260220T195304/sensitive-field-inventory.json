@@ -1,0 +1,747 @@
+[
+  {
+    "field": "TIME_POINT",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "start_time",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "end_time",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "model_version",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "all",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "ans",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "arp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "esp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "icmp:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "icmp:data:vssmonitoring",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "icmp:ip:esp",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "icmp:ip:icmp",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "icmp:ip:icmp:data",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "icmp:ip:tcp",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "icmp:ip:udp:isakmp",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "icmp:ip:udp:ntp",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "icmp:ip:udp:snmp",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "igmp:igmp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "ipv6:icmpv6",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "ipv6:ipv6.hopopts:icmpv6",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "ipv6:udp:dhcpv6",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "ipv6:udp:llmnr",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "ipx",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "ipx:data",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "llc:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "llc:stp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "lldp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:104apci",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:104apci:104apci",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:104apci:104asdu",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:104apci:104asdu:104apci",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:asap",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:atmtcp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:atmtcp:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ax4000",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:bundle",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:bundle:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:cast",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:cflow",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:cops",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:cvspserver",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:diameter:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:distcc",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:distcc:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:epmd",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ftp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ftp-data:data-text-lines",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "tcp:gdsdb",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:gearman",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:gsm_ipa",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "tcp:gsm_ipa:gsm_abis_rsl",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "tcp:gsm_ipa:gsm_abis_rsl:gsm_a.dtap",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "tcp:gtp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:gtp:gtpv2",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:gtpprime",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:h248",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:h501",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:http",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:http:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:kdsp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:knet",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:knet:knet",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ldap",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:megaco",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:megaco:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:mih",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:mikey",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:mqtt",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:mqtt:mqtt",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:mysql",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:mysql:mysql",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:nbss",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:nbss:smb2",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ndps",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:opa.fe",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:opa.fe:opa.mad",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:pcep",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:r3",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:r3:r3",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:rsip",
+    "sensitivity": "medium",
+    "mask_strategy": "partial_mask"
+  },
+  {
+    "field": "tcp:rtmpt",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:sabp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:sabp:sabp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:slsk",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ssl",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ssl:ssl",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl:x509sat",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:ssl:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509ce:x509ce:ssl",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:stun",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:stun:rtcp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:tds",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:tds:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:tds:data:tds",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:tds:data:tds:data:data:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:telnet",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:tfp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:wow",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:xmcp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:xot",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:xot:x25",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:xot:x25:data:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "tcp:zebra",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:a21",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:ath",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:bootp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:collectd",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:cpha",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:db-lsp-disc",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:ecatf:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:egd:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:elasticsearch",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:eth:ethertype:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:gprs-ns",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:hcrt",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:isakmp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:isakmp:x509sat",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:kdp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:kink",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:llc:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:llmnr",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:lwapp:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:manolito",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:memcache",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:mint",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:nbdgm:smb:browser",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:nbns",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:ntp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:nxp_802154_sniffer:wpan",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:pn_rt:pn_io",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:quake2:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:quake3:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:quake:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:quakeworld:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:scop:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:snmp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:syslog",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:tzsp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:uaudp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:vuze-dht",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "udp:wisun.eapol_relay:eapol:data",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  },
+  {
+    "field": "vrrp",
+    "sensitivity": "low",
+    "mask_strategy": "none"
+  }
+]

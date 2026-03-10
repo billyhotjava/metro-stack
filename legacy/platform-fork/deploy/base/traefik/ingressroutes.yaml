@@ -1,0 +1,128 @@
+# ============================================================================
+# Traefik IngressRoute Definitions
+# ============================================================================
+# Apply: kubectl apply -f ingressroutes.yaml -n dts-infra
+# ============================================================================
+
+# Platform frontend
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: platform-web
+  namespace: dts-infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`portal.dts.local`)
+      kind: Rule
+      middlewares:
+        - name: security-headers
+        - name: compress
+      services:
+        - name: gateway
+          namespace: dts-platform
+          port: 8080
+  tls: {}
+---
+# API gateway
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: api-gateway
+  namespace: dts-infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`api.dts.local`)
+      kind: Rule
+      middlewares:
+        - name: security-headers
+        - name: rate-limit
+        - name: cors-api
+      services:
+        - name: gateway
+          namespace: dts-platform
+          port: 8080
+  tls: {}
+---
+# Keycloak
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: keycloak
+  namespace: dts-infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`auth.dts.local`)
+      kind: Rule
+      middlewares:
+        - name: security-headers
+      services:
+        - name: keycloak
+          namespace: dts-infra
+          port: 8080
+  tls: {}
+---
+# MinIO console
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: minio-console
+  namespace: dts-infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`minio.dts.local`)
+      kind: Rule
+      middlewares:
+        - name: security-headers
+      services:
+        - name: minio-console
+          namespace: dts-data
+          port: 9001
+  tls: {}
+---
+# MinIO API (S3)
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: minio-api
+  namespace: dts-infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`s3.dts.local`)
+      kind: Rule
+      services:
+        - name: minio
+          namespace: dts-data
+          port: 9000
+  tls: {}
+---
+# AI services
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ai-services
+  namespace: dts-infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`ai.dts.local`)
+      kind: Rule
+      middlewares:
+        - name: security-headers
+        - name: rate-limit
+        - name: keycloak-auth
+      services:
+        - name: ai-gateway
+          namespace: dts-ai
+          port: 8000
+  tls: {}

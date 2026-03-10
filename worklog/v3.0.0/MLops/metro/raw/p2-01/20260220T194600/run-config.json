@@ -1,0 +1,17 @@
+{
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "model_dir": "worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-01/20260220T194600",
+  "eval_split": "valid",
+  "batch_size": 128,
+  "static_quantiles": "0.995,0.99,0.985",
+  "dynamic_quantile": 0.995,
+  "dynamic_lookback": 200,
+  "min_consecutive": 2,
+  "cooldown_windows": 3,
+  "max_gap_windows": 1,
+  "critical_ratio": 2.0,
+  "min_critical_coverage": 1.0,
+  "topk_features": 5,
+  "device": "cpu"
+}

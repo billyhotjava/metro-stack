@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-22T10:05:41Z",
+  "registry_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-04/20260222T180111/model-registry.json",
+  "events_csv": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-03/20260222T165416/denoised-events.csv",
+  "stream_summary": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T180518/stream-summary.json",
+  "state_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/ops-center-state.json",
+  "event_total": 1,
+  "event_filtered": 1,
+  "status_counts": {
+    "open": 0,
+    "confirmed": 0,
+    "ticketed": 1
+  },
+  "severity_counts": {
+    "low": 1,
+    "medium": 0,
+    "high": 0
+  },
+  "prod_model_version": "metro-lstm-ae-v2-retrain"
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-02-22T09:03:06Z",
+  "pipeline": "p2-01-spark-batch-v2",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-01/20260222T170247",
+  "spark_summary": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-01/20260222T170247/spark/spark-job-summary.json",
+  "train_triggered": true,
+  "spark_window_count": 3068,
+  "spark_gold_row_count": 368160,
+  "train_metrics": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-01/20260222T170247/train/training-metrics.json",
+  "train_best_valid_loss": 0.2990091771178603,
+  "train_threshold": 3.0296532189846053
+}

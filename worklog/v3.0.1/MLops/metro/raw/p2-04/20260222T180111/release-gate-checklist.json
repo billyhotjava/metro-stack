@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-02-22T10:01:19Z",
+  "canary_gate": {
+    "baseline_alert_ratio": 0.017915309446254073,
+    "candidate_alert_ratio": 0.017915309446254073,
+    "alert_ratio_delta": 0.0,
+    "alert_ratio_delta_max": 0.05,
+    "candidate_latency_p95_ms": 0.9970622195396572,
+    "latency_p95_sla_ms": 60000,
+    "pass": true
+  },
+  "steps": [
+    {
+      "action": "promote_v2_prod",
+      "status": "done"
+    },
+    {
+      "action": "rollback_drill",
+      "status": "done"
+    }
+  ],
+  "prod_after_flow": {
+    "version": "metro-lstm-ae-v2-retrain",
+    "artifact_dir": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain"
+  }
+}

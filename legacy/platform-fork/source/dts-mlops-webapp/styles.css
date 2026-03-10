@@ -1,0 +1,138 @@
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --text: #10243e;
+  --muted: #4a5e7a;
+  --brand: #0b5cab;
+  --brand-soft: #e6f0fb;
+  --ok: #0f8a5f;
+  --warn: #c14f00;
+  --bad: #a32121;
+  --border: #d8e1ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #edf4ff 0, var(--bg) 55%);
+  color: var(--text);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(16, 36, 62, 0.06);
+}
+
+.panel-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button.secondary {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 8px;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 13px;
+  background: #0b1b2d;
+  color: #d6e5fb;
+  border-radius: 8px;
+  padding: 12px;
+  overflow: auto;
+  min-height: 120px;
+  white-space: pre-wrap;
+}
+
+.status-succeeded {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.status-running,
+.status-queued {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.status-failed,
+.status-cancelled {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    padding: 12px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+}

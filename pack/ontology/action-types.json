@@ -1,0 +1,12 @@
+[
+  {"typeId":"metro:validate-contract","displayName":"Validate Contract","appliesTo":["metro:dataset-contract"]},
+  {"typeId":"metro:build-dataset","displayName":"Build Dataset","appliesTo":["metro:telemetry-window","metro:device"]},
+  {"typeId":"metro:train-model","displayName":"Train Model","appliesTo":["metro:model-version","metro:device"]},
+  {"typeId":"metro:score-alerts","displayName":"Score Alerts","appliesTo":["metro:anomaly-event","metro:model-version"]},
+  {"typeId":"metro:tune-threshold","displayName":"Tune Threshold","appliesTo":["metro:threshold-policy"]},
+  {"typeId":"metro:retrain-model","displayName":"Retrain Model","appliesTo":["metro:drift-signal","metro:model-version"]},
+  {"typeId":"metro:explain-event","displayName":"Explain Event","appliesTo":["metro:anomaly-event"]},
+  {"typeId":"metro:sync-ops-feedback","displayName":"Sync Ops Feedback","appliesTo":["metro:ops-ticket","metro:anomaly-event"]},
+  {"typeId":"metro:evaluate-rollout","displayName":"Evaluate Rollout","appliesTo":["metro:line","metro:model-version"]},
+  {"typeId":"metro:run-acceptance-gate","displayName":"Run Acceptance Gate","appliesTo":["metro:acceptance-gate","metro:model-version"]}
+]

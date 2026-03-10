@@ -1,0 +1,2 @@
+event_id,start_window_id,end_window_id,start_time,end_time,window_count,max_score,mean_score,severity,threshold_version,cluster_id,top_features
+1,3008,3013,2025-07-08T16:48:24,2025-07-08T16:52:03,6,7.568421364,7.537786563,medium,static_q0999,tcp:mqtt,tcp:mqtt:1055.3|udp:llmnr:6.3347|udp:nbns:6.01172|ipv6:udp:llmnr:3.74646|lldp:1.93301

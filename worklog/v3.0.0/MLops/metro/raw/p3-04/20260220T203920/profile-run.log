@@ -1,0 +1,97 @@
+{
+  "summary": {
+    "generated_at": "2026-02-20T12:39:24Z",
+    "source_data_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+    "file_count": 6,
+    "line_count": 1,
+    "line_ids": [
+      "shl9"
+    ],
+    "output_json": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p3-04/20260220T203920/traffic-profile-real.json",
+    "line_stats_csv": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p3-04/20260220T203920/line-traffic-stats.csv",
+    "files": [
+      {
+        "file": "info_shl9_2025070800-03.xls",
+        "line_id": "shl9",
+        "rows": 14071,
+        "valid_time_points": 14069,
+        "time_min": "2025-07-08T00:00:02",
+        "time_max": "2025-07-08T04:00:12"
+      },
+      {
+        "file": "info_shl9_2025070804-08.xls",
+        "line_id": "shl9",
+        "rows": 17995,
+        "valid_time_points": 17993,
+        "time_min": "2025-07-08T04:00:13",
+        "time_max": "2025-07-08T09:00:05"
+      },
+      {
+        "file": "info_shl9_2025070809-12.xls",
+        "line_id": "shl9",
+        "rows": 14409,
+        "valid_time_points": 14407,
+        "time_min": "2025-07-08T09:00:06",
+        "time_max": "2025-07-08T13:00:12"
+      },
+      {
+        "file": "info_shl9_2025070813-15.xls",
+        "line_id": "shl9",
+        "rows": 10796,
+        "valid_time_points": 10794,
+        "time_min": "2025-07-08T13:00:13",
+        "time_max": "2025-07-08T16:00:06"
+      },
+      {
+        "file": "info_shl9_2025070816.xls",
+        "line_id": "shl9",
+        "rows": 3599,
+        "valid_time_points": 3597,
+        "time_min": "2025-07-08T16:00:07",
+        "time_max": "2025-07-08T17:00:03"
+      },
+      {
+        "file": "info_shl9_2025070817.xls",
+        "line_id": "shl9",
+        "rows": 617,
+        "valid_time_points": 615,
+        "time_min": "2025-07-08T17:00:04",
+        "time_max": "2025-07-08T17:10:18"
+      }
+    ]
+  },
+  "profile": {
+    "profile_name": "metro-real-traffic-20260220T123924Z",
+    "generated_at": "2026-02-20T12:39:24Z",
+    "source_data_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+    "currency": "USD",
+    "platform_overhead_month": 700.0,
+    "metric_definition": {
+      "base_wps": "mean sample count per active second from general.TIME_POINT",
+      "peak_multiplier": "clamped(peak_quantile_wps/base_wps)",
+      "peak_quantile": 0.95,
+      "min_peak_multiplier": 3.0,
+      "max_peak_multiplier": 12.0
+    },
+    "lines": [
+      {
+        "line_id": "shl9",
+        "line_name": "metro-shl9",
+        "base_wps": 1.0,
+        "peak_multiplier": 3.0,
+        "resource_tier": "standard",
+        "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+        "stats": {
+          "sample_count": 61475,
+          "active_seconds": 61475,
+          "covered_seconds": 61817,
+          "p95_wps": 1.0,
+          "p99_wps": 1.0,
+          "max_wps": 1.0,
+          "peak_quantile_wps": 1.0,
+          "peak_quantile": 0.95
+        }
+      }
+    ]
+  }
+}

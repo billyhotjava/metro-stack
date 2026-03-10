@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-02-22T10:09:21Z",
+  "version": "v3.0.1",
+  "items": [
+    {
+      "gate_id": "H-01",
+      "level": "hard",
+      "status": "pass",
+      "title": "Data contract passes with zero blocking errors",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/contract-validation-20260222T161753.json",
+      "detail": "ok=True error_count=0"
+    },
+    {
+      "gate_id": "H-02",
+      "level": "hard",
+      "status": "pass",
+      "title": "Dataset scale is sufficient for baseline training",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136/dataset-summary.json",
+      "detail": "window_count=3068 feature_count=145"
+    },
+    {
+      "gate_id": "H-03",
+      "level": "hard",
+      "status": "pass",
+      "title": "Training artifacts are valid",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain/training-metrics.json",
+      "detail": "threshold=3.029653 valid_windows=614 best_valid_loss=0.299009"
+    },
+    {
+      "gate_id": "H-04",
+      "level": "hard",
+      "status": "pass",
+      "title": "Offline scoring produces controllable alert/event ratio",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-04/20260222T164731/scoring-summary.json",
+      "detail": "window_count=614 alert_ratio=0.0179 event_count=2"
+    },
+    {
+      "gate_id": "H-05",
+      "level": "hard",
+      "status": "pass",
+      "title": "Streaming SLA and threshold hotload are both verified",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T180518/stream-summary.json",
+      "detail": "sla_p95_pass=True threshold_update_count=1"
+    },
+    {
+      "gate_id": "H-06",
+      "level": "hard",
+      "status": "pass",
+      "title": "Drift-trigger retrain is executable",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/drift-summary.json",
+      "detail": "retrain_ok=True"
+    },
+    {
+      "gate_id": "H-07",
+      "level": "hard",
+      "status": "pass",
+      "title": "Model governance canary gate and prod promotion pass",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-04/20260222T180111/registry-summary.json",
+      "detail": "canary_pass=True prod_version=metro-lstm-ae-v2-retrain"
+    },
+    {
+      "gate_id": "H-08",
+      "level": "hard",
+      "status": "pass",
+      "title": "Root-cause explanation is generated for anomaly events",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-01/20260222T180212/root-cause-summary.json",
+      "detail": "event_count=1"
+    },
+    {
+      "gate_id": "H-09",
+      "level": "hard",
+      "status": "pass",
+      "title": "Ticket feedback loop is effective",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-02/20260222T180541/feedback-loop-summary.json",
+      "detail": "closed_loop_effective=True feedback_event_count=1"
+    },
+    {
+      "gate_id": "H-10",
+      "level": "hard",
+      "status": "pass",
+      "title": "Multi-line rollout and capacity plan are available",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-03/20260222T180910/rollout-capacity-summary.json",
+      "detail": "line_count=2 total_required_instances=2 annual_budget=9408.00"
+    },
+    {
+      "gate_id": "S-01",
+      "level": "soft",
+      "status": "pass",
+      "title": "Threshold strategy tuning output exists",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-02/20260222T165250/threshold-lab-summary.json",
+      "detail": "selected_strategy=static"
+    },
+    {
+      "gate_id": "S-02",
+      "level": "soft",
+      "status": "pass",
+      "title": "Alert denoise suppresses noise without event explosion",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-03/20260222T165416/denoise-summary.json",
+      "detail": "source_event_count=1 final_event_count=1"
+    },
+    {
+      "gate_id": "S-03",
+      "level": "soft",
+      "status": "pass",
+      "title": "Hyperparameter tuning has successful candidates",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T165928/tuning-summary.json",
+      "detail": "trial_count=4 success_count=4"
+    },
+    {
+      "gate_id": "S-04",
+      "level": "soft",
+      "status": "pass",
+      "title": "Release gate checklist is consistent",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-04/20260222T180111/release-gate-checklist.json",
+      "detail": "canary_gate_pass=True"
+    },
+    {
+      "gate_id": "S-05",
+      "level": "soft",
+      "status": "pass",
+      "title": "Line rollout validation passes",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-03/20260222T180910/line-rollout-validation.json",
+      "detail": "validated=True"
+    },
+    {
+      "gate_id": "S-06",
+      "level": "soft",
+      "status": "pass",
+      "title": "Budget estimate is present",
+      "evidence": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-03/20260222T180910/annual-budget-estimate.json",
+      "detail": "annual_budget_estimate=9408.00"
+    }
+  ]
+}

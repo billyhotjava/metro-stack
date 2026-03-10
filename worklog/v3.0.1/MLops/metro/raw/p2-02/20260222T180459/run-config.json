@@ -1,0 +1,15 @@
+{
+  "dataset_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "model_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T180459",
+  "split": "valid",
+  "threshold": null,
+  "threshold_config_file": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T180459/threshold-runtime.json",
+  "hotload_check_interval": 1,
+  "emit_interval_ms": 5,
+  "min_event_windows": 2,
+  "max_gap_windows": 1,
+  "severity_medium_ratio": 1.5,
+  "severity_high_ratio": 2.0,
+  "device": "cpu"
+}

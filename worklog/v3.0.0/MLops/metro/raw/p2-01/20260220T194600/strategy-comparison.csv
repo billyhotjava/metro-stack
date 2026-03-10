@@ -1,0 +1,5 @@
+strategy_id,mode,quantile,threshold_mean,raw_alert_windows,alert_windows,event_count,critical_coverage,selected
+static_q0995,static,0.995,3.026216317,11,11,2,1.000000,0
+static_q099,static,0.99,2.827840869,11,11,2,1.000000,1
+static_q0985,static,0.985,2.272030901,12,12,2,1.000000,0
+dynamic_q0995_lb200,dynamic,0.995,2.267752541,14,15,3,0.666667,0

@@ -1,0 +1,2123 @@
+package com.yuzhi.dts.ingestion.service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.yuzhi.dts.ingestion.domain.IngestionExecution;
+import com.yuzhi.dts.ingestion.domain.IngestionTask;
+import com.yuzhi.dts.ingestion.repository.IngestionExecutionRepository;
+import com.yuzhi.dts.ingestion.repository.IngestionTaskRepository;
+import com.yuzhi.dts.ingestion.service.audit.AuditService;
+import com.yuzhi.dts.ingestion.service.dto.IngestionIncrementalAuditDTO;
+import com.yuzhi.dts.ingestion.service.dto.IngestionIncrementalAuditSummaryDTO;
+import com.yuzhi.dts.ingestion.service.dto.IngestionExecutionDTO;
+import com.yuzhi.dts.ingestion.service.dto.IngestionGovernanceOverviewDTO;
+import com.yuzhi.dts.ingestion.service.dto.IngestionExecutionObservabilityDTO;
+import com.yuzhi.dts.ingestion.service.dto.IngestionIncrementalStateDTO;
+import com.yuzhi.dts.ingestion.service.dto.IngestionTaskDTO;
+import com.yuzhi.dts.ingestion.service.etl.AddaxJobService;
+import com.yuzhi.dts.ingestion.service.etl.AirflowAdapter;
+import com.yuzhi.dts.ingestion.service.etl.AirflowClient;
+import com.yuzhi.dts.ingestion.service.etl.AirflowDagService;
+import com.yuzhi.dts.ingestion.service.etl.IncrementalSyncService;
+import com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier;
+import com.yuzhi.dts.ingestion.service.mapper.IngestionExecutionMapper;
+import com.yuzhi.dts.ingestion.service.mapper.IngestionTaskMapper;
+import com.yuzhi.dts.common.audit.AuditStage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.concurrent.CompletableFuture;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * 数据入湖任务服务
+ * 提供任务的CRUD操作、执行和监控功能
+ * 所有操作自动记录审计信息（通过AbstractAuditingEntity）
+ */
+@Service
+@Transactional
+public class IngestionTaskService {
+
+    private static final Logger log = LoggerFactory.getLogger(IngestionTaskService.class);
+    private static final ZoneId OBSERVABILITY_ZONE = ZoneId.of("Asia/Shanghai");
+    private static final DateTimeFormatter OBSERVABILITY_DAY_FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE;
+    private static final ZoneId GOVERNANCE_DEFAULT_ZONE = ZoneId.of("Asia/Shanghai");
+    private static final Duration GOVERNANCE_QUEUE_MAX_WAIT = Duration.ofSeconds(30);
+    private static final Duration GOVERNANCE_QUEUE_POLL_INTERVAL = Duration.ofSeconds(2);
+    private static final List<String> IN_PROGRESS_STATUSES = List.of("running", "preparing");
+
+    private final IngestionTaskRepository taskRepository;
+    private final IngestionExecutionRepository executionRepository;
+    private final IngestionTaskMapper taskMapper;
+    private final IngestionExecutionMapper executionMapper;
+    private final AddaxJobService addaxJobService;
+    private final AirflowAdapter airflowAdapter;
+    private final AirflowClient airflowClient;
+    private final AirflowDagService airflowDagService;
+    private final com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver sourceResolver;
+    private final com.yuzhi.dts.ingestion.service.etl.TargetTableProvisioner targetTableProvisioner;
+    private final IncrementalSyncService incrementalSyncService;
+    private final AuditService auditService;
+    private final IngestionTaskChangeLogService changeLogService;
+
+    public IngestionTaskService(
+        IngestionTaskRepository taskRepository,
+        IngestionExecutionRepository executionRepository,
+        IngestionTaskMapper taskMapper,
+        IngestionExecutionMapper executionMapper,
+        AddaxJobService addaxJobService,
+        AirflowAdapter airflowAdapter,
+        AirflowClient airflowClient,
+        AirflowDagService airflowDagService,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver sourceResolver,
+        com.yuzhi.dts.ingestion.service.etl.TargetTableProvisioner targetTableProvisioner,
+        IncrementalSyncService incrementalSyncService,
+        AuditService auditService,
+        IngestionTaskChangeLogService changeLogService
+    ) {
+        this.taskRepository = taskRepository;
+        this.executionRepository = executionRepository;
+        this.taskMapper = taskMapper;
+        this.executionMapper = executionMapper;
+        this.addaxJobService = addaxJobService;
+        this.airflowAdapter = airflowAdapter;
+        this.airflowClient = airflowClient;
+        this.airflowDagService = airflowDagService;
+        this.sourceResolver = sourceResolver;
+        this.targetTableProvisioner = targetTableProvisioner;
+        this.incrementalSyncService = incrementalSyncService;
+        this.auditService = auditService;
+        this.changeLogService = changeLogService;
+    }
+
+    /**
+     * 创建新任务
+     * 审计信息会自动填充（createdBy, createdDate）
+     */
+    public IngestionTaskDTO create(IngestionTaskDTO dto) {
+        return create(dto, null, false);
+    }
+
+    public IngestionTaskDTO create(IngestionTaskDTO dto, com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolvedSource) {
+        return create(dto, resolvedSource, false);
+    }
+
+    public IngestionTaskDTO create(
+        IngestionTaskDTO dto,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolvedSource,
+        boolean skipJob
+    ) {
+        log.info("Creating new ingestion task: {} (skipJob={})", dto.getName(), skipJob);
+
+        IngestionTask task = taskMapper.toEntity(dto);
+
+        if (!skipJob) {
+            // 生成Addax Job JSON
+            try {
+                com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource source =
+                    resolveSource(task, resolvedSource);
+                AddaxJobService.AddaxJobResult jobResult = source == null
+                    ? addaxJobService.createJobFromTask(task)
+                    : addaxJobService.createJobFromTask(task, source.readerType(), source.readerConfig());
+                if (source != null && StringUtils.hasText(source.readerType())) {
+                    task.setSourceType(source.readerType());
+                }
+                task.setAddaxJobPath(jobResult.jobPath());
+            } catch (Exception e) {
+                log.error("Failed to generate Addax job for task: {}", dto.getName(), e);
+                auditService.auditAction(
+                    "INGESTION_TASK_CREATE",
+                    AuditStage.FAIL,
+                    dto.getName(),
+                    Map.of("error", e.getMessage())
+                );
+                throw new RuntimeException("Failed to generate Addax job", e);
+            }
+        } else {
+            try {
+                com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource source =
+                    resolveSource(task, resolvedSource);
+                if (source != null && StringUtils.hasText(source.readerType())) {
+                    task.setSourceType(source.readerType());
+                }
+            } catch (Exception ex) {
+                log.warn("Skip Addax job generation; failed to resolve source type: {}", ex.getMessage());
+            }
+        }
+
+        task.setStatus("draft");
+        IngestionTask savedTask = taskRepository.save(task);
+        if (!skipJob) {
+            savedTask = ensureAirflowDag(savedTask);
+        }
+
+        log.info("Created ingestion task with ID: {} by user: {}", savedTask.getId(), savedTask.getCreatedBy());
+
+        try {
+            changeLogService.recordTaskCreate(savedTask);
+        } catch (Exception ex) {
+            log.warn("Failed to record change log for task create: {}", savedTask.getId(), ex);
+        }
+
+        // 记录审计
+        auditService.auditAction(
+            "INGESTION_TASK_CREATE",
+            AuditStage.SUCCESS,
+            savedTask.getName(),
+            Map.of("taskId", savedTask.getId(), "operator", savedTask.getCreatedBy())
+        );
+
+        return taskMapper.toDto(savedTask);
+    }
+
+    /**
+     * 更新任务
+     * 审计信息会自动更新（lastModifiedBy, lastModifiedDate）
+     */
+    public IngestionTaskDTO update(Long id, IngestionTaskDTO dto) {
+        log.info("Updating ingestion task ID: {}", id);
+
+        return taskRepository.findById(id)
+            .map(existingTask -> {
+                IngestionTask before = snapshot(existingTask);
+                taskMapper.partialUpdate(existingTask, dto);
+                if (dto.getSyncConfig() != null) {
+                    existingTask.setSyncConfig(dto.getSyncConfig());
+                }
+                // 如果配置改变，重新生成Addax Job JSON
+                boolean sourceChanged = !java.util.Objects.equals(before.getSourceDataSourceId(), existingTask.getSourceDataSourceId());
+                boolean configChanged = sourceChanged
+                    || !java.util.Objects.equals(before.getSourceConfig(), existingTask.getSourceConfig())
+                    || !java.util.Objects.equals(before.getSyncMode(), existingTask.getSyncMode())
+                    || !java.util.Objects.equals(before.getSyncConfig(), existingTask.getSyncConfig())
+                    || !java.util.Objects.equals(before.getDestinationType(), existingTask.getDestinationType())
+                    || !java.util.Objects.equals(before.getDestinationConfig(), existingTask.getDestinationConfig())
+                    || !java.util.Objects.equals(before.getTableMapping(), existingTask.getTableMapping())
+                    || !java.util.Objects.equals(before.getAddaxConfig(), existingTask.getAddaxConfig());
+
+                if (configChanged) {
+                    try {
+                        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource source = resolveSource(existingTask, null);
+                        AddaxJobService.AddaxJobResult jobResult = source == null
+                            ? addaxJobService.createJobFromTask(existingTask)
+                            : addaxJobService.createJobFromTask(existingTask, source.readerType(), source.readerConfig());
+                        if (source != null && StringUtils.hasText(source.readerType())) {
+                            existingTask.setSourceType(source.readerType());
+                        }
+                        existingTask.setAddaxJobPath(jobResult.jobPath());
+                    } catch (Exception e) {
+                        log.error("Failed to regenerate Addax job for task: {}", id, e);
+                        throw new RuntimeException("Failed to regenerate Addax job", e);
+                    }
+                }
+
+                IngestionTask updatedTask = taskRepository.save(existingTask);
+                updatedTask = ensureAirflowDag(updatedTask);
+                log.info("Updated ingestion task ID: {} by user: {}", id, updatedTask.getLastModifiedBy());
+
+                try {
+                    changeLogService.recordTaskUpdate(before, updatedTask);
+                } catch (Exception ex) {
+                    log.warn("Failed to record change log for task update: {}", id, ex);
+                }
+
+                return taskMapper.toDto(updatedTask);
+            })
+            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + id));
+    }
+
+    /**
+     * 获取任务详情
+     */
+    @Transactional(readOnly = true)
+    public Optional<IngestionTaskDTO> findOne(Long id) {
+        log.debug("Request to get IngestionTask : {}", id);
+        return taskRepository.findById(id)
+            .map(taskMapper::toDto);
+    }
+
+    @Transactional(readOnly = true)
+    public List<IngestionIncrementalStateDTO> getIncrementalStates(Long taskId) {
+        if (taskId == null || !taskRepository.existsById(taskId)) {
+            throw new IllegalArgumentException("Task not found: " + taskId);
+        }
+        return incrementalSyncService.listCheckpointStates(taskId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<IngestionIncrementalAuditDTO> getIncrementalAudits(Long taskId, Long executionId) {
+        if (taskId == null || !taskRepository.existsById(taskId)) {
+            throw new IllegalArgumentException("Task not found: " + taskId);
+        }
+        return incrementalSyncService.listCheckpointAudits(taskId, executionId);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<IngestionIncrementalAuditDTO> getIncrementalAuditsPage(
+        Long taskId,
+        Long executionId,
+        Collection<Long> executionIds,
+        Instant from,
+        Instant to,
+        Pageable pageable,
+        String tableName,
+        String status
+    ) {
+        if (taskId == null || !taskRepository.existsById(taskId)) {
+            throw new IllegalArgumentException("Task not found: " + taskId);
+        }
+        return incrementalSyncService.listCheckpointAuditsPage(taskId, executionId, executionIds, from, to, pageable, tableName, status);
+    }
+
+    @Transactional(readOnly = true)
+    public IngestionIncrementalAuditSummaryDTO getIncrementalAuditsSummary(
+        Long taskId,
+        Long executionId,
+        Collection<Long> executionIds,
+        Instant from,
+        Instant to,
+        String tableName,
+        String status
+    ) {
+        if (taskId == null || !taskRepository.existsById(taskId)) {
+            throw new IllegalArgumentException("Task not found: " + taskId);
+        }
+        return incrementalSyncService.summarizeCheckpointAudits(taskId, executionId, executionIds, from, to, tableName, status);
+    }
+
+    /**
+     * 获取任务列表
+     */
+    @Transactional(readOnly = true)
+    public Page<IngestionTaskDTO> findAll(String status, Pageable pageable) {
+        log.debug("Request to get all IngestionTasks with status: {}", status);
+        if (status != null && !status.isEmpty()) {
+            return taskRepository.findByStatus(status, pageable)
+                .map(taskMapper::toDto);
+        }
+        return taskRepository.findAll(pageable)
+            .map(taskMapper::toDto);
+    }
+
+    /**
+     * 根据源数据源ID查询任务列表
+     */
+    @Transactional(readOnly = true)
+    public List<IngestionTaskDTO> findBySourceDataSourceId(java.util.UUID sourceDataSourceId, boolean includeDeleted) {
+        if (sourceDataSourceId == null) {
+            return List.of();
+        }
+        List<IngestionTask> tasks = taskRepository.findBySourceDataSourceId(sourceDataSourceId);
+        if (!includeDeleted) {
+            tasks = tasks.stream()
+                .filter(task -> !"deleted".equalsIgnoreCase(task.getStatus()))
+                .toList();
+        }
+        return tasks.stream().map(taskMapper::toDto).toList();
+    }
+
+    /**
+     * 删除任务（硬删除 + 级联清理）
+     * 清理执行记录、变更记录、Addax 作业与 DAG 文件
+     */
+    public IngestionTaskDTO delete(Long id) {
+        log.info("Request to delete IngestionTask : {}", id);
+        IngestionTask task = taskRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + id));
+        try {
+            executionRepository.deleteByTaskId(id);
+        } catch (Exception ex) {
+            log.warn("Failed to delete executions for task {}: {}", id, ex.getMessage());
+        }
+        try {
+            incrementalSyncService.clearCheckpointByTaskId(id);
+        } catch (Exception ex) {
+            log.warn("Failed to delete incremental checkpoints for task {}: {}", id, ex.getMessage());
+        }
+        try {
+            changeLogService.deleteByTaskId(id);
+        } catch (Exception ex) {
+            log.warn("Failed to delete change logs for task {}: {}", id, ex.getMessage());
+        }
+        try {
+            addaxJobService.deleteJobIfExists(task.getAddaxJobPath());
+        } catch (Exception ex) {
+            log.warn("Failed to delete Addax job for task {}: {}", id, ex.getMessage());
+        }
+        try {
+            airflowDagService.deleteDagForTask(task);
+        } catch (Exception ex) {
+            log.warn("Failed to delete Airflow DAG for task {}: {}", id, ex.getMessage());
+        }
+        taskRepository.delete(task);
+        log.info("Deleted ingestion task ID: {} by user: {}", id, task.getLastModifiedBy());
+        return taskMapper.toDto(task);
+    }
+
+    /**
+     * 执行任务
+     * 创建执行记录并触发Addax任务
+     */
+    public IngestionExecutionDTO execute(Long taskId) {
+        return execute(taskId, "MANUAL");
+    }
+
+    private IngestionExecutionDTO execute(Long taskId, String triggerMode) {
+        log.info("Executing ingestion task ID: {}", taskId);
+
+        IngestionTask task = taskRepository.findById(taskId)
+            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + taskId));
+
+        if (!"active".equals(task.getStatus()) && !"draft".equals(task.getStatus())) {
+            throw new IllegalStateException("Task is not in executable status: " + task.getStatus());
+        }
+        GovernancePolicy policy = resolveGovernancePolicy(task);
+        if (!isWithinExecutionWindow(policy)) {
+            throw new IllegalStateException("不在允许执行窗口内，当前策略窗口: " + policy.windowDisplay());
+        }
+        Optional<IngestionExecution> latestExecution = executionRepository.findFirstByTaskIdOrderByCreatedAtDesc(taskId);
+        if (latestExecution.isPresent()
+            && ("running".equalsIgnoreCase(latestExecution.get().getStatus())
+                || "preparing".equalsIgnoreCase(latestExecution.get().getStatus()))
+            && policy.maxConcurrentRuns() <= 1) {
+            throw new IllegalStateException("任务仍在运行中，请稍后重试");
+        }
+        // 创建执行记录（先在内存中保留 createdAt，用于统计治理排队等待时长）
+        IngestionExecution execution = new IngestionExecution();
+        execution.setTask(task);
+        execution.setStatus("preparing");
+        execution.setCreatedAt(Instant.now());
+        execution.setReplaceMode(resolveReplaceMode(task));
+        execution.setTriggerMode(normalizeTriggerMode(triggerMode));
+
+        try {
+            IngestionExecution savedPreparingExecution = executionRepository.save(execution);
+            if (savedPreparingExecution != null) {
+                execution = savedPreparingExecution;
+            }
+
+            String governanceBlockedReason = evaluateGovernanceBlock(task, policy, execution.getId());
+            if (StringUtils.hasText(governanceBlockedReason)) {
+                if ("QUEUE".equalsIgnoreCase(policy.rejectPolicy())) {
+                    boolean ready = waitForGovernanceSlot(
+                        task,
+                        policy,
+                        execution.getId(),
+                        GOVERNANCE_QUEUE_MAX_WAIT,
+                        GOVERNANCE_QUEUE_POLL_INTERVAL
+                    );
+                    if (!ready) {
+                        throw new IllegalStateException(
+                            "触发治理队列等待超时(" + GOVERNANCE_QUEUE_MAX_WAIT.toSeconds() + "s)："
+                                + governanceBlockedReason
+                        );
+                    }
+                } else {
+                    throw new IllegalStateException(governanceBlockedReason);
+                }
+            }
+
+            boolean airflowEnabled = isAirflowEnabled(task);
+            com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource source = resolveSource(task, null);
+            Map<String, Object> runtimeReaderOverrides = incrementalSyncService.buildReaderRuntimeOverrides(task, source);
+            task = ensureAddaxJobExists(task, source, runtimeReaderOverrides);
+            execution.setDroppedTables(resolveDroppedTables(task));
+            // File sources cannot use ensureTargetTables because dts-ingestion cannot reach the
+            // target database directly. CREATE TABLE DDL is injected into the Addax writer preSql
+            // instead (see AddaxJobService.injectFileSourceCreateTablePreSql).
+            if (!isFileSourceType(task.getSourceType())) {
+                targetTableProvisioner.ensureTargetTables(task, source == null ? null : source.readerConfig());
+            }
+            // Resolve actual column names for PostgreSQL writers to work around Addax 6.0.8 quoteColumn bug
+            addaxJobService.resolveWriterColumnsIfNeeded(task.getAddaxJobPath());
+            if (airflowEnabled && task.getAirflowEnabled() == null) {
+                task.setAirflowEnabled(true);
+                task = taskRepository.save(task);
+            }
+            if (airflowEnabled) {
+                boolean forceDagRefresh = task.getLastExecutedAt() == null;
+                task = ensureAirflowDag(task, forceDagRefresh);
+            }
+            execution.setStartTime(Instant.now());
+
+            // 触发Airflow DAG
+            if (airflowEnabled) {
+                String airflowJobPath = addaxJobService.toContainerJobPath(task.getAddaxJobPath());
+                if (!StringUtils.hasText(airflowJobPath)) {
+                    throw new IllegalStateException("Addax 作业路径无效，请先重建作业");
+                }
+                Map<String, Object> conf = new java.util.LinkedHashMap<>();
+                conf.put("job_path", airflowJobPath);
+                conf.put("task_id", taskId);
+                conf.put("task_name", StringUtils.hasText(task.getName()) ? task.getName() : ("task-" + taskId));
+                if (StringUtils.hasText(policy.priority())) {
+                    conf.put("priority", policy.priority());
+                }
+                if (StringUtils.hasText(policy.rejectPolicy())) {
+                    conf.put("reject_policy", policy.rejectPolicy());
+                }
+                if (StringUtils.hasText(policy.projectKey())) {
+                    conf.put("project_key", policy.projectKey());
+                }
+
+                Map<String, Object> airflowResult = airflowAdapter.triggerIfRequested(
+                    new AirflowAdapter.AirflowRequest(
+                        true, 
+                        task.getAirflowDagId(), 
+                        null, 
+                        null, 
+                        null
+                    ),
+                    conf,
+                    true // runNow
+                );
+                log.info("Airflow trigger result for task {}: {}", taskId, airflowResult);
+                String status = airflowResult == null ? null : String.valueOf(airflowResult.get("status"));
+                if (!"triggered".equalsIgnoreCase(status)) {
+                    String message = airflowResult == null ? null : String.valueOf(airflowResult.get("message"));
+                    String code = airflowResult == null ? null : String.valueOf(airflowResult.get("code"));
+                    String normalizedCode = (code == null || "null".equalsIgnoreCase(code) || code.isBlank()) ? null : code.trim();
+                    String normalizedMessage = (message == null || "null".equalsIgnoreCase(message) || message.isBlank())
+                        ? null
+                        : message.trim();
+                    String detail = normalizedMessage;
+                    if (normalizedCode != null) {
+                        detail = normalizedMessage == null ? "[" + normalizedCode + "]" : "[" + normalizedCode + "] " + normalizedMessage;
+                    }
+                    throw new IllegalStateException(
+                        "Airflow 触发失败" + (detail == null ? "" : (": " + detail))
+                    );
+                }
+                String dagRunId = extractDagRunId(airflowResult);
+                if (StringUtils.hasText(dagRunId)) {
+                    execution.setExecutionId(dagRunId);
+                } else {
+                    execution.setExecutionId("airflow-" + java.util.UUID.randomUUID().toString().substring(0, 8));
+                }
+            } else {
+                // 如果未启用Airflow，记录为手动执行
+                execution.setExecutionId("manual-" + java.util.UUID.randomUUID().toString().substring(0, 8));
+            }
+
+            execution.setStatus("running");
+            IngestionExecution savedRunningExecution = executionRepository.save(execution);
+            if (savedRunningExecution != null) {
+                execution = savedRunningExecution;
+            }
+
+            // 更新任务的最后执行信息
+            task.setLastExecutedAt(Instant.now());
+            task.setLastExecutionStatus("running");
+            task.setStatus("active");
+            taskRepository.save(task);
+
+            log.info("Started execution {} for task ID: {}", execution.getExecutionId(), taskId);
+
+            // 记录审计
+            Map<String, Object> successMeta = new java.util.LinkedHashMap<>();
+            successMeta.put("taskId", taskId);
+            successMeta.put("executionId", execution.getId());
+            String operator = null;
+            if (execution.getTask() != null) {
+                operator = execution.getTask().getLastModifiedBy();
+                if (!StringUtils.hasText(operator)) {
+                    operator = execution.getTask().getCreatedBy();
+                }
+            }
+            if (!StringUtils.hasText(operator)) {
+                operator = "system";
+            }
+            successMeta.put("operator", operator);
+            auditService.auditAction(
+                "INGESTION_TASK_EXECUTE",
+                AuditStage.SUCCESS,
+                task.getName(),
+                successMeta
+            );
+
+            return executionMapper.toDto(execution);
+        } catch (Exception e) {
+            log.error("Failed to execute task ID: {}", taskId, e);
+
+            String failureMessage = extractFailureMessage(e);
+            String failureCategory = com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.classify(failureMessage);
+            String failureAdvice = com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.advice(failureCategory);
+
+            if (execution == null) {
+                execution = new IngestionExecution();
+                execution.setTask(task);
+            }
+            if (execution.getStartTime() == null) {
+                execution.setStartTime(execution.getCreatedAt() != null ? execution.getCreatedAt() : Instant.now());
+            }
+            if (!StringUtils.hasText(execution.getExecutionId())) {
+                execution.setExecutionId("failed-" + java.util.UUID.randomUUID().toString().substring(0, 8));
+            }
+            execution.setStatus("failed");
+            execution.setEndTime(Instant.now());
+            execution.setErrorMessage(failureMessage);
+            execution.setFailureCategory(failureCategory);
+            execution.setFailureAdvice(failureAdvice);
+            executionRepository.save(execution);
+
+            task.setLastExecutionStatus("failed");
+            taskRepository.save(task);
+
+            // 记录审计失败
+            Map<String, Object> meta = new java.util.LinkedHashMap<>();
+            meta.put("taskId", taskId);
+            meta.put("failureCategory", failureCategory);
+            meta.put("failureAdvice", failureAdvice);
+            if (StringUtils.hasText(failureMessage)) {
+                meta.put("error", failureMessage);
+            }
+            if (StringUtils.hasText(failureMessage) && failureMessage.contains("并发已达上限")) {
+                meta.put("governanceRejected", true);
+            }
+            auditService.auditAction(
+                "INGESTION_TASK_EXECUTE",
+                AuditStage.FAIL,
+                task.getName(),
+                meta
+            );
+
+            throw new RuntimeException(
+                StringUtils.hasText(failureMessage) ? "Failed to execute task: " + failureMessage : "Failed to execute task",
+                e
+            );
+        }
+    }
+
+    @Async("ingestionTaskExecutor")
+    public CompletableFuture<Void> executeAsync(Long taskId) {
+        try {
+            execute(taskId);
+        } catch (Exception ex) {
+            log.error("Async execution failed for task {}", taskId, ex);
+        }
+        return CompletableFuture.completedFuture(null);
+    }
+
+    public IngestionExecutionDTO retryExecution(Long taskId, Long executionId, String retryMode) {
+        if (taskId == null || executionId == null) {
+            throw new IllegalArgumentException("taskId and executionId are required");
+        }
+        IngestionTask task = taskRepository.findById(taskId)
+            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + taskId));
+        IngestionExecution execution = executionRepository.findById(executionId)
+            .orElseThrow(() -> new IllegalArgumentException("Execution not found: " + executionId));
+        if (execution.getTask() == null || !taskId.equals(execution.getTask().getId())) {
+            throw new IllegalArgumentException("Execution does not belong to task: " + taskId);
+        }
+        String mode = StringUtils.hasText(retryMode) ? retryMode.trim().toUpperCase(java.util.Locale.ROOT) : "FAILED_ONLY";
+        if (!"FAILED_ONLY".equals(mode) && !"FULL_RERUN".equals(mode)) {
+            throw new IllegalArgumentException("Unsupported retry mode: " + retryMode);
+        }
+        String previousStatus = toText(execution.getStatus());
+        if ("FAILED_ONLY".equals(mode)) {
+            boolean canRetry = "failed".equalsIgnoreCase(previousStatus) || "error".equalsIgnoreCase(previousStatus);
+            if (!canRetry) {
+                throw new IllegalStateException("仅失败执行可使用 FAILED_ONLY 重试模式");
+            }
+        }
+        String previousError = toText(execution.getErrorMessage());
+        String previousCategory = StringUtils.hasText(execution.getFailureCategory())
+            ? execution.getFailureCategory()
+            : (StringUtils.hasText(previousError)
+                ? com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.classify(previousError)
+                : null);
+        String previousAdvice = StringUtils.hasText(execution.getFailureAdvice())
+            ? execution.getFailureAdvice()
+            : (StringUtils.hasText(previousCategory)
+                ? com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.advice(previousCategory)
+                : null);
+        Map<String, Object> retryMeta = new java.util.LinkedHashMap<>();
+        retryMeta.put("taskId", taskId);
+        retryMeta.put("executionId", executionId);
+        retryMeta.put("retryMode", mode);
+        retryMeta.put("previousStatus", previousStatus == null ? "unknown" : previousStatus);
+        if (StringUtils.hasText(previousCategory)) {
+            retryMeta.put("previousFailureCategory", previousCategory);
+            retryMeta.put("previousFailureAdvice", previousAdvice);
+        }
+        auditService.auditAction(
+            "INGESTION_TASK_RETRY",
+            AuditStage.SUCCESS,
+            task.getName(),
+            retryMeta
+        );
+        return execute(taskId, mode);
+    }
+
+    private String normalizeTriggerMode(String triggerMode) {
+        String mode = toText(triggerMode);
+        if (!StringUtils.hasText(mode)) {
+            return "MANUAL";
+        }
+        String upper = mode.toUpperCase(java.util.Locale.ROOT);
+        if ("FAILED_ONLY".equals(upper) || "FULL_RERUN".equals(upper) || "MANUAL".equals(upper)) {
+            return upper;
+        }
+        return "MANUAL";
+    }
+
+
+    private String resolveReplaceMode(IngestionTask task) {
+        if (task == null) {
+            return null;
+        }
+        return "full_refresh".equalsIgnoreCase(task.getSyncMode()) ? "FULL_REPLACE" : "INCREMENTAL_OR_APPEND";
+    }
+
+    private String resolveDroppedTables(IngestionTask task) {
+        if (task == null) {
+            return null;
+        }
+        if (!"full_refresh".equalsIgnoreCase(task.getSyncMode())) {
+            return null;
+        }
+        if (!StringUtils.hasText(task.getAddaxJobPath())) {
+            return null;
+        }
+        List<String> tables = addaxJobService.listWriterTablesFromJob(task.getAddaxJobPath());
+        if (tables == null || tables.isEmpty()) {
+            return null;
+        }
+        return String.join(",", tables);
+    }
+    private IngestionTask ensureAddaxJobExists(IngestionTask task) {
+        return ensureAddaxJobExists(task, null, null);
+    }
+
+    private IngestionTask ensureAddaxJobExists(
+        IngestionTask task,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolvedSource
+    ) {
+        return ensureAddaxJobExists(task, resolvedSource, null);
+    }
+
+    private IngestionTask ensureAddaxJobExists(
+        IngestionTask task,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolvedSource,
+        Map<String, Object> runtimeReaderOverrides
+    ) {
+        if (task == null) {
+            return task;
+        }
+        if (resolvedSource != null || task.getSourceDataSourceId() != null) {
+            return rebuildAddaxJob(task, resolvedSource, runtimeReaderOverrides);
+        }
+        // File source tasks always rebuild to ensure preSql CREATE TABLE and
+        // explicit writer columns are up-to-date with current file metadata.
+        if (isFileSourceType(task.getSourceType())) {
+            return rebuildAddaxJob(task, null, runtimeReaderOverrides);
+        }
+        String jobPath = task.getAddaxJobPath();
+        if (StringUtils.hasText(jobPath)) {
+            Path path = Paths.get(jobPath);
+            if (Files.exists(path)
+                && !addaxJobService.needsJobRebuild(task)
+                && !addaxJobService.isJobConfigMalformed(path)) {
+                return task;
+            }
+        }
+        return rebuildAddaxJob(task, null, runtimeReaderOverrides);
+    }
+
+    private IngestionTask rebuildAddaxJob(
+        IngestionTask task,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolvedSource
+    ) {
+        return rebuildAddaxJob(task, resolvedSource, null);
+    }
+
+    private IngestionTask rebuildAddaxJob(
+        IngestionTask task,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolvedSource,
+        Map<String, Object> runtimeReaderOverrides
+    ) {
+        String operator = resolveOperator(task);
+        try {
+            com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource source =
+                resolveSource(task, resolvedSource);
+            AddaxJobService.AddaxJobResult jobResult = source == null
+                ? addaxJobService.createJobFromTask(task, null, null, runtimeReaderOverrides)
+                : addaxJobService.createJobFromTask(task, source.readerType(), source.readerConfig(), runtimeReaderOverrides);
+            if (source != null && StringUtils.hasText(source.readerType())) {
+                task.setSourceType(source.readerType());
+            }
+            task.setAddaxJobPath(jobResult.jobPath());
+            IngestionTask saved = taskRepository.save(task);
+            auditService.auditAction(
+                "INGESTION_TASK_JOB_REBUILD",
+                AuditStage.SUCCESS,
+                task.getName(),
+                Map.of(
+                    "summary",
+                    "重建 Addax 作业",
+                    "taskId",
+                    task.getId(),
+                    "jobPath",
+                    jobResult.jobPath(),
+                    "operator",
+                    operator
+                )
+            );
+            return saved;
+        } catch (Exception ex) {
+            auditService.auditAction(
+                "INGESTION_TASK_JOB_REBUILD",
+                AuditStage.FAIL,
+                task.getName(),
+                Map.of(
+                    "summary",
+                    "重建 Addax 作业失败",
+                    "taskId",
+                    task.getId(),
+                    "operator",
+                    operator,
+                    "error",
+                    ex.getMessage()
+                )
+            );
+            throw new IllegalStateException("Addax 作业文件缺失，重建失败: " + ex.getMessage(), ex);
+        }
+    }
+
+    private String resolveOperator(IngestionTask task) {
+        if (task == null) {
+            return "system";
+        }
+        if (StringUtils.hasText(task.getLastModifiedBy())) {
+            return task.getLastModifiedBy();
+        }
+        if (StringUtils.hasText(task.getCreatedBy())) {
+            return task.getCreatedBy();
+        }
+        return "system";
+    }
+
+    private void backfillExecutionsFromAirflow(Long taskId, int limit) {
+        if (taskId == null || limit <= 0) {
+            return;
+        }
+        IngestionTask task = taskRepository.findById(taskId).orElse(null);
+        if (task == null || !isAirflowEnabled(task) || !StringUtils.hasText(task.getAirflowDagId())) {
+            return;
+        }
+        Map<String, Object> payload = airflowClient.listDagRuns(task.getAirflowDagId(), Math.max(limit, 20)).orElse(null);
+        if (payload == null || !(payload.get("dag_runs") instanceof java.util.List<?> dagRuns)) {
+            return;
+        }
+        int inserted = 0;
+        for (Object runObj : dagRuns) {
+            if (!(runObj instanceof Map<?, ?> run)) {
+                continue;
+            }
+            Object runIdObj = firstNonBlank(run.get("dag_run_id"), run.get("dagRunId"), run.get("run_id"), run.get("runId"));
+            if (runIdObj == null) {
+                continue;
+            }
+            String runId = runIdObj.toString().trim();
+            if (!StringUtils.hasText(runId)) {
+                continue;
+            }
+            if (executionRepository.findFirstByTaskIdAndExecutionId(taskId, runId).isPresent()) {
+                continue;
+            }
+            IngestionExecution execution = new IngestionExecution();
+            execution.setTask(task);
+            execution.setExecutionId(runId);
+            execution.setStatus(mapAirflowState(toText(run.get("state"))));
+            execution.setStartTime(parseAirflowInstant(firstNonBlank(run.get("start_date"), run.get("execution_date"), run.get("logical_date"))));
+            execution.setEndTime(parseAirflowInstant(run.get("end_date")));
+            if (execution.getStartTime() == null) {
+                execution.setStartTime(Instant.now());
+            }
+            if ("failed".equalsIgnoreCase(execution.getStatus())) {
+                String note = toText(firstNonBlank(run.get("note"), run.get("message")));
+                if (StringUtils.hasText(note)) {
+                    execution.setErrorMessage(note);
+                    String failureCategory = com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.classify(note);
+                    execution.setFailureCategory(failureCategory);
+                    execution.setFailureAdvice(com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.advice(failureCategory));
+                }
+            }
+            executionRepository.save(execution);
+            inserted++;
+        }
+        if (inserted > 0) {
+            log.info("Backfilled {} execution records for task {} from Airflow dag {}", inserted, taskId, task.getAirflowDagId());
+        }
+    }
+
+    private String mapAirflowState(String state) {
+        if (!StringUtils.hasText(state)) {
+            return "running";
+        }
+        String normalized = state.trim().toLowerCase(java.util.Locale.ROOT);
+        if ("success".equals(normalized)) {
+            return "success";
+        }
+        if ("failed".equals(normalized) || "error".equals(normalized)) {
+            return "failed";
+        }
+        return "running";
+    }
+
+    private String toText(Object value) {
+        if (value == null) {
+            return null;
+        }
+        String text = value.toString().trim();
+        return StringUtils.hasText(text) ? text : null;
+    }
+
+    private String extractFailureMessage(Throwable throwable) {
+        if (throwable == null) {
+            return "Unknown error";
+        }
+        java.util.LinkedHashSet<String> parts = new java.util.LinkedHashSet<>();
+        Throwable cursor = throwable;
+        int hops = 0;
+        while (cursor != null && hops < 8) {
+            String message = sanitizeErrorText(cursor.getMessage());
+            if (StringUtils.hasText(message)) {
+                parts.add(message);
+            }
+            cursor = cursor.getCause();
+            hops++;
+        }
+        if (parts.isEmpty()) {
+            return throwable.getClass().getSimpleName();
+        }
+        return truncateText(String.join(" | ", parts), 3000);
+    }
+
+    private String sanitizeErrorText(String value) {
+        if (!StringUtils.hasText(value)) {
+            return null;
+        }
+        String normalized = value
+            .replace('\r', ' ')
+            .replace('\n', ' ')
+            .replaceAll("\\s+", " ")
+            .trim();
+        return StringUtils.hasText(normalized) ? normalized : null;
+    }
+
+    private String truncateText(String value, int maxLen) {
+        if (!StringUtils.hasText(value) || maxLen <= 0 || value.length() <= maxLen) {
+            return value;
+        }
+        return value.substring(0, maxLen - 3) + "...";
+    }
+
+    private Instant parseAirflowInstant(Object value) {
+        if (value == null) {
+            return null;
+        }
+        String text = value.toString().trim();
+        if (!StringUtils.hasText(text)) {
+            return null;
+        }
+        try {
+            return Instant.parse(text);
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private String extractDagRunId(Map<String, Object> airflowResult) {
+        if (airflowResult == null) {
+            return null;
+        }
+        Object payload = airflowResult.get("payload");
+        if (!(payload instanceof Map<?, ?> payloadMap)) {
+            return null;
+        }
+        Object dagRunId =
+            firstNonBlank(payloadMap.get("dag_run_id"), payloadMap.get("dagRunId"), payloadMap.get("run_id"), payloadMap.get("runId"));
+        return dagRunId == null ? null : dagRunId.toString().trim();
+    }
+
+    private Object firstNonBlank(Object... values) {
+        if (values == null) {
+            return null;
+        }
+        for (Object value : values) {
+            if (value == null) {
+                continue;
+            }
+            String text = value.toString().trim();
+            if (StringUtils.hasText(text)) {
+                return value;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 获取任务的执行历史
+     */
+    @Transactional
+    public Page<IngestionExecutionDTO> getExecutions(Long taskId, Pageable pageable) {
+        return getExecutions(taskId, pageable, null, null);
+    }
+
+    @Transactional
+    public Page<IngestionExecutionDTO> getExecutions(Long taskId, Pageable pageable, String status, String failureCategory) {
+        log.debug("Request to get executions for task: {} status={} failureCategory={}", taskId, status, failureCategory);
+        Page<IngestionExecutionDTO> page = queryExecutions(taskId, pageable, status, failureCategory).map(executionMapper::toDto);
+        if (page.hasContent()) {
+            return page;
+        }
+        backfillExecutionsFromAirflow(taskId, pageable == null ? 20 : pageable.getPageSize());
+        return queryExecutions(taskId, pageable, status, failureCategory).map(executionMapper::toDto);
+    }
+
+    private Page<IngestionExecution> queryExecutions(Long taskId, Pageable pageable, String status, String failureCategory) {
+        String normalizedStatus = toText(status);
+        List<String> normalizedFailureCategories = parseFailureCategories(failureCategory);
+        if (StringUtils.hasText(normalizedStatus) && normalizedFailureCategories.size() > 1) {
+            return executionRepository.findByTaskIdAndStatusIgnoreCaseAndFailureCategoriesIgnoreCase(
+                taskId,
+                normalizedStatus,
+                normalizedFailureCategories,
+                pageable
+            );
+        }
+        if (StringUtils.hasText(normalizedStatus) && normalizedFailureCategories.size() == 1) {
+            return executionRepository.findByTaskIdAndStatusIgnoreCaseAndFailureCategoryIgnoreCase(
+                taskId,
+                normalizedStatus,
+                normalizedFailureCategories.get(0),
+                pageable
+            );
+        }
+        if (StringUtils.hasText(normalizedStatus)) {
+            return executionRepository.findByTaskIdAndStatusIgnoreCase(taskId, normalizedStatus, pageable);
+        }
+        if (normalizedFailureCategories.size() > 1) {
+            return executionRepository.findByTaskIdAndFailureCategoriesIgnoreCase(taskId, normalizedFailureCategories, pageable);
+        }
+        if (normalizedFailureCategories.size() == 1) {
+            return executionRepository.findByTaskIdAndFailureCategoryIgnoreCase(taskId, normalizedFailureCategories.get(0), pageable);
+        }
+        return executionRepository.findByTaskId(taskId, pageable);
+    }
+
+    private List<String> parseFailureCategories(String value) {
+        String normalized = toText(value);
+        if (!StringUtils.hasText(normalized)) {
+            return List.of();
+        }
+        List<String> categories = new ArrayList<>();
+        for (String part : normalized.split("[,;|\\s]+")) {
+            String item = toText(part);
+            if (!StringUtils.hasText(item)) {
+                continue;
+            }
+            String upper = item.toUpperCase(java.util.Locale.ROOT);
+            if (!categories.contains(upper)) {
+                categories.add(upper);
+            }
+        }
+        return categories;
+    }
+
+    @Transactional(readOnly = true)
+    public IngestionExecutionObservabilityDTO getExecutionObservability(
+        Long taskId,
+        String sourceType,
+        UUID sourceDataSourceId,
+        Instant from,
+        Instant to,
+        Integer days,
+        Integer timeoutMinutes
+    ) {
+        int safeDays = days == null ? 7 : Math.max(1, Math.min(days, 90));
+        int safeTimeoutMinutes = timeoutMinutes == null ? 10 : Math.max(1, Math.min(timeoutMinutes, 24 * 60));
+        Instant windowEnd = to == null ? Instant.now() : to;
+        Instant windowStart = from == null ? windowEnd.minus(Duration.ofDays(safeDays)) : from;
+        if (windowStart.isAfter(windowEnd)) {
+            throw new IllegalArgumentException("windowStart cannot be after windowEnd");
+        }
+
+        String normalizedSourceType = toText(sourceType);
+        List<IngestionExecution> executions = taskId == null
+            ? executionRepository.findByCreatedAtBetweenOrderByCreatedAtAsc(windowStart, windowEnd)
+            : executionRepository.findByTaskIdAndCreatedAtBetweenOrderByCreatedAtAsc(taskId, windowStart, windowEnd);
+
+        if (StringUtils.hasText(normalizedSourceType) || sourceDataSourceId != null) {
+            List<IngestionExecution> filtered = new ArrayList<>();
+            for (IngestionExecution execution : executions) {
+                IngestionTask task = execution == null ? null : execution.getTask();
+                if (task == null) {
+                    continue;
+                }
+                if (StringUtils.hasText(normalizedSourceType)) {
+                    String current = toText(task.getSourceType());
+                    if (!normalizedSourceType.equalsIgnoreCase(current)) {
+                        continue;
+                    }
+                }
+                if (sourceDataSourceId != null && !sourceDataSourceId.equals(task.getSourceDataSourceId())) {
+                    continue;
+                }
+                filtered.add(execution);
+            }
+            executions = filtered;
+        }
+
+        IngestionExecutionObservabilityDTO dto = new IngestionExecutionObservabilityDTO();
+        dto.setTaskId(taskId);
+        dto.setSourceType(normalizedSourceType);
+        dto.setSourceDataSourceId(sourceDataSourceId);
+        dto.setWindowStart(windowStart);
+        dto.setWindowEnd(windowEnd);
+        dto.setWindowDays(safeDays);
+        dto.setTimeoutMinutes(safeTimeoutMinutes);
+
+        Map<String, TrendAccumulator> trendMap = new LinkedHashMap<>();
+        Map<String, Long> failureMap = new HashMap<>();
+        Map<Long, Instant> pendingFailureMap = new HashMap<>();
+        long total = 0L;
+        long success = 0L;
+        long failed = 0L;
+        long running = 0L;
+        long terminal = 0L;
+        long timeout = 0L;
+        long durationCount = 0L;
+        long durationSecondsSum = 0L;
+        long mttrCount = 0L;
+        long mttrSecondsSum = 0L;
+        long timeoutThresholdSeconds = safeTimeoutMinutes * 60L;
+
+        for (IngestionExecution execution : executions) {
+            if (execution == null) {
+                continue;
+            }
+            total += 1;
+            String status = normalizeStatus(execution.getStatus());
+            boolean isSuccess = "success".equals(status);
+            boolean isFailed = "failed".equals(status) || "error".equals(status);
+            boolean isTerminal = isSuccess || isFailed;
+
+            if (isSuccess) {
+                success += 1;
+            } else if (isFailed) {
+                failed += 1;
+            } else {
+                running += 1;
+            }
+            if (isTerminal) {
+                terminal += 1;
+            }
+
+            Long durationSeconds = durationSeconds(execution.getStartTime(), execution.getEndTime());
+            if (isTerminal && durationSeconds != null) {
+                durationCount += 1;
+                durationSecondsSum += durationSeconds;
+                if (durationSeconds > timeoutThresholdSeconds) {
+                    timeout += 1;
+                }
+            }
+
+            Instant point = executionPoint(execution);
+            TrendAccumulator trend = trendMap.computeIfAbsent(toDay(point), key -> new TrendAccumulator());
+            trend.total += 1;
+            if (isSuccess) {
+                trend.success += 1;
+            } else if (isFailed) {
+                trend.failed += 1;
+            }
+            if (isTerminal && durationSeconds != null && durationSeconds > timeoutThresholdSeconds) {
+                trend.timeout += 1;
+            }
+
+            Long key = execution.getTask() != null ? execution.getTask().getId() : null;
+            if (key == null) {
+                key = -1L;
+            }
+            if (isFailed) {
+                pendingFailureMap.putIfAbsent(key, point);
+                String category = toText(execution.getFailureCategory());
+                if (!StringUtils.hasText(category)) {
+                    category = ExecutionFailureClassifier.classify(execution.getErrorMessage());
+                }
+                String normalizedCategory = StringUtils.hasText(category) ? category.toUpperCase() : ExecutionFailureClassifier.CATEGORY_RUNTIME;
+                failureMap.put(normalizedCategory, failureMap.getOrDefault(normalizedCategory, 0L) + 1L);
+            } else if (isSuccess) {
+                Instant failureAt = pendingFailureMap.get(key);
+                if (failureAt != null) {
+                    long recover = Duration.between(failureAt, point).getSeconds();
+                    if (recover >= 0) {
+                        mttrCount += 1;
+                        mttrSecondsSum += recover;
+                    }
+                    pendingFailureMap.remove(key);
+                }
+            }
+        }
+
+        dto.setTotal(total);
+        dto.setSuccess(success);
+        dto.setFailed(failed);
+        dto.setRunning(running);
+        dto.setTerminal(terminal);
+        dto.setTimeout(timeout);
+        dto.setSuccessRate(rate(success, terminal));
+        dto.setTimeoutRate(rate(timeout, terminal));
+        dto.setAvgDurationSeconds(durationCount == 0 ? null : round2((double) durationSecondsSum / durationCount));
+        dto.setMttrSeconds(mttrCount == 0 ? null : round2((double) mttrSecondsSum / mttrCount));
+
+        List<IngestionExecutionObservabilityDTO.FailureTopItem> topItems = failureMap.entrySet().stream()
+            .sorted((a, b) -> Long.compare(b.getValue(), a.getValue()))
+            .limit(5)
+            .map(entry -> new IngestionExecutionObservabilityDTO.FailureTopItem(entry.getKey(), entry.getValue()))
+            .toList();
+        dto.setFailureTop(topItems);
+
+        List<IngestionExecutionObservabilityDTO.TrendItem> trendItems = trendMap.entrySet().stream()
+            .sorted(Map.Entry.comparingByKey())
+            .map(entry -> new IngestionExecutionObservabilityDTO.TrendItem(
+                entry.getKey(),
+                entry.getValue().total,
+                entry.getValue().success,
+                entry.getValue().failed,
+                entry.getValue().timeout
+            ))
+            .toList();
+        dto.setTrend(trendItems);
+
+        return dto;
+    }
+
+    @Transactional(readOnly = true)
+    public IngestionGovernanceOverviewDTO getGovernanceOverview(Integer hours) {
+        int safeHours = hours == null ? 24 : Math.max(1, Math.min(hours, 7 * 24));
+        Instant now = Instant.now();
+        Instant from = now.minus(Duration.ofHours(safeHours));
+        List<IngestionExecution> inProgress = executionRepository.findByStatusesIgnoreCase(List.of("running", "preparing"));
+        List<IngestionExecution> recent = executionRepository.findByCreatedAtBetweenOrderByCreatedAtAsc(from, now);
+
+        IngestionGovernanceOverviewDTO dto = new IngestionGovernanceOverviewDTO();
+        dto.setGeneratedAt(now);
+        long running = inProgress.stream().filter(e -> "running".equalsIgnoreCase(toText(e.getStatus()))).count();
+        long preparing = inProgress.stream().filter(e -> "preparing".equalsIgnoreCase(toText(e.getStatus()))).count();
+        dto.setRunning(running);
+        dto.setPreparing(preparing);
+        dto.setQueueLength(preparing);
+        long queueWaitCount = 0L;
+        long queueWaitSumSeconds = 0L;
+        long queueWaitMaxSeconds = 0L;
+        for (IngestionExecution execution : inProgress) {
+            if (execution == null || !"preparing".equalsIgnoreCase(toText(execution.getStatus()))) {
+                continue;
+            }
+            Instant queuedAt = execution.getStartTime() != null ? execution.getStartTime() : execution.getCreatedAt();
+            if (queuedAt == null) {
+                continue;
+            }
+            long waitSeconds = Math.max(0L, Duration.between(queuedAt, now).getSeconds());
+            queueWaitCount += 1;
+            queueWaitSumSeconds += waitSeconds;
+            queueWaitMaxSeconds = Math.max(queueWaitMaxSeconds, waitSeconds);
+        }
+        dto.setAvgQueueWaitSeconds(queueWaitCount == 0 ? null : round2((double) queueWaitSumSeconds / queueWaitCount));
+        dto.setMaxQueueWaitSeconds(queueWaitCount == 0 ? null : round2((double) queueWaitMaxSeconds));
+
+        long blocked = 0L;
+        long durationCount = 0L;
+        long durationTotal = 0L;
+        Map<String, SourceLoadAccumulator> sourceLoads = new LinkedHashMap<>();
+        Map<String, ProjectLoadAccumulator> projectLoads = new LinkedHashMap<>();
+        for (IngestionExecution execution : recent) {
+            if (execution == null) {
+                continue;
+            }
+            String error = toText(execution.getErrorMessage());
+            if (StringUtils.hasText(error) && (error.contains("并发已达上限") || error.contains("执行窗口"))) {
+                blocked += 1;
+            }
+            Long seconds = durationSeconds(execution.getStartTime(), execution.getEndTime());
+            if (seconds != null && ("success".equalsIgnoreCase(toText(execution.getStatus())) || "failed".equalsIgnoreCase(toText(execution.getStatus())))) {
+                durationCount += 1;
+                durationTotal += seconds;
+            }
+        }
+        dto.setBlockedByPolicy(blocked);
+        dto.setAvgExecutionSeconds(durationCount == 0 ? null : round2((double) durationTotal / durationCount));
+
+        for (IngestionExecution execution : inProgress) {
+            if (execution == null || execution.getTask() == null) {
+                continue;
+            }
+            IngestionTask task = execution.getTask();
+            String key = (task.getSourceDataSourceId() == null ? "none" : task.getSourceDataSourceId().toString())
+                + "|"
+                + toText(task.getSourceType());
+            SourceLoadAccumulator acc = sourceLoads.computeIfAbsent(
+                key,
+                k -> new SourceLoadAccumulator(task.getSourceDataSourceId(), toText(task.getSourceType()))
+            );
+            String projectKey = resolveProjectKey(task);
+            ProjectLoadAccumulator projectAcc = projectLoads.computeIfAbsent(
+                StringUtils.hasText(projectKey) ? projectKey : "default",
+                k -> new ProjectLoadAccumulator(StringUtils.hasText(projectKey) ? projectKey : "default")
+            );
+            if ("running".equalsIgnoreCase(toText(execution.getStatus()))) {
+                acc.running += 1;
+                projectAcc.running += 1;
+            } else if ("preparing".equalsIgnoreCase(toText(execution.getStatus()))) {
+                acc.preparing += 1;
+                projectAcc.preparing += 1;
+            }
+        }
+        List<IngestionGovernanceOverviewDTO.SourceLoadItem> loads = sourceLoads.values().stream()
+            .sorted((a, b) -> Long.compare((b.running + b.preparing), (a.running + a.preparing)))
+            .map(acc -> new IngestionGovernanceOverviewDTO.SourceLoadItem(acc.sourceDataSourceId, acc.sourceType, acc.running, acc.preparing))
+            .toList();
+        dto.setSourceLoads(loads);
+        List<IngestionGovernanceOverviewDTO.ProjectLoadItem> projectItems = projectLoads.values().stream()
+            .sorted((a, b) -> Long.compare((b.running + b.preparing), (a.running + a.preparing)))
+            .map(acc -> new IngestionGovernanceOverviewDTO.ProjectLoadItem(acc.projectKey, acc.running, acc.preparing))
+            .toList();
+        dto.setProjectLoads(projectItems);
+        return dto;
+    }
+
+    private String normalizeStatus(String value) {
+        String normalized = toText(value);
+        return StringUtils.hasText(normalized) ? normalized.toLowerCase() : "";
+    }
+
+    private Long durationSeconds(Instant start, Instant end) {
+        if (start == null || end == null) {
+            return null;
+        }
+        long seconds = Duration.between(start, end).getSeconds();
+        return seconds < 0 ? null : seconds;
+    }
+
+    private Instant executionPoint(IngestionExecution execution) {
+        if (execution == null) {
+            return Instant.now();
+        }
+        if (execution.getEndTime() != null) {
+            return execution.getEndTime();
+        }
+        if (execution.getStartTime() != null) {
+            return execution.getStartTime();
+        }
+        if (execution.getCreatedAt() != null) {
+            return execution.getCreatedAt();
+        }
+        return Instant.now();
+    }
+
+    private String toDay(Instant point) {
+        Instant safePoint = point == null ? Instant.now() : point;
+        LocalDate day = safePoint.atZone(OBSERVABILITY_ZONE).toLocalDate();
+        return OBSERVABILITY_DAY_FORMATTER.format(day);
+    }
+
+    private Double rate(long numerator, long denominator) {
+        if (denominator <= 0) {
+            return 0D;
+        }
+        return round2((numerator * 100.0D) / denominator);
+    }
+
+    private Double round2(double value) {
+        return Math.round(value * 100.0D) / 100.0D;
+    }
+
+    private static final class TrendAccumulator {
+        private long total;
+        private long success;
+        private long failed;
+        private long timeout;
+    }
+
+    private GovernancePolicy resolveGovernancePolicy(IngestionTask task) {
+        int maxConcurrentRuns = 1;
+        int sourceConcurrencyLimit = 0;
+        int projectConcurrencyLimit = 0;
+        String projectKey = resolveProjectKey(task);
+        String priority = "MEDIUM";
+        String rejectPolicy = "REJECT";
+        LocalTime windowStart = null;
+        LocalTime windowEnd = null;
+        ZoneId zone = GOVERNANCE_DEFAULT_ZONE;
+
+        JsonNode syncConfig = task == null ? null : task.getSyncConfig();
+        JsonNode governance = syncConfig == null ? null : syncConfig.path("governance");
+        if (governance != null && !governance.isMissingNode() && !governance.isNull()) {
+            maxConcurrentRuns = positiveOrDefault(governance.path("maxConcurrentRuns"), 1);
+            sourceConcurrencyLimit = nonNegativeOrDefault(governance.path("sourceConcurrencyLimit"), 0);
+            projectConcurrencyLimit = nonNegativeOrDefault(governance.path("projectConcurrencyLimit"), 0);
+            String rawProjectKey = toText(governance.path("projectKey").asText(null));
+            if (StringUtils.hasText(rawProjectKey)) {
+                projectKey = rawProjectKey;
+            }
+            String rawPriority = toText(governance.path("priority").asText(null));
+            if (StringUtils.hasText(rawPriority)) {
+                priority = rawPriority.toUpperCase();
+            }
+            String rawReject = toText(governance.path("rejectPolicy").asText(null));
+            if (StringUtils.hasText(rawReject)) {
+                rejectPolicy = rawReject.toUpperCase();
+            }
+            String rawWindowStart = toText(governance.path("windowStart").asText(null));
+            String rawWindowEnd = toText(governance.path("windowEnd").asText(null));
+            if (StringUtils.hasText(rawWindowStart) && StringUtils.hasText(rawWindowEnd)) {
+                windowStart = parseLocalTime(rawWindowStart);
+                windowEnd = parseLocalTime(rawWindowEnd);
+            }
+            String rawZone = toText(governance.path("windowTimezone").asText(null));
+            if (StringUtils.hasText(rawZone)) {
+                try {
+                    zone = ZoneId.of(rawZone);
+                } catch (Exception ex) {
+                    zone = GOVERNANCE_DEFAULT_ZONE;
+                }
+            }
+        }
+        return new GovernancePolicy(
+            maxConcurrentRuns,
+            sourceConcurrencyLimit,
+            projectConcurrencyLimit,
+            projectKey,
+            priority,
+            rejectPolicy,
+            windowStart,
+            windowEnd,
+            zone
+        );
+    }
+
+    private String resolveProjectKey(IngestionTask task) {
+        if (task == null) {
+            return "default";
+        }
+        JsonNode syncConfig = task.getSyncConfig();
+        JsonNode governance = syncConfig == null ? null : syncConfig.path("governance");
+        if (governance != null && !governance.isMissingNode() && !governance.isNull()) {
+            String configured = toText(governance.path("projectKey").asText(null));
+            if (StringUtils.hasText(configured)) {
+                return configured;
+            }
+        }
+        String dagSelector = toText(task.getDbtDagSelector());
+        if (StringUtils.hasText(dagSelector)) {
+            return dagSelector;
+        }
+        return "default";
+    }
+
+    private String evaluateGovernanceBlock(IngestionTask task, GovernancePolicy policy, Long excludeExecutionId) {
+        List<IngestionExecution> inProgressExecutions = listInProgressExecutions();
+        long taskInProgress = countInProgressByTask(task.getId(), excludeExecutionId, inProgressExecutions);
+        if (policy.maxConcurrentRuns() > 0 && taskInProgress >= policy.maxConcurrentRuns()) {
+            return "任务并发已达上限(" + policy.maxConcurrentRuns() + ")，当前运行中/排队中执行: " + taskInProgress;
+        }
+        if (task.getSourceDataSourceId() != null && policy.sourceConcurrencyLimit() > 0) {
+            long sourceInProgress = countInProgressBySource(task.getSourceDataSourceId(), excludeExecutionId, inProgressExecutions);
+            if (sourceInProgress >= policy.sourceConcurrencyLimit()) {
+                return "来源并发已达上限(" + policy.sourceConcurrencyLimit() + ")，source="
+                    + task.getSourceDataSourceId()
+                    + " 当前运行中/排队中执行: "
+                    + sourceInProgress;
+            }
+        }
+        if (StringUtils.hasText(policy.projectKey()) && policy.projectConcurrencyLimit() > 0) {
+            long projectInProgress = countInProgressByProject(policy.projectKey(), excludeExecutionId, inProgressExecutions);
+            if (projectInProgress >= policy.projectConcurrencyLimit()) {
+                return "项目并发已达上限(" + policy.projectConcurrencyLimit() + ")，project="
+                    + policy.projectKey()
+                    + " 当前运行中/排队中执行: "
+                    + projectInProgress;
+            }
+        }
+        return null;
+    }
+
+    private boolean waitForGovernanceSlot(
+        IngestionTask task,
+        GovernancePolicy policy,
+        Long currentExecutionId,
+        Duration maxWait,
+        Duration pollInterval
+    ) {
+        if (maxWait == null || maxWait.isNegative() || maxWait.isZero()) {
+            return !StringUtils.hasText(evaluateGovernanceBlock(task, policy, currentExecutionId))
+                && isQueueTurn(task, policy, currentExecutionId);
+        }
+        Duration interval = (pollInterval == null || pollInterval.isNegative() || pollInterval.isZero())
+            ? Duration.ofSeconds(1)
+            : pollInterval;
+        Instant deadline = Instant.now().plus(maxWait);
+        String lastReason = evaluateGovernanceBlock(task, policy, currentExecutionId);
+        boolean queueTurn = isQueueTurn(task, policy, currentExecutionId);
+        while ((StringUtils.hasText(lastReason) || !queueTurn) && Instant.now().isBefore(deadline)) {
+            try {
+                Thread.sleep(interval.toMillis());
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+            lastReason = evaluateGovernanceBlock(task, policy, currentExecutionId);
+            queueTurn = isQueueTurn(task, policy, currentExecutionId);
+        }
+        if (StringUtils.hasText(lastReason)) {
+            log.warn("Governance queue wait timeout for task {}: {}", task.getId(), lastReason);
+            return false;
+        }
+        if (!queueTurn) {
+            log.warn("Governance queue wait timeout for task {}: waiting for higher-priority queue turn", task.getId());
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isWithinExecutionWindow(GovernancePolicy policy) {
+        if (policy == null || policy.windowStart() == null || policy.windowEnd() == null) {
+            return true;
+        }
+        LocalTime now = LocalTime.now(policy.zone());
+        LocalTime start = policy.windowStart();
+        LocalTime end = policy.windowEnd();
+        if (start.equals(end)) {
+            return true;
+        }
+        if (start.isBefore(end)) {
+            return !now.isBefore(start) && now.isBefore(end);
+        }
+        return !now.isBefore(start) || now.isBefore(end);
+    }
+
+    private long countInProgressByTask(Long taskId) {
+        return countInProgressByTask(taskId, null, null);
+    }
+
+    private long countInProgressByTask(Long taskId, Long excludeExecutionId, List<IngestionExecution> inProgressExecutions) {
+        if (taskId == null) {
+            return 0L;
+        }
+        List<IngestionExecution> rows = inProgressExecutions == null ? listInProgressExecutions() : inProgressExecutions;
+        return rows.stream()
+            .filter(execution -> execution != null && execution.getTask() != null)
+            .filter(execution -> taskId.equals(execution.getTask().getId()))
+            .filter(execution -> excludeExecutionId == null || !excludeExecutionId.equals(execution.getId()))
+            .count();
+    }
+
+    private long countInProgressBySource(UUID sourceDataSourceId) {
+        return countInProgressBySource(sourceDataSourceId, null, null);
+    }
+
+    private long countInProgressBySource(
+        UUID sourceDataSourceId,
+        Long excludeExecutionId,
+        List<IngestionExecution> inProgressExecutions
+    ) {
+        if (sourceDataSourceId == null) {
+            return 0L;
+        }
+        List<IngestionExecution> rows = inProgressExecutions == null ? listInProgressExecutions() : inProgressExecutions;
+        return rows.stream()
+            .filter(execution -> execution != null && execution.getTask() != null)
+            .filter(execution -> sourceDataSourceId.equals(execution.getTask().getSourceDataSourceId()))
+            .filter(execution -> excludeExecutionId == null || !excludeExecutionId.equals(execution.getId()))
+            .count();
+    }
+
+    private long countInProgressByProject(String projectKey) {
+        return countInProgressByProject(projectKey, null, null);
+    }
+
+    private long countInProgressByProject(
+        String projectKey,
+        Long excludeExecutionId,
+        List<IngestionExecution> inProgressExecutions
+    ) {
+        if (!StringUtils.hasText(projectKey)) {
+            return 0L;
+        }
+        List<IngestionExecution> rows = inProgressExecutions == null ? listInProgressExecutions() : inProgressExecutions;
+        return rows.stream()
+            .filter(execution -> execution != null && execution.getTask() != null)
+            .filter(execution -> projectKey.equalsIgnoreCase(resolveProjectKey(execution.getTask())))
+            .filter(execution -> excludeExecutionId == null || !excludeExecutionId.equals(execution.getId()))
+            .count();
+    }
+
+    private List<IngestionExecution> listInProgressExecutions() {
+        return executionRepository.findByStatusesIgnoreCase(IN_PROGRESS_STATUSES);
+    }
+
+    private boolean isQueueTurn(IngestionTask task, GovernancePolicy policy, Long currentExecutionId) {
+        if (task == null || currentExecutionId == null) {
+            return true;
+        }
+        List<IngestionExecution> inProgressExecutions = listInProgressExecutions();
+        IngestionExecution current = inProgressExecutions.stream()
+            .filter(execution -> execution != null && currentExecutionId.equals(execution.getId()))
+            .findFirst()
+            .orElse(null);
+        if (current == null) {
+            return true;
+        }
+        int selfPriority = priorityWeight(policy == null ? null : policy.priority());
+        Instant selfCreatedAt = current.getCreatedAt();
+        Long selfId = current.getId();
+        for (IngestionExecution candidate : inProgressExecutions) {
+            if (candidate == null || candidate.getTask() == null || candidate.getId() == null) {
+                continue;
+            }
+            if (candidate.getId().equals(currentExecutionId)) {
+                continue;
+            }
+            if (!"preparing".equalsIgnoreCase(toText(candidate.getStatus()))) {
+                continue;
+            }
+            GovernancePolicy candidatePolicy = resolveGovernancePolicy(candidate.getTask());
+            if (!isGovernanceConflict(task, policy, candidate.getTask(), candidatePolicy)) {
+                continue;
+            }
+            int candidatePriority = priorityWeight(candidatePolicy.priority());
+            if (candidatePriority > selfPriority) {
+                return false;
+            }
+            if (candidatePriority == selfPriority) {
+                Instant candidateCreatedAt = candidate.getCreatedAt();
+                if (candidateCreatedAt != null && selfCreatedAt != null && candidateCreatedAt.isBefore(selfCreatedAt)) {
+                    return false;
+                }
+                if (candidateCreatedAt != null
+                    && selfCreatedAt != null
+                    && candidateCreatedAt.equals(selfCreatedAt)
+                    && candidate.getId() < selfId) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private boolean isGovernanceConflict(
+        IngestionTask currentTask,
+        GovernancePolicy currentPolicy,
+        IngestionTask queuedTask,
+        GovernancePolicy queuedPolicy
+    ) {
+        if (currentTask == null || queuedTask == null || currentPolicy == null || queuedPolicy == null) {
+            return false;
+        }
+        if (currentPolicy.maxConcurrentRuns() > 0
+            && currentTask.getId() != null
+            && currentTask.getId().equals(queuedTask.getId())) {
+            return true;
+        }
+        if (currentPolicy.sourceConcurrencyLimit() > 0
+            && currentTask.getSourceDataSourceId() != null
+            && currentTask.getSourceDataSourceId().equals(queuedTask.getSourceDataSourceId())) {
+            return true;
+        }
+        if (currentPolicy.projectConcurrencyLimit() > 0
+            && StringUtils.hasText(currentPolicy.projectKey())
+            && currentPolicy.projectKey().equalsIgnoreCase(queuedPolicy.projectKey())) {
+            return true;
+        }
+        return false;
+    }
+
+    private int priorityWeight(String priority) {
+        String normalized = toText(priority);
+        if (!StringUtils.hasText(normalized)) {
+            return 2;
+        }
+        return switch (normalized.toUpperCase(java.util.Locale.ROOT)) {
+            case "P0", "HIGH", "CRITICAL", "URGENT" -> 3;
+            case "P2", "LOW" -> 1;
+            default -> 2;
+        };
+    }
+
+    private int positiveOrDefault(JsonNode node, int defaultValue) {
+        if (node == null || node.isMissingNode() || node.isNull()) {
+            return defaultValue;
+        }
+        int value = node.asInt(defaultValue);
+        return value > 0 ? value : defaultValue;
+    }
+
+    private int nonNegativeOrDefault(JsonNode node, int defaultValue) {
+        if (node == null || node.isMissingNode() || node.isNull()) {
+            return defaultValue;
+        }
+        int value = node.asInt(defaultValue);
+        return value >= 0 ? value : defaultValue;
+    }
+
+    private LocalTime parseLocalTime(String value) {
+        try {
+            return LocalTime.parse(value);
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private record GovernancePolicy(
+        int maxConcurrentRuns,
+        int sourceConcurrencyLimit,
+        int projectConcurrencyLimit,
+        String projectKey,
+        String priority,
+        String rejectPolicy,
+        LocalTime windowStart,
+        LocalTime windowEnd,
+        ZoneId zone
+    ) {
+        String windowDisplay() {
+            if (windowStart == null || windowEnd == null) {
+                return "N/A";
+            }
+            return windowStart + " - " + windowEnd + " (" + zone + ")";
+        }
+    }
+
+    private static final class SourceLoadAccumulator {
+        private final UUID sourceDataSourceId;
+        private final String sourceType;
+        private long running;
+        private long preparing;
+
+        private SourceLoadAccumulator(UUID sourceDataSourceId, String sourceType) {
+            this.sourceDataSourceId = sourceDataSourceId;
+            this.sourceType = sourceType;
+        }
+    }
+
+    private static final class ProjectLoadAccumulator {
+        private final String projectKey;
+        private long running;
+        private long preparing;
+
+        private ProjectLoadAccumulator(String projectKey) {
+            this.projectKey = projectKey;
+        }
+    }
+
+    /**
+     * 获取最新的执行记录
+     */
+    @Transactional
+    public Optional<IngestionExecutionDTO> getLatestExecution(Long taskId) {
+        Optional<IngestionExecutionDTO> latest = executionRepository.findFirstByTaskIdOrderByCreatedAtDesc(taskId).map(executionMapper::toDto);
+        if (latest.isPresent()) {
+            return latest;
+        }
+        backfillExecutionsFromAirflow(taskId, 20);
+        return executionRepository.findFirstByTaskIdOrderByCreatedAtDesc(taskId).map(executionMapper::toDto);
+    }
+
+    @Transactional(readOnly = true)
+    public Map<String, Object> fetchExecutionLog(Long taskId, Long executionId, Integer tryNumber, String keyword, String scope) {
+        IngestionTask task = taskRepository.findById(taskId)
+            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + taskId));
+        IngestionExecution execution = executionRepository.findById(executionId)
+            .orElseThrow(() -> new IllegalArgumentException("Execution not found: " + executionId));
+        if (execution.getTask() == null || !taskId.equals(execution.getTask().getId())) {
+            throw new IllegalArgumentException("Execution does not belong to task: " + taskId);
+        }
+        if (!isAirflowEnabled(task)) {
+            return Map.of(
+                "taskId", taskId,
+                "executionId", executionId,
+                "message", "Airflow 未启用，暂无日志"
+            );
+        }
+        String dagId = airflowDagService.resolveDagIdForTask(task);
+        String preferredTaskId = airflowDagService.resolveTaskIdForTask(task);
+        String dagRunId = execution.getExecutionId();
+        int resolvedTry = tryNumber == null ? 1 : Math.max(1, tryNumber);
+        if (!StringUtils.hasText(dagRunId) || !StringUtils.hasText(dagId)) {
+            return Map.of(
+                "taskId", taskId,
+                "executionId", executionId,
+                "dagId", dagId,
+                "dagRunId", dagRunId,
+                "taskInstanceId", preferredTaskId,
+                "tryNumber", resolvedTry,
+                "message", "缺少 Airflow 执行信息，无法获取日志"
+            );
+        }
+        List<String> candidates = resolveTaskLogCandidates(dagId, dagRunId, preferredTaskId);
+        Map<String, Integer> tryHints = resolveTaskTryHints(dagId, dagRunId);
+        Map<String, String> taskStates = resolveTaskStates(dagId, dagRunId);
+        boolean aggregateAll = "all".equalsIgnoreCase(toText(scope));
+        String selectedTaskId = StringUtils.hasText(preferredTaskId) ? preferredTaskId : null;
+        int selectedTry = resolvedTry;
+        String log = "";
+        if (aggregateAll) {
+            StringBuilder merged = new StringBuilder();
+            for (String candidate : candidates) {
+                if (!StringUtils.hasText(candidate)) {
+                    continue;
+                }
+                List<Integer> tryCandidates = resolveTryCandidates(tryNumber, tryHints.get(candidate));
+                for (Integer candidateTry : tryCandidates) {
+                    int safeTry = candidateTry == null ? resolvedTry : Math.max(1, candidateTry);
+                    String fetched = airflowClient.getTaskLog(dagId, dagRunId, candidate, safeTry).orElse("");
+                    if (!StringUtils.hasText(fetched)) {
+                        continue;
+                    }
+                    if (!StringUtils.hasText(selectedTaskId)) {
+                        selectedTaskId = candidate;
+                        selectedTry = safeTry;
+                    }
+                    merged
+                        .append("===== TASK ")
+                        .append(candidate)
+                        .append(" (try ")
+                        .append(safeTry)
+                        .append(")")
+                        .append(taskStates.containsKey(candidate) ? " state=" + taskStates.get(candidate) : "")
+                        .append(" =====\n")
+                        .append(fetched)
+                        .append("\n\n");
+                    break;
+                }
+            }
+            log = merged.toString();
+        } else {
+            outer:
+            for (String candidate : candidates) {
+                if (!StringUtils.hasText(candidate)) {
+                    continue;
+                }
+                List<Integer> tryCandidates = resolveTryCandidates(tryNumber, tryHints.get(candidate));
+                for (Integer candidateTry : tryCandidates) {
+                    int safeTry = candidateTry == null ? resolvedTry : Math.max(1, candidateTry);
+                    String fetched = airflowClient.getTaskLog(dagId, dagRunId, candidate, safeTry).orElse("");
+                    if (StringUtils.hasText(fetched)) {
+                        selectedTaskId = candidate;
+                        selectedTry = safeTry;
+                        log = fetched;
+                        break outer;
+                    }
+                }
+            }
+        }
+
+        String filteredLog = filterLogByKeyword(log, keyword);
+        String errorMessage = execution.getErrorMessage();
+        String failureCategory = StringUtils.hasText(execution.getFailureCategory()) ? execution.getFailureCategory() : null;
+        String failureAdvice = StringUtils.hasText(execution.getFailureAdvice()) ? execution.getFailureAdvice() : null;
+        if (!StringUtils.hasText(failureCategory) && StringUtils.hasText(errorMessage)) {
+            failureCategory = com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.classify(errorMessage);
+        }
+        if (!StringUtils.hasText(failureAdvice) && StringUtils.hasText(failureCategory)) {
+            failureAdvice = com.yuzhi.dts.ingestion.service.etl.ExecutionFailureClassifier.advice(failureCategory);
+        }
+        Map<String, Object> result = new java.util.LinkedHashMap<>();
+        result.put("taskId", taskId);
+        result.put("executionId", executionId);
+        result.put("dagId", dagId);
+        result.put("dagRunId", dagRunId);
+        result.put("taskInstanceId", selectedTaskId);
+        result.put("tryNumber", selectedTry);
+        result.put("taskTryHints", tryHints);
+        result.put("taskStates", taskStates);
+        result.put("taskInstanceCandidates", candidates);
+        result.put("scope", aggregateAll ? "all" : "single");
+        result.put("keyword", toText(keyword));
+        result.put("log", filteredLog);
+        if (StringUtils.hasText(errorMessage)) {
+            result.put("errorMessage", errorMessage);
+        }
+        if (StringUtils.hasText(failureCategory)) {
+            result.put("failureCategory", failureCategory);
+            result.put("failureAdvice", failureAdvice);
+        }
+        if (!StringUtils.hasText(filteredLog)) {
+            result.put("message", StringUtils.hasText(log) ? "关键字过滤后无匹配日志" : "日志为空或未就绪");
+        }
+        return result;
+    }
+
+    public IngestionTaskDTO rebuildDag(Long taskId) {
+        IngestionTask task = taskRepository.findById(taskId)
+            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + taskId));
+        if (!Boolean.TRUE.equals(task.getAirflowEnabled())) {
+            throw new IllegalStateException("未启用 Airflow 编排");
+        }
+        String dagId = airflowDagService.rebuildDagForTask(task);
+        if (!StringUtils.hasText(dagId)) {
+            throw new IllegalStateException("DAG 生成失败");
+        }
+        if (!dagId.equals(task.getAirflowDagId())) {
+            task.setAirflowDagId(dagId);
+        }
+        task = taskRepository.save(task);
+        return taskMapper.toDto(task);
+    }
+
+    private IngestionTask ensureAirflowDag(IngestionTask task) {
+        return ensureAirflowDag(task, false);
+    }
+
+    private IngestionTask ensureAirflowDag(IngestionTask task, boolean forceRebuild) {
+        if (task == null || !isAirflowEnabled(task)) {
+            return task;
+        }
+        // Split multi-content-block job into per-table files so each Airflow operator
+        // runs Addax with a single content block (Addax only processes the first one).
+        java.util.List<AddaxJobService.PerTableJob> perTableJobs =
+            addaxJobService.splitJobIntoPerTableFiles(task.getAddaxJobPath());
+        String dagId = forceRebuild
+            ? airflowDagService.rebuildDagForTask(task, perTableJobs)
+            : airflowDagService.ensureDagForTask(task, perTableJobs);
+        if (!StringUtils.hasText(dagId)) {
+            throw new IllegalStateException("DAG 生成失败，请检查 Airflow DAG 目录配置");
+        }
+        if (!dagId.equals(task.getAirflowDagId())) {
+            task.setAirflowDagId(dagId);
+            return taskRepository.save(task);
+        }
+        return task;
+    }
+
+    private boolean isAirflowEnabled(IngestionTask task) {
+        if (task == null) {
+            return false;
+        }
+        if (!airflowAdapter.isEnabled()) {
+            return false;
+        }
+        Boolean enabled = task.getAirflowEnabled();
+        return enabled == null || Boolean.TRUE.equals(enabled);
+    }
+
+    private IngestionTask snapshot(IngestionTask task) {
+        if (task == null) {
+            return null;
+        }
+        IngestionTask snap = new IngestionTask();
+        snap.setId(task.getId());
+        snap.setName(task.getName());
+        snap.setDescription(task.getDescription());
+        snap.setSourceType(task.getSourceType());
+        snap.setSourceConfig(task.getSourceConfig());
+        snap.setSourceDataSourceId(task.getSourceDataSourceId());
+        snap.setDestinationType(task.getDestinationType());
+        snap.setDestinationConfig(task.getDestinationConfig());
+        snap.setSyncMode(task.getSyncMode());
+        snap.setSyncSchedule(task.getSyncSchedule());
+        snap.setTableMapping(task.getTableMapping());
+        snap.setSyncConfig(task.getSyncConfig());
+        snap.setAddaxConfig(task.getAddaxConfig());
+        snap.setAirflowEnabled(task.getAirflowEnabled());
+        snap.setAirflowDagId(task.getAirflowDagId());
+        snap.setDbtModelSelector(task.getDbtModelSelector());
+        snap.setDbtDagSelector(task.getDbtDagSelector());
+        return snap;
+    }
+
+    private com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource resolveSource(
+        IngestionTask task,
+        com.yuzhi.dts.ingestion.service.etl.IngestionSourceResolver.ResolvedSource provided
+    ) {
+        if (provided != null) {
+            return provided;
+        }
+        if (task == null || task.getSourceDataSourceId() == null) {
+            return null;
+        }
+        // File sources have no dataSourceId-based connection
+        if (isFileSourceType(task.getSourceType())) {
+            return null;
+        }
+        return sourceResolver.resolve(task.getSourceDataSourceId(), List.of());
+    }
+
+    private boolean isFileSourceType(String sourceType) {
+        if (!org.springframework.util.StringUtils.hasText(sourceType)) return false;
+        String lower = sourceType.toLowerCase(java.util.Locale.ROOT);
+        return "excel".equals(lower) || "csv".equals(lower) || "excelreader".equals(lower) || "txtfilereader".equals(lower);
+    }
+
+    private Map<String, Integer> resolveTaskTryHints(String dagId, String dagRunId) {
+        Map<String, Integer> hints = new java.util.LinkedHashMap<>();
+        List<Map<String, Object>> instances = airflowClient.listTaskInstances(dagId, dagRunId).orElse(List.of());
+        for (Map<String, Object> instance : instances) {
+            if (instance == null || instance.isEmpty()) {
+                continue;
+            }
+            String taskId = toText(instance.get("task_id"));
+            if (!StringUtils.hasText(taskId)) {
+                taskId = toText(instance.get("taskId"));
+            }
+            if (!StringUtils.hasText(taskId)) {
+                continue;
+            }
+            Integer tryNumber = resolveInteger(instance.get("try_number"));
+            if (tryNumber == null) {
+                tryNumber = resolveInteger(instance.get("tryNumber"));
+            }
+            if (tryNumber == null) {
+                tryNumber = resolveInteger(instance.get("try"));
+            }
+            if (tryNumber == null || tryNumber <= 0) {
+                continue;
+            }
+            String normalizedTaskId = taskId.trim();
+            hints.merge(normalizedTaskId, tryNumber, Integer::max);
+        }
+        return hints;
+    }
+
+    private List<Integer> resolveTryCandidates(Integer requestedTry, Integer hintTry) {
+        java.util.LinkedHashSet<Integer> ordered = new java.util.LinkedHashSet<>();
+        Integer safeHintTry = hintTry == null ? null : Math.max(1, hintTry);
+        if (requestedTry != null) {
+            ordered.add(Math.max(1, requestedTry));
+            if (safeHintTry != null) {
+                ordered.add(safeHintTry);
+            }
+        } else {
+            if (safeHintTry != null) {
+                ordered.add(safeHintTry);
+                int fallbackCount = 0;
+                for (int cursor = safeHintTry - 1; cursor >= 1 && fallbackCount < 2; cursor--) {
+                    ordered.add(cursor);
+                    fallbackCount++;
+                }
+            }
+            ordered.add(1);
+        }
+        return new java.util.ArrayList<>(ordered);
+    }
+
+    private Integer resolveInteger(Object value) {
+        if (value == null) {
+            return null;
+        }
+        try {
+            if (value instanceof Number number) {
+                return number.intValue();
+            }
+            String text = value.toString().trim();
+            if (!StringUtils.hasText(text)) {
+                return null;
+            }
+            return Integer.parseInt(text);
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private List<String> resolveTaskLogCandidates(String dagId, String dagRunId, String preferredTaskId) {
+        java.util.LinkedHashSet<String> ordered = new java.util.LinkedHashSet<>();
+        List<Map<String, Object>> instances = airflowClient.listTaskInstances(dagId, dagRunId).orElse(List.of());
+        java.util.LinkedHashSet<String> addaxTasks = new java.util.LinkedHashSet<>();
+        java.util.LinkedHashSet<String> otherTasks = new java.util.LinkedHashSet<>();
+        java.util.LinkedHashSet<String> discovered = new java.util.LinkedHashSet<>();
+        for (Map<String, Object> instance : instances) {
+            if (instance == null || instance.isEmpty()) {
+                continue;
+            }
+            String taskId = toText(instance.get("task_id"));
+            if (!StringUtils.hasText(taskId)) {
+                taskId = toText(instance.get("taskId"));
+            }
+            if (!StringUtils.hasText(taskId)) {
+                continue;
+            }
+            String normalized = taskId.trim();
+            discovered.add(normalized);
+            if (normalized.startsWith("addax_")) {
+                addaxTasks.add(normalized);
+            } else {
+                otherTasks.add(normalized);
+            }
+        }
+        if (StringUtils.hasText(preferredTaskId)) {
+            String preferred = preferredTaskId.trim();
+            if (discovered.isEmpty() || discovered.contains(preferred)) {
+                ordered.add(preferred);
+            }
+        }
+        ordered.addAll(addaxTasks);
+        ordered.addAll(otherTasks);
+        return new java.util.ArrayList<>(ordered);
+    }
+
+    private Map<String, String> resolveTaskStates(String dagId, String dagRunId) {
+        Map<String, String> states = new java.util.LinkedHashMap<>();
+        List<Map<String, Object>> instances = airflowClient.listTaskInstances(dagId, dagRunId).orElse(List.of());
+        for (Map<String, Object> instance : instances) {
+            if (instance == null || instance.isEmpty()) {
+                continue;
+            }
+            String taskId = toText(instance.get("task_id"));
+            if (!StringUtils.hasText(taskId)) {
+                taskId = toText(instance.get("taskId"));
+            }
+            if (!StringUtils.hasText(taskId)) {
+                continue;
+            }
+            String state = toText(instance.get("state"));
+            states.put(taskId.trim(), state);
+        }
+        return states;
+    }
+
+    private String filterLogByKeyword(String log, String keyword) {
+        if (!StringUtils.hasText(log)) {
+            return "";
+        }
+        String normalizedKeyword = toText(keyword);
+        if (!StringUtils.hasText(normalizedKeyword)) {
+            return log;
+        }
+        String needle = normalizedKeyword.toLowerCase(java.util.Locale.ROOT);
+        String[] lines = log.split("\r?\n");
+        StringBuilder filtered = new StringBuilder();
+        for (String line : lines) {
+            if (line == null) {
+                continue;
+            }
+            if (line.toLowerCase(java.util.Locale.ROOT).contains(needle)) {
+                filtered.append(line).append("\n");
+            }
+        }
+        return filtered.toString();
+    }
+
+}

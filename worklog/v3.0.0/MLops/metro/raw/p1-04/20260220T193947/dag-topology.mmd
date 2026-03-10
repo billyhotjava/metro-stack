@@ -1,0 +1,9 @@
+graph TD
+A[spark_build] --> B[train_candidate]
+B --> C[registry_register_v1]
+C --> D[registry_promote_v1_prod]
+D --> E[registry_register_v2]
+E --> F[registry_promote_v2_prod]
+F --> G[stream_score_prod]
+G --> H[registry_rollback_v1]
+H --> I[stream_score_rollback]

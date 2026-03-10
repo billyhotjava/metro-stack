@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-02-20T12:09:41Z",
+  "traffic_profile_source": "",
+  "line_count": 2,
+  "lines": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "base_wps": 0.049631163452827746,
+      "peak_multiplier": 5.0,
+      "resource_tier": "standard",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708"
+    },
+    {
+      "line_id": "shl10",
+      "line_name": "metro-shl10",
+      "base_wps": 0.049631163452827746,
+      "peak_multiplier": 5.0,
+      "resource_tier": "standard-plus",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708"
+    }
+  ]
+}

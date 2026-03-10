@@ -1,0 +1,17 @@
+{
+  "dataset_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-01/20260222T170247/spark/dataset-export",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-01/20260222T170247/train",
+  "epochs": 1,
+  "batch_size": 64,
+  "hidden_size": 64,
+  "latent_size": 16,
+  "num_layers": 1,
+  "bidirectional": false,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "grad_clip": 1.0,
+  "patience": 3,
+  "threshold_quantile": 0.995,
+  "seed": 20260220,
+  "device": "cpu"
+}

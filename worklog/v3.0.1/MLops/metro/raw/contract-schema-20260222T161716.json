@@ -1,0 +1,124 @@
+{
+  "contract_version": "2.0.0",
+  "quality_policy": {
+    "completeness": {
+      "pass": 95.0,
+      "warn": 90.0
+    },
+    "consistency": {
+      "pass": 92.0,
+      "warn": 85.0
+    },
+    "stability": {
+      "pass": 90.0,
+      "warn": 80.0
+    },
+    "overall": {
+      "pass": 93.0,
+      "warn": 85.0
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:metro:mlops:contracts:metro-xls-contract-v2",
+    "title": "Metro Signal XLS Data Contract V2",
+    "type": "object",
+    "required": [
+      "contract_version",
+      "workbook",
+      "quality_gate"
+    ],
+    "properties": {
+      "contract_version": {
+        "type": "string",
+        "const": "2.0.0"
+      },
+      "workbook": {
+        "type": "object",
+        "required": [
+          "required_sheets",
+          "general",
+          "traffic_source"
+        ],
+        "properties": {
+          "required_sheets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "const": [
+              "general",
+              "traffic_source"
+            ]
+          },
+          "general": {
+            "type": "object",
+            "required": [
+              "time_column",
+              "timestamp_format",
+              "feature_column_min"
+            ],
+            "properties": {
+              "time_column": {
+                "type": "string",
+                "const": "TIME_POINT"
+              },
+              "timestamp_format": {
+                "type": "string",
+                "const": "YYYY-MM-DDTHH:mm:ss"
+              },
+              "feature_column_min": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "traffic_source": {
+            "type": "object",
+            "required": [
+              "time_column_index",
+              "column_count_expected"
+            ],
+            "properties": {
+              "time_column_index": {
+                "type": "integer",
+                "const": 0
+              },
+              "column_count_expected": {
+                "type": "integer",
+                "const": 256
+              },
+              "timestamp_format": {
+                "type": "string",
+                "const": "YYYY-MM-DDTHH:mm:ss"
+              }
+            }
+          }
+        }
+      },
+      "quality_gate": {
+        "type": "object",
+        "required": [
+          "completeness",
+          "consistency",
+          "stability",
+          "overall"
+        ],
+        "properties": {
+          "completeness": {
+            "type": "object"
+          },
+          "consistency": {
+            "type": "object"
+          },
+          "stability": {
+            "type": "object"
+          },
+          "overall": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

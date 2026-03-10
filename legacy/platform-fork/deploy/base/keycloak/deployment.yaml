@@ -1,0 +1,220 @@
+# ============================================================================
+# Keycloak Deployment - Identity & Access Management
+# ============================================================================
+# Apply: kubectl apply -f deployment.yaml -n dts-infra
+# ============================================================================
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: keycloak-credentials
+  namespace: dts-infra
+type: Opaque
+stringData:
+  KEYCLOAK_ADMIN: "admin"
+  KEYCLOAK_ADMIN_PASSWORD: "CHANGE_ME_IN_PRODUCTION"
+  KC_DB_USERNAME: "dts_admin"
+  KC_DB_PASSWORD: "CHANGE_ME_IN_PRODUCTION"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+  namespace: dts-infra
+  labels:
+    app: keycloak
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+  selector:
+    app: keycloak
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  namespace: dts-infra
+  labels:
+    app: keycloak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:24.0
+          args:
+            - start
+            - --hostname-strict=false
+            - --http-enabled=true
+            - --proxy-headers=xforwarded
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: KEYCLOAK_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: KEYCLOAK_ADMIN
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: KEYCLOAK_ADMIN_PASSWORD
+            - name: KC_DB
+              value: postgres
+            - name: KC_DB_URL
+              value: jdbc:postgresql://postgresql.dts-data.svc.cluster.local:5432/dts_aistack
+            - name: KC_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: KC_DB_USERNAME
+            - name: KC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: KC_DB_PASSWORD
+            - name: KC_DB_SCHEMA
+              value: keycloak
+            - name: KC_HEALTH_ENABLED
+              value: "true"
+            - name: KC_METRICS_ENABLED
+              value: "true"
+            - name: KC_FEATURES
+              value: "token-exchange,admin-fine-grained-authz"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+---
+# Init Job - Create DTS realm and clients
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: keycloak-init-realm
+  namespace: dts-infra
+spec:
+  backoffLimit: 5
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: init
+          image: curlimages/curl:8.9.1
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              KC_URL="http://keycloak.dts-infra.svc.cluster.local:8080"
+
+              echo "=== Waiting for Keycloak ==="
+              until curl -sf "${KC_URL}/health/ready" > /dev/null 2>&1; do
+                echo "Waiting..."
+                sleep 10
+              done
+
+              echo "=== Getting admin token ==="
+              TOKEN=$(curl -sf -X POST "${KC_URL}/realms/master/protocol/openid-connect/token" \
+                -d "client_id=admin-cli" \
+                -d "username=${KEYCLOAK_ADMIN}" \
+                -d "password=${KEYCLOAK_ADMIN_PASSWORD}" \
+                -d "grant_type=password" | sed 's/.*"access_token":"\([^"]*\)".*/\1/')
+
+              echo "=== Creating DTS realm ==="
+              curl -sf -X POST "${KC_URL}/admin/realms" \
+                -H "Authorization: Bearer ${TOKEN}" \
+                -H "Content-Type: application/json" \
+                -d '{
+                  "realm": "dts",
+                  "enabled": true,
+                  "displayName": "DTS AIStack",
+                  "registrationAllowed": false,
+                  "loginWithEmailAllowed": true,
+                  "duplicateEmailsAllowed": false,
+                  "resetPasswordAllowed": true,
+                  "bruteForceProtected": true,
+                  "maxFailureWaitSeconds": 900,
+                  "failureFactor": 5,
+                  "accessTokenLifespan": 3600,
+                  "ssoSessionIdleTimeout": 1800,
+                  "ssoSessionMaxLifespan": 36000
+                }' || echo "Realm may already exist"
+
+              echo "=== Creating platform client ==="
+              curl -sf -X POST "${KC_URL}/admin/realms/dts/clients" \
+                -H "Authorization: Bearer ${TOKEN}" \
+                -H "Content-Type: application/json" \
+                -d '{
+                  "clientId": "dts-platform",
+                  "name": "DTS Platform",
+                  "enabled": true,
+                  "publicClient": false,
+                  "standardFlowEnabled": true,
+                  "directAccessGrantsEnabled": true,
+                  "serviceAccountsEnabled": true,
+                  "authorizationServicesEnabled": true,
+                  "redirectUris": ["https://portal.dts.local/*", "http://localhost:*"],
+                  "webOrigins": ["https://portal.dts.local", "http://localhost:9000"],
+                  "protocol": "openid-connect"
+                }' || echo "Client may already exist"
+
+              echo "=== Creating AI service client ==="
+              curl -sf -X POST "${KC_URL}/admin/realms/dts/clients" \
+                -H "Authorization: Bearer ${TOKEN}" \
+                -H "Content-Type: application/json" \
+                -d '{
+                  "clientId": "dts-ai",
+                  "name": "DTS AI Services",
+                  "enabled": true,
+                  "publicClient": false,
+                  "standardFlowEnabled": false,
+                  "directAccessGrantsEnabled": false,
+                  "serviceAccountsEnabled": true,
+                  "protocol": "openid-connect"
+                }' || echo "Client may already exist"
+
+              echo "=== Creating realm roles ==="
+              for ROLE in admin data-engineer data-analyst ai-engineer viewer; do
+                curl -sf -X POST "${KC_URL}/admin/realms/dts/roles" \
+                  -H "Authorization: Bearer ${TOKEN}" \
+                  -H "Content-Type: application/json" \
+                  -d "{\"name\": \"${ROLE}\"}" || echo "Role ${ROLE} may already exist"
+              done
+
+              echo "=== Keycloak initialization complete ==="
+          envFrom:
+            - secretRef:
+                name: keycloak-credentials
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi

@@ -1,0 +1,16 @@
+[Unit]
+Description=Metro rolling no-label tuning and stable config apply
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/metro-pack
+Environment=METRO_PACK_ROOT=/opt/metro-pack
+Environment=AUTO_APPLY=1
+Environment=LOOKBACK_RUNS=24
+ExecStart=/usr/bin/env bash /opt/metro-pack/backend/scripts/run-p3-07-rolling-tuning-schedule.sh
+User=billy
+Group=billy
+
+[Install]
+WantedBy=multi-user.target

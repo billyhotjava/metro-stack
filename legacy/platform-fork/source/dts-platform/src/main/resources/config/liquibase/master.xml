@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.22.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202509280001_platform_core_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202509280002_access_policy_and_hierarchy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202509290001_add_dataset_exposed_by.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202509290002_add_hive_fields_and_tags.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202509290003_catalog_schema_and_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202509290004_infra_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250929_01_explore.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250929_02_query_exec_dataset.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251001_01_sql_workbench.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251002_02_catalog_dataset_job.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251007_01_audit_event_table.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251011_01_audit_event_extend.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251007_02_data_standard_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251008_01_governance_quality_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251008_02_services_module.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251008_03_iam_module.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251008_04_infra_module.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251008_05_dataset_abac_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251008_06_iam_dept.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260322_01_governance_compliance_owner_dept.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251010_01_remove_demo_seed_data.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250315_01_create_olap_schema.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20251012_03_access_policy_relax_defaults.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251012_02_access_policy_role_alignment.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251014_01_dataset_remove_scope.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251016_01_catalog_dataset_grant.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251018_01_catalog_column_comment.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251018_02_result_set_name.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251020_01_drop_platform_audit_event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251020_02_drop_catalog_dataset_data_level.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251023_01_portal_sessions_table.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251024_02_infra_data_source_repair.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260113_02_infra_data_source_owner_dept.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251024_03_portal_sessions_index_fix.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251024_05_governance_rule_owner_dept.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251029-01_portal_session_display_name.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251230-03_restore_catalog_dataset_data_level.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251230-04_data_level_confidential_update.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251224_01_bi_reports.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251224_02_governance_indicator_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251225_01_governance_indicator_compute_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251225_02_governance_indicator_validation_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251225_03_catalog_dataset_lifecycle.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251225_04_catalog_dataset_lineage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251225_05_catalog_dataset_source_id.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260101_01_infra_external_link.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260101_02_governance_quality_task.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260101_03_modeling_aux_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260101_04_catalog_dataset_security_mapping.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_01_infra_catalog_sync_run.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_02_governance_issue_source_ref.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_03_governance_indicator_version.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_04_catalog_schema_drift_event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_07_modeling_plan_version_review.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_08_modeling_glossary_version_review.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_09_modeling_template_version_seed.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_10_infra_external_link_seed.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_20_infra_external_link_status_api.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_30_infra_external_artifact.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_31_infra_external_exchange_file.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_32_infra_external_run_log.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_33_catalog_dataset_warehouse_layer.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_34_catalog_dataset_enabled.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_35_catalog_metadata_change_log.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_36_governance_indicator_reference.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_37_governance_dimension_item.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_38_governance_issue_dataset_dept.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_39_catalog_lifecycle_request.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260102_40_security_baseline_remediation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260103_01_security_pki_binding.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260103_02_security_backup_dr.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260103_03_svc_token_context.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260104_01_catalog_dataset_description.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260113_01_catalog_dataset_access_approval.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260114_01_data_standard_element_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260114_02_catalog_column_standard_mapping.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260115_01_governance_indicator_owner_domain_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260115_02_catalog_dataset_access_request_target_user.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260117_01_fix_catalog_dataset_access_task_dept_code.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260126_01_workbench_ops.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260131_01_infra_jdbc_driver.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260201_01_metadata_standard.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260201_02_modeling_template_metadata_standard.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260201_03_std_code_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260202_01_modeling_sql_model.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260202_02_catalog_column_status.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260203_01_infra_ods_table_mapping.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260212_01_catalog_dataset_snapshot.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260212_02_bi_report_security_index.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260212_03_query_dataset_assets.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260212_04_catalog_lineage_project_scope.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260215_01_catalog_schema_drift_workflow.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260216_01_dev_script_studio.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260217_01_modeling_semantic_contract.xml" relativeToChangelogFile="false"/>
+</databaseChangeLog>

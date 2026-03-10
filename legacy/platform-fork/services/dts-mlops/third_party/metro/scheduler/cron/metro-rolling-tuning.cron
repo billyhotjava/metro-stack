@@ -1,0 +1,5 @@
+# Metro rolling no-label tuning (hourly)
+# Install example: crontab -e
+# 15 * * * * cd /opt/prod/dts-aistack && AUTO_APPLY=1 LOOKBACK_RUNS=24 bash source/dts-mlops/metro/scripts/run-p3-07-rolling-tuning-schedule.sh >> worklog/v3.0.0/MLops/metro/raw/p3-07/cron.log 2>&1
+
+15 * * * * cd /opt/prod/dts-aistack && AUTO_APPLY=1 LOOKBACK_RUNS=24 bash source/dts-mlops/metro/scripts/run-p3-07-rolling-tuning-schedule.sh >> worklog/v3.0.0/MLops/metro/raw/p3-07/cron.log 2>&1

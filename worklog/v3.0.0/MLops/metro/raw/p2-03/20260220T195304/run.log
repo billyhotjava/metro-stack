@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-02-20T11:53:05Z",
+  "report_month": "2026-02",
+  "dataset_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "event_count": 29,
+  "event_type_counts": {
+    "registry_register": 2,
+    "registry_promote": 4,
+    "registry_rollback": 1,
+    "task_start": 10,
+    "task_success": 10,
+    "replay_idempotency_check": 1,
+    "threshold_strategy_selected": 1
+  },
+  "source_counts": {
+    "registry": 7,
+    "orchestration": 20,
+    "reliability": 1,
+    "thresholds": 1
+  },
+  "key_actions": {
+    "register_or_release": true,
+    "rollback": true,
+    "threshold_change": true,
+    "replay": true,
+    "orchestration_trace": true
+  },
+  "traceability_pass": true,
+  "sensitive_field_count": 18,
+  "masking_defined": true,
+  "no_world_write": true,
+  "security_pass": true,
+  "overall_pass": true,
+  "outputs": {
+    "sensitive_field_inventory": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-03/20260220T195304/sensitive-field-inventory.json",
+    "role_permission_matrix": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-03/20260220T195304/role-permission-matrix.json",
+    "audit_events_normalized": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-03/20260220T195304/audit-events-normalized.jsonl",
+    "path_permissions": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-03/20260220T195304/path-permissions.json"
+  }
+}

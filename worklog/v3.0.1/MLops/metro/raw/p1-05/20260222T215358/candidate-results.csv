@@ -1,0 +1,5 @@
+trial_id,status,hidden_size,latent_size,num_layers,bidirectional,lr,proxy_accuracy,proxy_f1,target_gap,objective,labeled_window_count,train_dir,score_dir
+trial-01,ok,32,8,1,False,0.001,1.0,1.0,0.323,0.8385,379,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-01/train,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-01/score
+trial-02,ok,32,8,1,False,0.0005,1.0,1.0,0.323,0.8385,379,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-02/train,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-02/score
+trial-03,ok,32,8,1,True,0.001,1.0,1.0,0.323,0.8385,379,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-03/train,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-03/score
+trial-04,ok,32,8,1,True,0.0005,1.0,1.0,0.323,0.8385,379,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-04/train,/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T215358/trial-04/score

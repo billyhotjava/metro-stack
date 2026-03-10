@@ -1,0 +1,2 @@
+event_id,start_window_id,end_window_id,severity,root_cause_group,top_features,top_feature_contributions,start_time,end_time
+1,3008,3013,low,tcp,"tcp:mqtt,llc:data,udp:ntp,udp:bootp,tcp:tds","tcp:mqtt:1.6259,llc:data:1.0016,udp:ntp:0.9543,udp:bootp:0.9288,tcp:tds:0.8727",2025-07-08T16:48:24,2025-07-08T16:52:03

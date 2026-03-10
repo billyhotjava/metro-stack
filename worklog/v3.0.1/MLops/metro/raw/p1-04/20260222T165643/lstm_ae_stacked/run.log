@@ -1,0 +1,58 @@
+epoch=1 train_loss=0.377897 valid_loss=0.299771
+epoch=2 train_loss=0.361557 valid_loss=0.296624
+epoch=3 train_loss=0.359029 valid_loss=0.296067
+epoch=4 train_loss=0.358768 valid_loss=0.295933
+{
+  "timestamp": "2026-02-22T08:57:04Z",
+  "run_id": "train-20260222T085704Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+  "dataset_config_hash": "9ddb77a249dd388d",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-04/20260222T165643/lstm_ae_stacked",
+  "device": "cpu",
+  "seed": 20260220,
+  "epochs_config": 4,
+  "batch_size": 64,
+  "hidden_size": 64,
+  "latent_size": 16,
+  "num_layers": 2,
+  "bidirectional": false,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "grad_clip": 1.0,
+  "patience": 2,
+  "threshold_quantile": 0.995,
+  "threshold": 3.0271228921413433,
+  "feature_count": 145,
+  "train_windows": 2454,
+  "valid_windows": 614,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3778970705947938,
+      "valid_loss": 0.2997713370509567
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.36155675566575346,
+      "valid_loss": 0.2966238970379876
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3590294509858937,
+      "valid_loss": 0.2960673922047941
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3587683597860437,
+      "valid_loss": 0.29593253349248283
+    }
+  ],
+  "best_valid_loss": 0.29593253349248283,
+  "train_score_mean": 0.3586794560700776,
+  "train_score_p95": 1.2454194307327264,
+  "valid_score_mean": 0.2959325338686522,
+  "valid_score_p95": 0.46264326870441513,
+  "valid_alert_count": 11
+}
+

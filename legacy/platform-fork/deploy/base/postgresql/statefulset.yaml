@@ -1,0 +1,216 @@
+# ============================================================================
+# PostgreSQL StatefulSet (with AGE + pgvector)
+# ============================================================================
+# Image: pgvector/pgvector:pg16 (includes pgvector, AGE installed via init)
+# Apply: kubectl apply -f statefulset.yaml -n dts-data
+# ============================================================================
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgresql-credentials
+  namespace: dts-data
+type: Opaque
+stringData:
+  POSTGRES_USER: "dts_admin"
+  POSTGRES_PASSWORD: "CHANGE_ME_IN_PRODUCTION"
+  POSTGRES_DB: "dts_aistack"
+  REPLICATION_USER: "replicator"
+  REPLICATION_PASSWORD: "CHANGE_ME_IN_PRODUCTION"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgresql
+  namespace: dts-data
+  labels:
+    app: postgresql
+spec:
+  type: ClusterIP
+  ports:
+    - port: 5432
+      targetPort: 5432
+      name: postgresql
+  selector:
+    app: postgresql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgresql-headless
+  namespace: dts-data
+  labels:
+    app: postgresql
+spec:
+  type: ClusterIP
+  clusterIP: None
+  ports:
+    - port: 5432
+      targetPort: 5432
+      name: postgresql
+  selector:
+    app: postgresql
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgresql
+  namespace: dts-data
+  labels:
+    app: postgresql
+spec:
+  serviceName: postgresql-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgresql
+  template:
+    metadata:
+      labels:
+        app: postgresql
+    spec:
+      securityContext:
+        fsGroup: 999
+        runAsUser: 999
+      containers:
+        - name: postgresql
+          image: pgvector/pgvector:0.8.0-pg16
+          ports:
+            - containerPort: 5432
+              name: postgresql
+          envFrom:
+            - secretRef:
+                name: postgresql-credentials
+          env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: init-scripts
+              mountPath: /docker-entrypoint-initdb.d
+            - name: config-extra
+              mountPath: /etc/postgresql/conf.d
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+            limits:
+              cpu: 2000m
+              memory: 4Gi
+          livenessProbe:
+            exec:
+              command:
+                - pg_isready
+                - -U
+                - dts_admin
+                - -d
+                - dts_aistack
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            exec:
+              command:
+                - pg_isready
+                - -U
+                - dts_admin
+                - -d
+                - dts_aistack
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+      volumes:
+        - name: init-scripts
+          configMap:
+            name: postgresql-init
+            items:
+              - key: 01-extensions.sql
+                path: 01-extensions.sql
+              - key: 02-schemas.sql
+                path: 02-schemas.sql
+              - key: 03-ai-tables.sql
+                path: 03-ai-tables.sql
+              - key: 04-vector-tables.sql
+                path: 04-vector-tables.sql
+              - key: 05-graph-init.sql
+                path: 05-graph-init.sql
+              - key: 06-governance-tables.sql
+                path: 06-governance-tables.sql
+        - name: config-extra
+          configMap:
+            name: postgresql-init
+            items:
+              - key: postgresql.conf.extra
+                path: postgresql.conf.extra
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: longhorn-standard
+        resources:
+          requests:
+            storage: 50Gi
+---
+# CronJob for pg_dump backup
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgresql-backup
+  namespace: dts-data
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: pgvector/pgvector:0.8.0-pg16
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+                  BACKUP_FILE="/backups/dts_aistack_${TIMESTAMP}.sql.gz"
+                  pg_dump -h postgresql.dts-data.svc.cluster.local \
+                    -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+                    --no-owner --no-privileges | gzip > "${BACKUP_FILE}"
+                  echo "Backup completed: ${BACKUP_FILE}"
+                  # Cleanup backups older than 7 days
+                  find /backups -name "*.sql.gz" -mtime +7 -delete
+              envFrom:
+                - secretRef:
+                    name: postgresql-credentials
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgresql-credentials
+                      key: POSTGRES_PASSWORD
+              volumeMounts:
+                - name: backup-volume
+                  mountPath: /backups
+          volumes:
+            - name: backup-volume
+              persistentVolumeClaim:
+                claimName: postgresql-backup-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgresql-backup-pvc
+  namespace: dts-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: longhorn-backup
+  resources:
+    requests:
+      storage: 20Gi

@@ -1,0 +1,142 @@
+# ============================================================================
+# Kafka Topic Definitions
+# ============================================================================
+# Apply after Kafka cluster is ready:
+#   kubectl apply -f topics.yaml -n dts-data
+# ============================================================================
+
+# ---- Log Topics ----
+
+# Raw application logs from Filebeat
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: logs-raw
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 6
+  replicas: 3
+  config:
+    retention.ms: 259200000       # 3 days
+    cleanup.policy: delete
+    compression.type: lz4
+    segment.bytes: 536870912      # 512MB
+---
+# Parsed/structured logs (output from Flink)
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: logs-parsed
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 6
+  replicas: 3
+  config:
+    retention.ms: 604800000       # 7 days
+    cleanup.policy: delete
+    compression.type: lz4
+---
+# ---- Metrics Topics ----
+
+# Device metrics from Telegraf
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: metrics-device
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 6
+  replicas: 3
+  config:
+    retention.ms: 172800000       # 2 days
+    cleanup.policy: delete
+    compression.type: lz4
+---
+# Aggregated metrics (output from Flink)
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: metrics-aggregated
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 604800000       # 7 days
+    cleanup.policy: delete
+    compression.type: lz4
+---
+# ---- CDC Topics ----
+
+# Database change data capture events
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: cdc-events
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 6
+  replicas: 3
+  config:
+    retention.ms: 604800000       # 7 days
+    cleanup.policy: delete
+    compression.type: lz4
+---
+# ---- Alert Topics ----
+
+# Real-time alerts from Flink CEP
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: alerts
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 2592000000      # 30 days
+    cleanup.policy: delete
+---
+# ---- AI Topics ----
+
+# AI inference requests
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: ai-inference-requests
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 86400000        # 1 day
+    cleanup.policy: delete
+---
+# AI inference results
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: ai-inference-results
+  namespace: dts-data
+  labels:
+    strimzi.io/cluster: dts-kafka
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 604800000       # 7 days
+    cleanup.policy: delete

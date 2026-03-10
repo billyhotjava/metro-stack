@@ -1,0 +1,1977 @@
+{
+  "contract_version": "2.0.0",
+  "file_count": 6,
+  "files": [
+    "info_shl9_2025070800-03.xls",
+    "info_shl9_2025070804-08.xls",
+    "info_shl9_2025070809-12.xls",
+    "info_shl9_2025070813-15.xls",
+    "info_shl9_2025070816.xls",
+    "info_shl9_2025070817.xls"
+  ],
+  "general": {
+    "time_column": "TIME_POINT",
+    "feature_count_union": 160,
+    "canonical_features": [
+      "all",
+      "ans",
+      "arp",
+      "data",
+      "esp",
+      "icmp:data",
+      "icmp:data:vssmonitoring",
+      "icmp:ip:esp",
+      "icmp:ip:icmp",
+      "icmp:ip:icmp:data",
+      "icmp:ip:tcp",
+      "icmp:ip:udp:isakmp",
+      "icmp:ip:udp:ntp",
+      "icmp:ip:udp:snmp",
+      "igmp:igmp",
+      "ipv6:icmpv6",
+      "ipv6:ipv6.hopopts:icmpv6",
+      "ipv6:udp:dhcpv6",
+      "ipv6:udp:llmnr",
+      "ipx",
+      "ipx:data",
+      "llc:data",
+      "llc:stp",
+      "lldp",
+      "tcp",
+      "tcp:104apci",
+      "tcp:104apci:104apci",
+      "tcp:104apci:104asdu",
+      "tcp:104apci:104asdu:104apci",
+      "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+      "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+      "tcp:asap",
+      "tcp:atmtcp",
+      "tcp:atmtcp:data",
+      "tcp:ax4000",
+      "tcp:bundle",
+      "tcp:bundle:data",
+      "tcp:c1222",
+      "tcp:cast",
+      "tcp:cflow",
+      "tcp:cops",
+      "tcp:cvspserver",
+      "tcp:data",
+      "tcp:diameter:data",
+      "tcp:distcc",
+      "tcp:distcc:data",
+      "tcp:epmd",
+      "tcp:ff",
+      "tcp:ftp",
+      "tcp:ftp-data:data-text-lines",
+      "tcp:gdsdb",
+      "tcp:gearman",
+      "tcp:gift",
+      "tcp:gsm_ipa",
+      "tcp:gsm_ipa:gsm_abis_rsl",
+      "tcp:gsm_ipa:gsm_abis_rsl:gsm_a.dtap",
+      "tcp:gtp",
+      "tcp:gtp:gtpv2",
+      "tcp:gtpprime",
+      "tcp:h248",
+      "tcp:h501",
+      "tcp:http",
+      "tcp:http:cms:cms:imf:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "tcp:http:cms:cms:imf:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat",
+      "tcp:http:data",
+      "tcp:icap",
+      "tcp:idmp",
+      "tcp:kdsp",
+      "tcp:knet",
+      "tcp:knet:knet",
+      "tcp:laplink",
+      "tcp:ldap",
+      "tcp:megaco",
+      "tcp:megaco:data",
+      "tcp:mih",
+      "tcp:mikey",
+      "tcp:mqtt",
+      "tcp:mqtt:mqtt",
+      "tcp:msnms",
+      "tcp:mysql",
+      "tcp:mysql:mysql",
+      "tcp:nbss",
+      "tcp:nbss:smb2",
+      "tcp:ndps",
+      "tcp:opa.fe",
+      "tcp:opa.fe:opa.mad",
+      "tcp:pcep",
+      "tcp:pptp",
+      "tcp:pptp:data",
+      "tcp:r3",
+      "tcp:r3:r3",
+      "tcp:rmi",
+      "tcp:rsip",
+      "tcp:rtmpt",
+      "tcp:sabp",
+      "tcp:sabp:sabp",
+      "tcp:slsk",
+      "tcp:socks",
+      "tcp:ssl",
+      "tcp:ssl:ssl",
+      "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce",
+      "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl",
+      "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl:x509sat",
+      "tcp:ssl:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509ce:x509ce:ssl",
+      "tcp:stun",
+      "tcp:stun:rtcp",
+      "tcp:tds",
+      "tcp:tds:data",
+      "tcp:tds:data:tds",
+      "tcp:tds:data:tds:data:data:data",
+      "tcp:telnet",
+      "tcp:tfp",
+      "tcp:vicp",
+      "tcp:wow",
+      "tcp:xmcp",
+      "tcp:xot",
+      "tcp:xot:x25",
+      "tcp:xot:x25:data:data",
+      "tcp:zebra",
+      "udp:a21",
+      "udp:ath",
+      "udp:bootp",
+      "udp:collectd",
+      "udp:cpha",
+      "udp:data",
+      "udp:db-lsp-disc",
+      "udp:ecatf:data",
+      "udp:egd:data",
+      "udp:elasticsearch",
+      "udp:eth:ethertype:data",
+      "udp:gprs-ns",
+      "udp:hcrt",
+      "udp:isakmp",
+      "udp:isakmp:x509sat",
+      "udp:kdp",
+      "udp:kink",
+      "udp:llc:data",
+      "udp:llmnr",
+      "udp:lwapp:data",
+      "udp:manolito",
+      "udp:memcache",
+      "udp:mint",
+      "udp:nbdgm:smb:browser",
+      "udp:nbns",
+      "udp:ntp",
+      "udp:nxp_802154_sniffer:wpan",
+      "udp:pn_rt:pn_io",
+      "udp:quake2:data",
+      "udp:quake3:data",
+      "udp:quake:data",
+      "udp:quakeworld:data",
+      "udp:raknet",
+      "udp:scop:data",
+      "udp:snmp",
+      "udp:syslog",
+      "udp:tzsp",
+      "udp:uaudp",
+      "udp:vuze-dht",
+      "udp:wisun.eapol_relay:eapol:data",
+      "vrrp"
+    ],
+    "prefix_distribution": [
+      {
+        "prefix": "tcp",
+        "feature_count": 95
+      },
+      {
+        "prefix": "udp",
+        "feature_count": 40
+      },
+      {
+        "prefix": "icmp",
+        "feature_count": 9
+      },
+      {
+        "prefix": "ipv6",
+        "feature_count": 4
+      },
+      {
+        "prefix": "ipx",
+        "feature_count": 2
+      },
+      {
+        "prefix": "llc",
+        "feature_count": 2
+      },
+      {
+        "prefix": "all",
+        "feature_count": 1
+      },
+      {
+        "prefix": "ans",
+        "feature_count": 1
+      },
+      {
+        "prefix": "arp",
+        "feature_count": 1
+      },
+      {
+        "prefix": "data",
+        "feature_count": 1
+      },
+      {
+        "prefix": "esp",
+        "feature_count": 1
+      },
+      {
+        "prefix": "igmp",
+        "feature_count": 1
+      },
+      {
+        "prefix": "lldp",
+        "feature_count": 1
+      },
+      {
+        "prefix": "vrrp",
+        "feature_count": 1
+      }
+    ],
+    "feature_presence": [
+      {
+        "feature": "all",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "ans",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "arp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "data",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "esp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "icmp:data",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "icmp:data:vssmonitoring",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:esp",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:icmp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:icmp:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:tcp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:udp:isakmp",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:udp:ntp",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "icmp:ip:udp:snmp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "igmp:igmp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "ipv6:icmpv6",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "ipv6:ipv6.hopopts:icmpv6",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "ipv6:udp:dhcpv6",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "ipv6:udp:llmnr",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "ipx",
+        "present_file_count": 5,
+        "coverage_ratio": 0.8333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "ipx:data",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "llc:data",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "llc:stp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "lldp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:104apci",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:104apci:104apci",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:104apci:104asdu",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:104apci:104asdu:104apci",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:asap",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:atmtcp",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:atmtcp:data",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ax4000",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:bundle",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:bundle:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:c1222",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:cast",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:cflow",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:cops",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:cvspserver",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:data",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:diameter:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:distcc",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:distcc:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:epmd",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ff",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ftp",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ftp-data:data-text-lines",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gdsdb",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gearman",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gift",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gsm_ipa",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gsm_ipa:gsm_abis_rsl",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gsm_ipa:gsm_abis_rsl:gsm_a.dtap",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gtp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gtp:gtpv2",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:gtpprime",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:h248",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:h501",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:http",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509ce:x509ce:x509sat",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:http:cms:cms:imf:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:http:data",
+        "present_file_count": 5,
+        "coverage_ratio": 0.8333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "tcp:icap",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:idmp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:kdsp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:knet",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:knet:knet",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:laplink",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ldap",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:megaco",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:megaco:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:mih",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:mikey",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:mqtt",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "tcp:mqtt:mqtt",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:msnms",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "tcp:mysql",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:mysql:mysql",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:nbss",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:nbss:smb2",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ndps",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:opa.fe",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:opa.fe:opa.mad",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:pcep",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:pptp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "tcp:pptp:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "tcp:r3",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:r3:r3",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:rmi",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:rsip",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:rtmpt",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:sabp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:sabp:sabp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:slsk",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:socks",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ssl",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ssl:ssl",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl:x509sat",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:ssl:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509ce:x509ce:ssl",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:stun",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:stun:rtcp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:tds",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:tds:data",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:tds:data:tds",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:tds:data:tds:data:data:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:telnet",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "tcp:tfp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:vicp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "tcp:wow",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "tcp:xmcp",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "tcp:xot",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:xot:x25",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:xot:x25:data:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "tcp:zebra",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls"
+        ]
+      },
+      {
+        "feature": "udp:a21",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:ath",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:bootp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:collectd",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "udp:cpha",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:data",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:db-lsp-disc",
+        "present_file_count": 5,
+        "coverage_ratio": 0.8333,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:ecatf:data",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:egd:data",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "udp:elasticsearch",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "udp:eth:ethertype:data",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:gprs-ns",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:hcrt",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:isakmp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:isakmp:x509sat",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:kdp",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "udp:kink",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:llc:data",
+        "present_file_count": 5,
+        "coverage_ratio": 0.8333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "udp:llmnr",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:lwapp:data",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "udp:manolito",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070804-08.xls"
+        ]
+      },
+      {
+        "feature": "udp:memcache",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:mint",
+        "present_file_count": 5,
+        "coverage_ratio": 0.8333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "udp:nbdgm:smb:browser",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:nbns",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:ntp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:nxp_802154_sniffer:wpan",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:pn_rt:pn_io",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:quake2:data",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "udp:quake3:data",
+        "present_file_count": 5,
+        "coverage_ratio": 0.8333,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls"
+        ]
+      },
+      {
+        "feature": "udp:quake:data",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:quakeworld:data",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:raknet",
+        "present_file_count": 1,
+        "coverage_ratio": 0.1667,
+        "present_files": [
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:scop:data",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:snmp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:syslog",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      },
+      {
+        "feature": "udp:tzsp",
+        "present_file_count": 4,
+        "coverage_ratio": 0.6667,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:uaudp",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls"
+        ]
+      },
+      {
+        "feature": "udp:vuze-dht",
+        "present_file_count": 2,
+        "coverage_ratio": 0.3333,
+        "present_files": [
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "udp:wisun.eapol_relay:eapol:data",
+        "present_file_count": 3,
+        "coverage_ratio": 0.5,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls"
+        ]
+      },
+      {
+        "feature": "vrrp",
+        "present_file_count": 6,
+        "coverage_ratio": 1.0,
+        "present_files": [
+          "info_shl9_2025070800-03.xls",
+          "info_shl9_2025070804-08.xls",
+          "info_shl9_2025070809-12.xls",
+          "info_shl9_2025070813-15.xls",
+          "info_shl9_2025070816.xls",
+          "info_shl9_2025070817.xls"
+        ]
+      }
+    ],
+    "missing_features_by_file": [
+      {
+        "file": "info_shl9_2025070800-03.xls",
+        "missing_feature_count": 62,
+        "missing_features_top20": [
+          "icmp:ip:icmp:data",
+          "icmp:ip:udp:isakmp",
+          "tcp:asap",
+          "tcp:ax4000",
+          "tcp:bundle",
+          "tcp:bundle:data",
+          "tcp:c1222",
+          "tcp:cast",
+          "tcp:cflow",
+          "tcp:diameter:data",
+          "tcp:distcc",
+          "tcp:distcc:data",
+          "tcp:epmd",
+          "tcp:ff",
+          "tcp:gdsdb",
+          "tcp:gearman",
+          "tcp:gift",
+          "tcp:gsm_ipa",
+          "tcp:gsm_ipa:gsm_abis_rsl",
+          "tcp:gsm_ipa:gsm_abis_rsl:gsm_a.dtap"
+        ]
+      },
+      {
+        "file": "info_shl9_2025070804-08.xls",
+        "missing_feature_count": 60,
+        "missing_features_top20": [
+          "icmp:data:vssmonitoring",
+          "icmp:ip:esp",
+          "icmp:ip:udp:isakmp",
+          "icmp:ip:udp:ntp",
+          "tcp:104apci",
+          "tcp:104apci:104apci",
+          "tcp:104apci:104asdu",
+          "tcp:104apci:104asdu:104apci",
+          "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+          "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+          "tcp:bundle",
+          "tcp:bundle:data",
+          "tcp:c1222",
+          "tcp:cast",
+          "tcp:cflow",
+          "tcp:cvspserver",
+          "tcp:epmd",
+          "tcp:ff",
+          "tcp:gearman",
+          "tcp:gift"
+        ]
+      },
+      {
+        "file": "info_shl9_2025070809-12.xls",
+        "missing_feature_count": 83,
+        "missing_features_top20": [
+          "icmp:data:vssmonitoring",
+          "icmp:ip:esp",
+          "icmp:ip:icmp:data",
+          "ipv6:ipv6.hopopts:icmpv6",
+          "tcp:104apci",
+          "tcp:104apci:104apci",
+          "tcp:104apci:104asdu",
+          "tcp:104apci:104asdu:104apci",
+          "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+          "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+          "tcp:asap",
+          "tcp:atmtcp",
+          "tcp:atmtcp:data",
+          "tcp:ax4000",
+          "tcp:c1222",
+          "tcp:cops",
+          "tcp:cvspserver",
+          "tcp:diameter:data",
+          "tcp:distcc",
+          "tcp:distcc:data"
+        ]
+      },
+      {
+        "file": "info_shl9_2025070813-15.xls",
+        "missing_feature_count": 82,
+        "missing_features_top20": [
+          "icmp:data:vssmonitoring",
+          "icmp:ip:icmp:data",
+          "ipv6:ipv6.hopopts:icmpv6",
+          "tcp:104apci",
+          "tcp:104apci:104apci",
+          "tcp:104apci:104asdu",
+          "tcp:104apci:104asdu:104apci",
+          "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+          "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+          "tcp:asap",
+          "tcp:atmtcp",
+          "tcp:atmtcp:data",
+          "tcp:ax4000",
+          "tcp:bundle",
+          "tcp:bundle:data",
+          "tcp:cast",
+          "tcp:cflow",
+          "tcp:cops",
+          "tcp:cvspserver",
+          "tcp:diameter:data"
+        ]
+      },
+      {
+        "file": "info_shl9_2025070816.xls",
+        "missing_feature_count": 104,
+        "missing_features_top20": [
+          "icmp:data:vssmonitoring",
+          "icmp:ip:icmp:data",
+          "ipv6:ipv6.hopopts:icmpv6",
+          "ipx:data",
+          "tcp:104apci",
+          "tcp:104apci:104apci",
+          "tcp:104apci:104asdu",
+          "tcp:104apci:104asdu:104apci",
+          "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+          "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+          "tcp:asap",
+          "tcp:atmtcp",
+          "tcp:atmtcp:data",
+          "tcp:ax4000",
+          "tcp:bundle",
+          "tcp:bundle:data",
+          "tcp:c1222",
+          "tcp:cast",
+          "tcp:cflow",
+          "tcp:cops"
+        ]
+      },
+      {
+        "file": "info_shl9_2025070817.xls",
+        "missing_feature_count": 115,
+        "missing_features_top20": [
+          "icmp:data:vssmonitoring",
+          "icmp:ip:esp",
+          "icmp:ip:icmp:data",
+          "icmp:ip:udp:isakmp",
+          "icmp:ip:udp:ntp",
+          "ipv6:ipv6.hopopts:icmpv6",
+          "ipx",
+          "ipx:data",
+          "tcp:104apci",
+          "tcp:104apci:104apci",
+          "tcp:104apci:104asdu",
+          "tcp:104apci:104asdu:104apci",
+          "tcp:104apci:104asdu:104apci:104asdu:104asdu",
+          "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu",
+          "tcp:asap",
+          "tcp:atmtcp",
+          "tcp:atmtcp:data",
+          "tcp:ax4000",
+          "tcp:bundle",
+          "tcp:bundle:data"
+        ]
+      }
+    ]
+  },
+  "traffic_source": {
+    "time_column_index": 0,
+    "expected_column_count": 256,
+    "observed_column_count_set": [
+      256
+    ]
+  }
+}

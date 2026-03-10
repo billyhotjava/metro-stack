@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-02-20T11:47:13Z",
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "model_dir": "worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-01/20260220T194708",
+  "eval_split": "valid",
+  "strategy_count": 4,
+  "selected_strategy_id": "static_q0999",
+  "baseline_strategy_id": "static_q0995",
+  "baseline_alert_windows": 11,
+  "raw_alert_windows": 6,
+  "alert_windows_after_control": 6,
+  "alert_window_reduction_ratio": 0.0,
+  "alert_reduction_vs_baseline_ratio": 0.45454545454545453,
+  "event_count_after_control": 1,
+  "critical_window_count": 6,
+  "critical_coverage": 1.0,
+  "cluster_count": 1
+}

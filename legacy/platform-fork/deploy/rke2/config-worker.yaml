@@ -1,0 +1,30 @@
+# ============================================================================
+# RKE2 Worker Node Configuration
+# ============================================================================
+# Place this file at: /etc/rancher/rke2/config.yaml on each worker node
+# ============================================================================
+
+# Connect to first master
+# server: https://<first-master-ip>:9345
+# token: <node-token from first master>
+
+# Kubelet configuration
+kubelet-arg:
+  - "max-pods=250"
+  - "image-gc-high-threshold=85"
+  - "image-gc-low-threshold=80"
+  - "system-reserved=cpu=500m,memory=1Gi"
+  - "kube-reserved=cpu=500m,memory=1Gi"
+  - "eviction-hard=memory.available<500Mi,nodefs.available<10%"
+
+# Node labels (uncomment the appropriate role)
+# node-label:
+#   - "node-role=worker"
+# OR for GPU nodes:
+# node-label:
+#   - "node-role=gpu"
+#   - "nvidia.com/gpu=true"
+
+# Node taints for GPU nodes (uncomment for GPU nodes only)
+# node-taint:
+#   - "nvidia.com/gpu=true:NoSchedule"

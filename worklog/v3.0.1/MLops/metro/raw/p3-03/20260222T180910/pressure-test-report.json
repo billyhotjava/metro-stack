@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-02-22T10:09:14Z",
+  "base_window_per_sec": 1.85,
+  "latency_p95_ms": 2.913471273495816,
+  "utilization_target": 0.7,
+  "rows": [
+    {
+      "peak_multiplier": 1.0,
+      "target_wps": 1.85,
+      "required_instances": 1,
+      "cpu_cores_total": 2,
+      "memory_gb_total": 4
+    },
+    {
+      "peak_multiplier": 3.0,
+      "target_wps": 5.550000000000001,
+      "required_instances": 1,
+      "cpu_cores_total": 2,
+      "memory_gb_total": 4
+    },
+    {
+      "peak_multiplier": 5.0,
+      "target_wps": 9.25,
+      "required_instances": 1,
+      "cpu_cores_total": 2,
+      "memory_gb_total": 4
+    }
+  ]
+}

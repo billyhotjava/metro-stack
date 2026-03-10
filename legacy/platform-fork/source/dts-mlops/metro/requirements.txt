@@ -1,0 +1,5 @@
+xlrd>=2.0.2
+numpy>=1.26.0
+torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; platform_system == "Linux" and platform_machine == "x86_64" and python_version == "3.12"
+torch>=2.2.0 ; platform_system != "Linux" or platform_machine != "x86_64" or python_version != "3.12"
+pyspark>=3.5.0

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-02-20T11:50:06Z",
+  "score_latency_p95_ms": 0.9384457007399761,
+  "score_latency_target_ms": 60000.0,
+  "score_latency_pass": true,
+  "replay_duration_ms": 0.0133860157802701,
+  "replay_target_ms": 60000.0,
+  "replay_pass": true
+}

@@ -1,0 +1,46 @@
+epoch=1 train_loss=0.382010 valid_loss=0.298211
+epoch=2 train_loss=0.365580 valid_loss=0.297818
+{
+  "timestamp": "2026-02-22T11:46:03Z",
+  "run_id": "train-20260222T114603Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+  "dataset_config_hash": "9ddb77a249dd388d",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-01/train",
+  "device": "cpu",
+  "seed": 20260221,
+  "epochs_config": 2,
+  "batch_size": 64,
+  "hidden_size": 32,
+  "latent_size": 8,
+  "num_layers": 1,
+  "bidirectional": false,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "grad_clip": 1.0,
+  "patience": 2,
+  "threshold_quantile": 0.995,
+  "threshold": 3.0292581391334545,
+  "feature_count": 145,
+  "train_windows": 2454,
+  "valid_windows": 614,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3820102347187036,
+      "valid_loss": 0.29821122634294367
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.36557991267125006,
+      "valid_loss": 0.29781827291758906
+    }
+  ],
+  "best_valid_loss": 0.29781827291758906,
+  "train_score_mean": 0.35991516407236107,
+  "train_score_p95": 1.2473283469676963,
+  "valid_score_mean": 0.29781827415530765,
+  "valid_score_p95": 0.4655257239937789,
+  "valid_alert_count": 11
+}
+

@@ -1,0 +1,34 @@
+{
+  "profile_name": "metro-real-traffic-20260220T123924Z",
+  "generated_at": "2026-02-20T12:39:24Z",
+  "source_data_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+  "currency": "USD",
+  "platform_overhead_month": 700.0,
+  "metric_definition": {
+    "base_wps": "mean sample count per active second from general.TIME_POINT",
+    "peak_multiplier": "clamped(peak_quantile_wps/base_wps)",
+    "peak_quantile": 0.95,
+    "min_peak_multiplier": 3.0,
+    "max_peak_multiplier": 12.0
+  },
+  "lines": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "base_wps": 1.0,
+      "peak_multiplier": 3.0,
+      "resource_tier": "standard",
+      "dataset_dir": "/data/work/yzcloud/project/2026/TestLLM/Req/data_20250708",
+      "stats": {
+        "sample_count": 61475,
+        "active_seconds": 61475,
+        "covered_seconds": 61817,
+        "p95_wps": 1.0,
+        "p99_wps": 1.0,
+        "max_wps": 1.0,
+        "peak_quantile_wps": 1.0,
+        "peak_quantile": 0.95
+      }
+    }
+  ]
+}

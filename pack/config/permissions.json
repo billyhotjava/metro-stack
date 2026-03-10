@@ -1,0 +1,5 @@
+[
+  {"permission":"pack.metro.view","description":"View metro AppPack dashboards, evidence, and run history."},
+  {"permission":"pack.metro.operate","description":"Execute metro skills and operational workflows."},
+  {"permission":"pack.metro.admin","description":"Administer metro AppPack policies, runtime, and rollback actions."}
+]

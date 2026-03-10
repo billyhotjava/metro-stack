@@ -1,0 +1,14 @@
+{
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "model_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-01/train",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p1-05/20260222T194556/trial-01/score",
+  "batch_size": 128,
+  "split": "valid",
+  "threshold": null,
+  "min_event_windows": 2,
+  "max_gap_windows": 1,
+  "severity_medium_ratio": 1.5,
+  "severity_high_ratio": 2.0,
+  "device": "cpu",
+  "resolved_threshold": 3.0292581391334545
+}

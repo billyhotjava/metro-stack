@@ -1,0 +1,81 @@
+
+=== attempt=1 exit=0 ===
+{
+  "timestamp": "2026-02-20T11:40:13Z",
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark",
+  "master": "local[*]",
+  "split_filter": "all",
+  "window_id_start": null,
+  "window_id_end": null,
+  "feature_count_selected": 145,
+  "feature_count_mapped": 145,
+  "feature_count_missing": 0,
+  "row_count": 61475,
+  "window_count": 3068,
+  "split_counts": {
+    "train": 2454,
+    "valid": 614
+  },
+  "gold_row_count": 368160,
+  "gold_row_expected": 368160,
+  "gold_row_coverage_ratio": 1.0,
+  "resource_template": {
+    "driver_memory": "2g",
+    "executor_memory": "2g",
+    "executor_cores": 2,
+    "shuffle_partitions": 32
+  },
+  "paths": {
+    "bronze_features_parquet": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark/bronze/features",
+    "silver_windows_parquet": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark/silver/windows",
+    "gold_window_rows_parquet": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark/gold/window_rows",
+    "dataset_export": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark/dataset-export",
+    "feature_map_json": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/spark/feature-map.json"
+  }
+}
+
+--- stderr ---
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/02/20 11:39:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/02/20 11:39:57 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:39:57 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:39:57 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:39:57 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+
+[Stage 2:>                                                          (0 + 5) / 5]
+
+[Stage 2:===========>                                               (1 + 4) / 5]
+26/02/20 11:39:59 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:39:59 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 4:>                                                          (0 + 1) / 1]
+
+                                                                                
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:02 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:03 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:03 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:03 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:03 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:03 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:03 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 15:>                                                         (0 + 1) / 1]
+
+                                                                                
+26/02/20 11:40:12 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:12 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:12 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:12 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:12 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/02/20 11:40:12 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.

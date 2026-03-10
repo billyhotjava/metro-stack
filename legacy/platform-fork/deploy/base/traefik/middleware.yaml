@@ -1,0 +1,91 @@
+# ============================================================================
+# Traefik Middleware Definitions
+# ============================================================================
+# Apply: kubectl apply -f middleware.yaml -n dts-infra
+# ============================================================================
+
+# Rate limiting
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: rate-limit
+  namespace: dts-infra
+spec:
+  rateLimit:
+    average: 100
+    burst: 200
+    period: 1s
+---
+# Security headers
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: security-headers
+  namespace: dts-infra
+spec:
+  headers:
+    frameDeny: true
+    contentTypeNosniff: true
+    browserXssFilter: true
+    referrerPolicy: "strict-origin-when-cross-origin"
+    customResponseHeaders:
+      X-Powered-By: ""
+      Server: ""
+---
+# CORS for API
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: cors-api
+  namespace: dts-infra
+spec:
+  headers:
+    accessControlAllowMethods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "DELETE"
+      - "OPTIONS"
+    accessControlAllowHeaders:
+      - "Content-Type"
+      - "Authorization"
+    accessControlAllowOriginList:
+      - "https://portal.dts.local"
+    accessControlMaxAge: 3600
+---
+# Strip prefix for API gateway
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-api-prefix
+  namespace: dts-infra
+spec:
+  stripPrefix:
+    prefixes:
+      - "/api"
+---
+# Compress responses
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: compress
+  namespace: dts-infra
+spec:
+  compress:
+    excludedContentTypes:
+      - "text/event-stream"
+---
+# Auth forward to Keycloak (for protected routes)
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: keycloak-auth
+  namespace: dts-infra
+spec:
+  forwardAuth:
+    address: http://keycloak.dts-infra.svc.cluster.local:8080/realms/dts/protocol/openid-connect/userinfo
+    trustForwardHeader: true
+    authResponseHeaders:
+      - "X-Auth-User"
+      - "X-Auth-Email"
+      - "X-Auth-Roles"

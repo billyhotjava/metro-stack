@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-02-20T12:08:26Z",
+  "throughput_per_instance": 745.9142275872127,
+  "instance_cpu_cores": 2,
+  "instance_memory_gb": 4,
+  "rows": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "resource_tier": "standard",
+      "base_wps": 250.0,
+      "peak_multiplier": 6.0,
+      "target_wps": 1500.0,
+      "required_instances": 3,
+      "cpu_cores_total": 6,
+      "memory_gb_total": 12
+    },
+    {
+      "line_id": "shl10",
+      "line_name": "metro-shl10",
+      "resource_tier": "standard-plus",
+      "base_wps": 300.0,
+      "peak_multiplier": 8.0,
+      "target_wps": 2400.0,
+      "required_instances": 4,
+      "cpu_cores_total": 8,
+      "memory_gb_total": 16
+    },
+    {
+      "line_id": "shl11",
+      "line_name": "metro-shl11",
+      "resource_tier": "standard",
+      "base_wps": 180.0,
+      "peak_multiplier": 5.0,
+      "target_wps": 900.0,
+      "required_instances": 2,
+      "cpu_cores_total": 4,
+      "memory_gb_total": 8
+    }
+  ],
+  "totals": {
+    "required_instances": 9,
+    "cpu_cores_total": 18,
+    "memory_gb_total": 36
+  }
+}

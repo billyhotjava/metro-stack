@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-02-22T10:05:41Z",
+  "model_monitor": {
+    "prod_model_version": "metro-lstm-ae-v2-retrain",
+    "prod_model_artifact": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain",
+    "available_versions": [
+      "metro-lstm-ae-v1-20260222T162315",
+      "metro-lstm-ae-v2-retrain"
+    ],
+    "rollback_api": "/api/mlops/metro/models/rollback"
+  },
+  "scoring_health": {
+    "window_count": 614,
+    "alert_window_count": 11,
+    "event_count": 2,
+    "latency_p95_ms": 2.913471273495816,
+    "sla_p95_pass": true
+  },
+  "anomaly_overview": {
+    "severity_counts": {
+      "low": 1,
+      "medium": 0,
+      "high": 0
+    },
+    "status_counts": {
+      "open": 1,
+      "confirmed": 0,
+      "ticketed": 0
+    },
+    "trend_by_hour": {
+      "2025-07-08 16:00": 1
+    }
+  },
+  "filters": {
+    "status_filter": "all",
+    "severity_filter": "all"
+  },
+  "events": [
+    {
+      "event_id": 1,
+      "start_window_id": 3008,
+      "end_window_id": 3013,
+      "start_time": "2025-07-08T16:48:24",
+      "end_time": "2025-07-08T16:52:03",
+      "window_count": 6,
+      "max_score": 7.568421364,
+      "mean_score": 7.537786564,
+      "severity": "low",
+      "cluster_id": "unknown",
+      "top_features": "",
+      "threshold_version": "",
+      "status": "open",
+      "confirmed_at": "",
+      "ticket_id": "",
+      "ticketed_at": ""
+    }
+  ],
+  "actions": {
+    "confirm_api": "/api/mlops/metro/events/{eventId}/confirm",
+    "create_ticket_api": "/api/mlops/metro/events/{eventId}/ticket",
+    "trace_api": "/api/mlops/metro/events/{eventId}/trace",
+    "rollback_api": "/api/mlops/metro/models/rollback"
+  }
+}

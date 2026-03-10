@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-02-21T05:02:41Z",
+  "recommended": {
+    "threshold_quantile": 0.99,
+    "threshold": 2.8278408691599988,
+    "min_event_windows": 2,
+    "max_gap_windows": 0,
+    "stable_objective_score": 0.3511128610351528,
+    "mean_objective_score": 0.3511128610351528,
+    "std_objective_score": 0.0
+  }
+}

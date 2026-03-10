@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
+DATASET_DIR="${1:-}"
+MODEL_DIR="${2:-}"
+SPLIT="${SPLIT:-valid}"
+BATCH_SIZE="${BATCH_SIZE:-128}"
+MIN_EVENT_WINDOWS="${MIN_EVENT_WINDOWS:-2}"
+MAX_GAP_WINDOWS="${MAX_GAP_WINDOWS:-1}"
+THRESHOLD="${THRESHOLD:-}"
+TS="$(date +%Y%m%dT%H%M%S)"
+OUT_DIR="${ROOT_DIR}/worklog/v3.0.1/MLops/metro/raw/p0-04/${TS}"
+
+if [[ -z "${DATASET_DIR}" ]]; then
+  DATASET_DIR="$(ls -1dt "${ROOT_DIR}"/worklog/v3.0.1/MLops/metro/raw/p0-02/* 2>/dev/null | head -n 1 || true)"
+fi
+
+if [[ -z "${MODEL_DIR}" ]]; then
+  MODEL_DIR="$(ls -1dt "${ROOT_DIR}"/worklog/v3.0.1/MLops/metro/raw/p0-03/* 2>/dev/null | head -n 1 || true)"
+fi
+
+if [[ -z "${DATASET_DIR}" || ! -d "${DATASET_DIR}" ]]; then
+  echo "ERROR: dataset dir not found. pass as first arg." >&2
+  exit 2
+fi
+
+if [[ -z "${MODEL_DIR}" || ! -d "${MODEL_DIR}" ]]; then
+  echo "ERROR: model dir not found. pass as second arg." >&2
+  exit 3
+fi
+
+mkdir -p "${OUT_DIR}"
+
+VENV_DIR="/tmp/metro_mlops_venv"
+if [[ ! -x "${VENV_DIR}/bin/python" ]]; then
+  python3 -m venv "${VENV_DIR}"
+fi
+
+"${VENV_DIR}/bin/pip" install -q -r "${ROOT_DIR}/source/dts-mlops/metro/requirements.txt"
+
+export PYTHONPATH="${ROOT_DIR}/source/dts-mlops/metro/src:${PYTHONPATH:-}"
+export PYTHONDONTWRITEBYTECODE=1
+
+CMD=(
+  "${VENV_DIR}/bin/python" -m metro_mlops.scoring.offline_score_alerts
+  --dataset-dir "${DATASET_DIR}"
+  --model-dir "${MODEL_DIR}"
+  --output-dir "${OUT_DIR}"
+  --split "${SPLIT}"
+  --batch-size "${BATCH_SIZE}"
+  --min-event-windows "${MIN_EVENT_WINDOWS}"
+  --max-gap-windows "${MAX_GAP_WINDOWS}"
+)
+
+if [[ -n "${THRESHOLD}" ]]; then
+  CMD+=(--threshold "${THRESHOLD}")
+fi
+
+"${CMD[@]}" | tee "${OUT_DIR}/run.log"
+
+echo "Saved scoring artifacts in: ${OUT_DIR}"

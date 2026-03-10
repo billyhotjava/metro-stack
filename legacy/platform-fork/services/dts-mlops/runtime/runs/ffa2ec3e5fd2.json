@@ -1,0 +1,21 @@
+{
+  "run_id": "ffa2ec3e5fd2",
+  "task_id": "P0-01",
+  "stage": "P0",
+  "status": "succeeded",
+  "requested_by": "mlops-smoke",
+  "created_at": "2026-02-23T07:31:32Z",
+  "started_at": "2026-02-23T07:31:32Z",
+  "finished_at": "2026-02-23T07:31:32Z",
+  "exit_code": 0,
+  "log_file": "/opt/prod/dts-aistack/services/dts-mlops/runtime/logs/ffa2ec3e5fd2.log",
+  "output_dir": null,
+  "command": [
+    "bash",
+    "/opt/prod/dts-aistack/source/dts-mlops/metro/scripts/run-p0-01-baseline.sh"
+  ],
+  "error_message": null,
+  "args": [],
+  "env_overrides": {},
+  "dry_run": true
+}

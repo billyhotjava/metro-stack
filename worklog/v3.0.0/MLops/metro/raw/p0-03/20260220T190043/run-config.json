@@ -1,0 +1,15 @@
+{
+  "dataset_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T190043",
+  "epochs": 1,
+  "batch_size": 64,
+  "hidden_size": 64,
+  "latent_size": 16,
+  "num_layers": 1,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "patience": 3,
+  "threshold_quantile": 0.995,
+  "seed": 20260220,
+  "device": "cpu"
+}

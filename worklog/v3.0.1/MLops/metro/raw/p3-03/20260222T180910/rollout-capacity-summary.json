@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-02-22T10:09:14Z",
+  "traffic_profile": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-03/20260222T180910/traffic-profile-real.json",
+  "dataset_summary": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136/dataset-summary.json",
+  "stream_summary": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p2-02/20260222T180518/stream-summary.json",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p3-03/20260222T180910",
+  "line_count": 2,
+  "line_ids": [
+    "shl9",
+    "shl10"
+  ],
+  "base_wps": 1.85,
+  "latency_p95_ms": 2.913471273495816,
+  "total_required_instances": 2,
+  "annual_budget_estimate": 9408.0,
+  "currency": "USD"
+}

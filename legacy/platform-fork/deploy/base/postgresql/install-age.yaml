@@ -1,0 +1,79 @@
+# ============================================================================
+# Apache AGE Extension Installer Job
+# ============================================================================
+# The pgvector image doesn't include AGE. This Job installs it.
+# Run AFTER PostgreSQL is ready:
+#   kubectl apply -f install-age.yaml -n dts-data
+# ============================================================================
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: install-age
+  namespace: dts-data
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: install-age
+          image: pgvector/pgvector:0.8.0-pg16
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -e
+
+              echo "=== Installing Apache AGE build dependencies ==="
+              apt-get update && apt-get install -y --no-install-recommends \
+                build-essential \
+                git \
+                postgresql-server-dev-16 \
+                libreadline-dev \
+                zlib1g-dev \
+                flex \
+                bison
+
+              echo "=== Cloning Apache AGE ==="
+              cd /tmp
+              git clone --branch PG16/v1.5.0 --depth 1 https://github.com/apache/age.git
+              cd age
+
+              echo "=== Building Apache AGE ==="
+              make install
+
+              echo "=== Verifying installation ==="
+              ls -la /usr/share/postgresql/16/extension/age*
+              ls -la /usr/lib/postgresql/16/lib/age.so
+
+              echo "=== Configuring PostgreSQL to load AGE ==="
+              export PGPASSWORD="${POSTGRES_PASSWORD}"
+
+              # Wait for PostgreSQL to be ready
+              until pg_isready -h postgresql.dts-data.svc.cluster.local -U "${POSTGRES_USER}"; do
+                echo "Waiting for PostgreSQL..."
+                sleep 2
+              done
+
+              echo "=== Creating AGE extension ==="
+              psql -h postgresql.dts-data.svc.cluster.local \
+                -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" <<EOSQL
+              CREATE EXTENSION IF NOT EXISTS age;
+              LOAD 'age';
+              SET search_path = ag_catalog, "\$user", public;
+              SELECT create_graph('knowledge_graph');
+              SELECT create_graph('device_topology');
+              EOSQL
+
+              echo "=== Apache AGE installation complete ==="
+          envFrom:
+            - secretRef:
+                name: postgresql-credentials
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 2000m
+              memory: 2Gi

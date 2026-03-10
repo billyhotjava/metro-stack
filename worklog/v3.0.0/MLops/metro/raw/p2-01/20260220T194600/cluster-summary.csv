@@ -1,0 +1,3 @@
+cluster_id,event_count,max_score
+tcp:mqtt,1,7.568421364
+tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl,1,3.103101969

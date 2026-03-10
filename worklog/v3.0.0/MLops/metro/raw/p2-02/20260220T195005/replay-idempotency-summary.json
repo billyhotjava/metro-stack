@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-02-20T11:50:06Z",
+  "events_input_count": 2,
+  "duplicate_factor": 2,
+  "initial_attempt_count": 4,
+  "unique_after_initial": 2,
+  "initial_suppressed_duplicates": 2,
+  "replay_input_count": 2,
+  "replay_inserted": 0,
+  "replay_suppressed_duplicates": 2,
+  "unique_after_replay": 2,
+  "idempotency_effective": true,
+  "paths": {
+    "sink_events_jsonl": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-02/20260220T195005/sink-events.jsonl",
+    "replay_events_jsonl": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-02/20260220T195005/replay-events.jsonl",
+    "upsert_log_jsonl": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-02/20260220T195005/sink-upsert-log.jsonl",
+    "sla_metrics_json": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-02/20260220T195005/sla-metrics.json"
+  }
+}

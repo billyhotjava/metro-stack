@@ -1,0 +1,6 @@
+artifacts/*
+!artifacts/.gitkeep
+logs/*
+!logs/.gitkeep
+runs/*
+!runs/.gitkeep

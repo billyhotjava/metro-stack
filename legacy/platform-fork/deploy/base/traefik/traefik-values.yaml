@@ -1,0 +1,98 @@
+# ============================================================================
+# Traefik Helm Values
+# ============================================================================
+# Install: helm install traefik traefik/traefik -n dts-infra -f traefik-values.yaml
+# ============================================================================
+
+# Deployment
+deployment:
+  replicas: 2
+
+# Entrypoints
+ports:
+  web:
+    port: 8000
+    exposedPort: 80
+    protocol: TCP
+    redirectTo:
+      port: websecure
+  websecure:
+    port: 8443
+    exposedPort: 443
+    protocol: TCP
+    tls:
+      enabled: true
+
+# Service
+service:
+  type: LoadBalancer
+  annotations: {}
+
+# Enable dashboard (internal access only)
+ingressRoute:
+  dashboard:
+    enabled: true
+    matchRule: Host(`traefik.dts.local`)
+    entryPoints:
+      - websecure
+
+# Logs
+logs:
+  general:
+    level: INFO
+  access:
+    enabled: true
+    format: json
+    fields:
+      defaultMode: keep
+      headers:
+        defaultMode: drop
+
+# Middleware
+additionalArguments:
+  - "--api.insecure=false"
+  - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
+  - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
+  - "--providers.kubernetescrd"
+  - "--providers.kubernetesingress"
+  - "--serversTransport.insecureSkipVerify=true"
+
+# Resources
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+# Node selector
+nodeSelector:
+  node-role.kubernetes.io/master: "true"
+
+# Tolerations for master nodes
+tolerations:
+  - key: "node-role.kubernetes.io/master"
+    operator: "Exists"
+    effect: "NoSchedule"
+  - key: "node-role.kubernetes.io/control-plane"
+    operator: "Exists"
+    effect: "NoSchedule"
+
+# Pod disruption budget
+podDisruptionBudget:
+  minAvailable: 1
+
+# Affinity - spread across nodes
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - traefik
+          topologyKey: kubernetes.io/hostname

@@ -1,0 +1,20 @@
+
+=== attempt=1 exit=0 ===
+{
+  "timestamp": "2026-02-20T11:40:30Z",
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "model_dir": "worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/stream-rollback",
+  "split": "valid",
+  "window_count": 614,
+  "alert_window_count": 11,
+  "event_count": 2,
+  "threshold": 3.0262163174152383,
+  "threshold_version": "static_quantile_q995_from_training",
+  "emit_interval_ms": 0,
+  "latency_mean_ms": 0.7100664478774464,
+  "latency_p95_ms": 1.0218295996310192,
+  "latency_max_ms": 4.061195999383926,
+  "sla_target_ms": 60000,
+  "sla_p95_pass": true
+}

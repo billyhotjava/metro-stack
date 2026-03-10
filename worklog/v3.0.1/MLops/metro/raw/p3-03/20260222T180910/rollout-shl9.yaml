@@ -1,0 +1,8 @@
+line_id: shl9
+line_name: metro-shl9
+dataset_dir: /data/work/yzcloud/project/2026/TestLLM/Req/data_20250708
+model_stage: prod
+threshold_strategy: static_q0999
+stream_topic: metro.shl9.signal.stream
+event_topic: metro.shl9.anomaly.events
+resource_tier: standard

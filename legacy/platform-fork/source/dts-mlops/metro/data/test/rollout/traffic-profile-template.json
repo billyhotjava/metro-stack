@@ -1,0 +1,23 @@
+{
+  "profile_name": "metro-traffic-template",
+  "currency": "USD",
+  "platform_overhead_month": 500,
+  "lines": [
+    {
+      "line_id": "shl9",
+      "line_name": "metro-shl9",
+      "base_wps": 100,
+      "peak_multiplier": 5,
+      "resource_tier": "standard",
+      "dataset_dir": "/path/to/line/data"
+    },
+    {
+      "line_id": "shl10",
+      "line_name": "metro-shl10",
+      "base_wps": 120,
+      "peak_multiplier": 6,
+      "resource_tier": "standard-plus",
+      "dataset_dir": "/path/to/line/data"
+    }
+  ]
+}

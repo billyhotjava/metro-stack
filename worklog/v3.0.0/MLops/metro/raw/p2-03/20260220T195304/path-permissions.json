@@ -1,0 +1,56 @@
+[
+  {
+    "path": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+    "exists": true,
+    "mode": "drwxrwxr-x",
+    "world_readable": true,
+    "world_writable": false,
+    "owner_uid": 1000,
+    "owner_gid": 1000
+  },
+  {
+    "path": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930/selected-features.txt",
+    "exists": true,
+    "mode": "-rw-rw-r--",
+    "world_readable": true,
+    "world_writable": false,
+    "owner_uid": 1000,
+    "owner_gid": 1000
+  },
+  {
+    "path": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-03/20260220T193616/model-registry.json",
+    "exists": true,
+    "mode": "-rw-rw-r--",
+    "world_readable": true,
+    "world_writable": false,
+    "owner_uid": 1000,
+    "owner_gid": 1000
+  },
+  {
+    "path": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/task-events.jsonl",
+    "exists": true,
+    "mode": "-rw-rw-r--",
+    "world_readable": true,
+    "world_writable": false,
+    "owner_uid": 1000,
+    "owner_gid": 1000
+  },
+  {
+    "path": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-01/20260220T194708/selected-strategy.json",
+    "exists": true,
+    "mode": "-rw-rw-r--",
+    "world_readable": true,
+    "world_writable": false,
+    "owner_uid": 1000,
+    "owner_gid": 1000
+  },
+  {
+    "path": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p2-02/20260220T195005/replay-idempotency-summary.json",
+    "exists": true,
+    "mode": "-rw-rw-r--",
+    "world_readable": true,
+    "world_writable": false,
+    "owner_uid": 1000,
+    "owner_gid": 1000
+  }
+]

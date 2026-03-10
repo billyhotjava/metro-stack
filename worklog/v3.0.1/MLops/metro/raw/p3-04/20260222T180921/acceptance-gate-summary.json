@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-02-22T10:09:21Z",
+  "version": "v3.0.1",
+  "hard_total": 10,
+  "hard_pass": 10,
+  "hard_fail": 0,
+  "soft_total": 6,
+  "soft_pass": 6,
+  "soft_fail": 0,
+  "release_recommendation": "go",
+  "blocking_items": [],
+  "soft_risk_items": [],
+  "key_metrics": {
+    "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+    "model_run_id": "train-20260222T100020Z",
+    "scoring_event_count": 2,
+    "stream_threshold_update_count": 1,
+    "line_count": 2,
+    "annual_budget_estimate": 9408.0
+  }
+}

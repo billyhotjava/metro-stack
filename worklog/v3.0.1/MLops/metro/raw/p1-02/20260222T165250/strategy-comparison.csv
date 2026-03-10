@@ -1,0 +1,4 @@
+strategy_id,threshold_mean,raw_alert_window_count,alert_window_count,alert_ratio,event_count,objective,weak_f1,weak_precision,weak_recall
+static,7.5438814808,4,6,0.009772,1,0.704859,0.705882,1.0,0.545455
+pot,3.936498301,6,6,0.009772,1,0.704859,0.705882,1.0,0.545455
+ewma,0.9508130103,0,0,0.0,0,-0.002,0.0,0.0,0.0

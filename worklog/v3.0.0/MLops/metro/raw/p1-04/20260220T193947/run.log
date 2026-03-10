@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-02-20T11:40:31Z",
+  "requestId": "req-1145694e95",
+  "executionId": "20260220T193947",
+  "status": "success",
+  "failedTask": "",
+  "durationSec": 42.71393004700076,
+  "taskCount": 10,
+  "successCount": 10,
+  "retryCount": 0,
+  "datasetDir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "baseModelDir": "worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402",
+  "registryFile": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/registry/model-registry.json",
+  "taskMetricsCsv": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/task-metrics.csv",
+  "eventLog": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/task-events.jsonl",
+  "dagTopology": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p1-04/20260220T193947/dag-topology.mmd"
+}

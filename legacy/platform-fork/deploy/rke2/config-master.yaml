@@ -1,0 +1,60 @@
+# ============================================================================
+# RKE2 Master Node Configuration
+# ============================================================================
+# Place this file at: /etc/rancher/rke2/config.yaml on each master node
+# ============================================================================
+
+# TLS SANs - add your domain and IPs
+tls-san:
+  - "api.dts.local"
+  - "rancher.dts.local"
+  # Add master node IPs here
+  # - "10.0.0.11"
+  # - "10.0.0.12"
+  # - "10.0.0.13"
+
+# Security profile
+profile: cis-1.6
+
+# CNI plugin
+cni: calico
+
+# Disable default ingress (we use Traefik separately)
+disable:
+  - rke2-ingress-nginx
+
+# etcd configuration
+etcd-expose-metrics: true
+etcd-snapshot-schedule-cron: "0 */6 * * *"
+etcd-snapshot-retention: 10
+
+# Kubelet configuration
+kubelet-arg:
+  - "max-pods=250"
+  - "image-gc-high-threshold=85"
+  - "image-gc-low-threshold=80"
+
+# API server configuration
+kube-apiserver-arg:
+  - "audit-log-maxage=30"
+  - "audit-log-maxbackup=10"
+  - "audit-log-maxsize=100"
+  - "audit-log-path=/var/log/kube-audit/audit.log"
+  - "default-not-ready-toleration-seconds=30"
+  - "default-unreachable-toleration-seconds=30"
+
+# Controller manager
+kube-controller-manager-arg:
+  - "terminated-pod-gc-threshold=100"
+  - "node-monitor-period=5s"
+  - "node-monitor-grace-period=40s"
+
+# Kubeconfig permissions
+write-kubeconfig-mode: "0644"
+
+# For first master only: uncomment below
+# cluster-init: true
+
+# For additional masters: uncomment and set first master address
+# server: https://<first-master-ip>:9345
+# token: <node-token from first master at /var/lib/rancher/rke2/server/node-token>

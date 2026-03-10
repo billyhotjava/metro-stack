@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-02-22T08:47:34Z",
+  "dataset_dir": "worklog/v3.0.1/MLops/metro/raw/p0-02/20260222T162136",
+  "dataset_id": "metro-lstm-ae-v2-09c6675294b412df-9ddb77a249dd388d",
+  "dataset_config_hash": "9ddb77a249dd388d",
+  "model_dir": "worklog/v3.0.1/MLops/metro/raw/p0-03/20260222T162315",
+  "model_run_id": "train-20260222T082333Z",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.1/MLops/metro/raw/p0-04/20260222T164731",
+  "device": "cpu",
+  "split": "valid",
+  "window_count": 614,
+  "alert_window_count": 11,
+  "event_count": 2,
+  "threshold": 3.0262163174152383,
+  "threshold_version": "static_quantile_q995_from_training",
+  "min_event_windows": 2,
+  "max_gap_windows": 1,
+  "severity_medium_ratio": 1.5,
+  "severity_high_ratio": 2.0,
+  "score_mean": 0.2955989162725812,
+  "score_p95": 0.4608232244849213,
+  "score_p99": 3.1007383966445925,
+  "severity_count": {
+    "low": 1,
+    "medium": 0,
+    "high": 1
+  }
+}

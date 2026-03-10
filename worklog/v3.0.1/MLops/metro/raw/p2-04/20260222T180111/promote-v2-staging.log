@@ -1,0 +1,18 @@
+{
+  "version": "metro-lstm-ae-v2-retrain",
+  "artifact_dir": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain",
+  "status": "staging",
+  "created_at": "2026-02-22T10:01:11Z",
+  "updated_at": "2026-02-22T10:01:11Z",
+  "metrics_snapshot": {
+    "metrics_file": "worklog/v3.0.1/MLops/metro/raw/p2-03/20260222T180015/retrain/training-metrics.json",
+    "exists": true,
+    "best_valid_loss": 0.2990091771178603,
+    "threshold": 3.0296532189846053,
+    "feature_count": 145,
+    "train_windows": 2454,
+    "valid_windows": 614,
+    "timestamp": "2026-02-22T10:00:20Z"
+  },
+  "release_note": "v2 retrain candidate"
+}

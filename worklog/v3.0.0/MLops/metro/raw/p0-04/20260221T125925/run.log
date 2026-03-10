@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-21T04:59:30Z",
+  "dataset_dir": "worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930",
+  "model_dir": "worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402",
+  "output_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260221T125925",
+  "device": "cpu",
+  "split": "valid",
+  "window_count": 614,
+  "alert_window_count": 11,
+  "event_count": 2,
+  "threshold": 2.827840869,
+  "threshold_version": "static_quantile_q995_from_training",
+  "min_event_windows": 2,
+  "max_gap_windows": 0,
+  "severity_medium_ratio": 1.5,
+  "severity_high_ratio": 2.0,
+  "score_mean": 0.2955989162725812,
+  "score_p95": 0.4608232244849213,
+  "score_p99": 3.1007383966445925
+}

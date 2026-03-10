@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-02-21T07:29:26Z",
+  "scoring_root": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04",
+  "lookback_runs": 10,
+  "min_runs": 2,
+  "used_run_count": 4,
+  "used_runs": [
+    "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260220T190538",
+    "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260221T125925",
+    "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260221T125948",
+    "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260221T130350"
+  ],
+  "target_alert_ratio": 0.02,
+  "target_events_per_hour": 0.5,
+  "stability_weight": 0.2,
+  "stable_recommended": {
+    "threshold_quantile": 0.99,
+    "threshold": 2.8278408691599988,
+    "min_event_windows": 2,
+    "max_gap_windows": 0,
+    "stable_objective_score": 0.3511128610351528,
+    "mean_objective_score": 0.3511128610351528,
+    "std_objective_score": 0.0
+  },
+  "latest_run": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260221T130350",
+  "apply_command": "THRESHOLD=2.827840869 MIN_EVENT_WINDOWS=2 MAX_GAP_WINDOWS=0 bash source/mlops/metro/scripts/run-p0-04-offline-score-alerts.sh \"worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930\" \"worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402\""
+}
+Saved p3-06 artifacts in: /opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p3-06/20260221T152925

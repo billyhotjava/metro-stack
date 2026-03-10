@@ -1,0 +1,588 @@
+{
+  "selected_feature_count": 145,
+  "mapped_feature_count": 145,
+  "missing_feature_count": 0,
+  "missing_features": [],
+  "feature_map": [
+    {
+      "spark_col": "f_0000",
+      "source_col": "all"
+    },
+    {
+      "spark_col": "f_0001",
+      "source_col": "ans"
+    },
+    {
+      "spark_col": "f_0002",
+      "source_col": "arp"
+    },
+    {
+      "spark_col": "f_0003",
+      "source_col": "data"
+    },
+    {
+      "spark_col": "f_0004",
+      "source_col": "esp"
+    },
+    {
+      "spark_col": "f_0005",
+      "source_col": "icmp:data"
+    },
+    {
+      "spark_col": "f_0006",
+      "source_col": "icmp:data:vssmonitoring"
+    },
+    {
+      "spark_col": "f_0007",
+      "source_col": "icmp:ip:esp"
+    },
+    {
+      "spark_col": "f_0008",
+      "source_col": "icmp:ip:icmp"
+    },
+    {
+      "spark_col": "f_0009",
+      "source_col": "icmp:ip:icmp:data"
+    },
+    {
+      "spark_col": "f_0010",
+      "source_col": "icmp:ip:tcp"
+    },
+    {
+      "spark_col": "f_0011",
+      "source_col": "icmp:ip:udp:isakmp"
+    },
+    {
+      "spark_col": "f_0012",
+      "source_col": "icmp:ip:udp:ntp"
+    },
+    {
+      "spark_col": "f_0013",
+      "source_col": "icmp:ip:udp:snmp"
+    },
+    {
+      "spark_col": "f_0014",
+      "source_col": "igmp:igmp"
+    },
+    {
+      "spark_col": "f_0015",
+      "source_col": "ipv6:icmpv6"
+    },
+    {
+      "spark_col": "f_0016",
+      "source_col": "ipv6:ipv6.hopopts:icmpv6"
+    },
+    {
+      "spark_col": "f_0017",
+      "source_col": "ipv6:udp:dhcpv6"
+    },
+    {
+      "spark_col": "f_0018",
+      "source_col": "ipv6:udp:llmnr"
+    },
+    {
+      "spark_col": "f_0019",
+      "source_col": "ipx"
+    },
+    {
+      "spark_col": "f_0020",
+      "source_col": "ipx:data"
+    },
+    {
+      "spark_col": "f_0021",
+      "source_col": "llc:data"
+    },
+    {
+      "spark_col": "f_0022",
+      "source_col": "llc:stp"
+    },
+    {
+      "spark_col": "f_0023",
+      "source_col": "lldp"
+    },
+    {
+      "spark_col": "f_0024",
+      "source_col": "tcp"
+    },
+    {
+      "spark_col": "f_0025",
+      "source_col": "tcp:104apci"
+    },
+    {
+      "spark_col": "f_0026",
+      "source_col": "tcp:104apci:104apci"
+    },
+    {
+      "spark_col": "f_0027",
+      "source_col": "tcp:104apci:104asdu"
+    },
+    {
+      "spark_col": "f_0028",
+      "source_col": "tcp:104apci:104asdu:104apci"
+    },
+    {
+      "spark_col": "f_0029",
+      "source_col": "tcp:104apci:104asdu:104apci:104asdu:104asdu"
+    },
+    {
+      "spark_col": "f_0030",
+      "source_col": "tcp:104apci:104asdu:104asdu:104asdu:104asdu:104asdu"
+    },
+    {
+      "spark_col": "f_0031",
+      "source_col": "tcp:asap"
+    },
+    {
+      "spark_col": "f_0032",
+      "source_col": "tcp:atmtcp"
+    },
+    {
+      "spark_col": "f_0033",
+      "source_col": "tcp:atmtcp:data"
+    },
+    {
+      "spark_col": "f_0034",
+      "source_col": "tcp:ax4000"
+    },
+    {
+      "spark_col": "f_0035",
+      "source_col": "tcp:bundle"
+    },
+    {
+      "spark_col": "f_0036",
+      "source_col": "tcp:bundle:data"
+    },
+    {
+      "spark_col": "f_0037",
+      "source_col": "tcp:cast"
+    },
+    {
+      "spark_col": "f_0038",
+      "source_col": "tcp:cflow"
+    },
+    {
+      "spark_col": "f_0039",
+      "source_col": "tcp:cops"
+    },
+    {
+      "spark_col": "f_0040",
+      "source_col": "tcp:cvspserver"
+    },
+    {
+      "spark_col": "f_0041",
+      "source_col": "tcp:data"
+    },
+    {
+      "spark_col": "f_0042",
+      "source_col": "tcp:diameter:data"
+    },
+    {
+      "spark_col": "f_0043",
+      "source_col": "tcp:distcc"
+    },
+    {
+      "spark_col": "f_0044",
+      "source_col": "tcp:distcc:data"
+    },
+    {
+      "spark_col": "f_0045",
+      "source_col": "tcp:epmd"
+    },
+    {
+      "spark_col": "f_0046",
+      "source_col": "tcp:ftp"
+    },
+    {
+      "spark_col": "f_0047",
+      "source_col": "tcp:ftp-data:data-text-lines"
+    },
+    {
+      "spark_col": "f_0048",
+      "source_col": "tcp:gdsdb"
+    },
+    {
+      "spark_col": "f_0049",
+      "source_col": "tcp:gearman"
+    },
+    {
+      "spark_col": "f_0050",
+      "source_col": "tcp:gsm_ipa"
+    },
+    {
+      "spark_col": "f_0051",
+      "source_col": "tcp:gsm_ipa:gsm_abis_rsl"
+    },
+    {
+      "spark_col": "f_0052",
+      "source_col": "tcp:gsm_ipa:gsm_abis_rsl:gsm_a.dtap"
+    },
+    {
+      "spark_col": "f_0053",
+      "source_col": "tcp:gtp"
+    },
+    {
+      "spark_col": "f_0054",
+      "source_col": "tcp:gtp:gtpv2"
+    },
+    {
+      "spark_col": "f_0055",
+      "source_col": "tcp:gtpprime"
+    },
+    {
+      "spark_col": "f_0056",
+      "source_col": "tcp:h248"
+    },
+    {
+      "spark_col": "f_0057",
+      "source_col": "tcp:h501"
+    },
+    {
+      "spark_col": "f_0058",
+      "source_col": "tcp:http"
+    },
+    {
+      "spark_col": "f_0059",
+      "source_col": "tcp:http:data"
+    },
+    {
+      "spark_col": "f_0060",
+      "source_col": "tcp:kdsp"
+    },
+    {
+      "spark_col": "f_0061",
+      "source_col": "tcp:knet"
+    },
+    {
+      "spark_col": "f_0062",
+      "source_col": "tcp:knet:knet"
+    },
+    {
+      "spark_col": "f_0063",
+      "source_col": "tcp:ldap"
+    },
+    {
+      "spark_col": "f_0064",
+      "source_col": "tcp:megaco"
+    },
+    {
+      "spark_col": "f_0065",
+      "source_col": "tcp:megaco:data"
+    },
+    {
+      "spark_col": "f_0066",
+      "source_col": "tcp:mih"
+    },
+    {
+      "spark_col": "f_0067",
+      "source_col": "tcp:mikey"
+    },
+    {
+      "spark_col": "f_0068",
+      "source_col": "tcp:mqtt"
+    },
+    {
+      "spark_col": "f_0069",
+      "source_col": "tcp:mqtt:mqtt"
+    },
+    {
+      "spark_col": "f_0070",
+      "source_col": "tcp:mysql"
+    },
+    {
+      "spark_col": "f_0071",
+      "source_col": "tcp:mysql:mysql"
+    },
+    {
+      "spark_col": "f_0072",
+      "source_col": "tcp:nbss"
+    },
+    {
+      "spark_col": "f_0073",
+      "source_col": "tcp:nbss:smb2"
+    },
+    {
+      "spark_col": "f_0074",
+      "source_col": "tcp:ndps"
+    },
+    {
+      "spark_col": "f_0075",
+      "source_col": "tcp:opa.fe"
+    },
+    {
+      "spark_col": "f_0076",
+      "source_col": "tcp:opa.fe:opa.mad"
+    },
+    {
+      "spark_col": "f_0077",
+      "source_col": "tcp:pcep"
+    },
+    {
+      "spark_col": "f_0078",
+      "source_col": "tcp:r3"
+    },
+    {
+      "spark_col": "f_0079",
+      "source_col": "tcp:r3:r3"
+    },
+    {
+      "spark_col": "f_0080",
+      "source_col": "tcp:rsip"
+    },
+    {
+      "spark_col": "f_0081",
+      "source_col": "tcp:rtmpt"
+    },
+    {
+      "spark_col": "f_0082",
+      "source_col": "tcp:sabp"
+    },
+    {
+      "spark_col": "f_0083",
+      "source_col": "tcp:sabp:sabp"
+    },
+    {
+      "spark_col": "f_0084",
+      "source_col": "tcp:slsk"
+    },
+    {
+      "spark_col": "f_0085",
+      "source_col": "tcp:ssl"
+    },
+    {
+      "spark_col": "f_0086",
+      "source_col": "tcp:ssl:ssl"
+    },
+    {
+      "spark_col": "f_0087",
+      "source_col": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce"
+    },
+    {
+      "spark_col": "f_0088",
+      "source_col": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl"
+    },
+    {
+      "spark_col": "f_0089",
+      "source_col": "tcp:ssl:x509sat:x509sat:x509sat:x509ce:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509ce:x509ce:ssl:x509sat"
+    },
+    {
+      "spark_col": "f_0090",
+      "source_col": "tcp:ssl:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509sat:x509ce:x509ce:x509ce:x509ce:ssl"
+    },
+    {
+      "spark_col": "f_0091",
+      "source_col": "tcp:stun"
+    },
+    {
+      "spark_col": "f_0092",
+      "source_col": "tcp:stun:rtcp"
+    },
+    {
+      "spark_col": "f_0093",
+      "source_col": "tcp:tds"
+    },
+    {
+      "spark_col": "f_0094",
+      "source_col": "tcp:tds:data"
+    },
+    {
+      "spark_col": "f_0095",
+      "source_col": "tcp:tds:data:tds"
+    },
+    {
+      "spark_col": "f_0096",
+      "source_col": "tcp:tds:data:tds:data:data:data"
+    },
+    {
+      "spark_col": "f_0097",
+      "source_col": "tcp:telnet"
+    },
+    {
+      "spark_col": "f_0098",
+      "source_col": "tcp:tfp"
+    },
+    {
+      "spark_col": "f_0099",
+      "source_col": "tcp:wow"
+    },
+    {
+      "spark_col": "f_0100",
+      "source_col": "tcp:xmcp"
+    },
+    {
+      "spark_col": "f_0101",
+      "source_col": "tcp:xot"
+    },
+    {
+      "spark_col": "f_0102",
+      "source_col": "tcp:xot:x25"
+    },
+    {
+      "spark_col": "f_0103",
+      "source_col": "tcp:xot:x25:data:data"
+    },
+    {
+      "spark_col": "f_0104",
+      "source_col": "tcp:zebra"
+    },
+    {
+      "spark_col": "f_0105",
+      "source_col": "udp:a21"
+    },
+    {
+      "spark_col": "f_0106",
+      "source_col": "udp:ath"
+    },
+    {
+      "spark_col": "f_0107",
+      "source_col": "udp:bootp"
+    },
+    {
+      "spark_col": "f_0108",
+      "source_col": "udp:collectd"
+    },
+    {
+      "spark_col": "f_0109",
+      "source_col": "udp:cpha"
+    },
+    {
+      "spark_col": "f_0110",
+      "source_col": "udp:data"
+    },
+    {
+      "spark_col": "f_0111",
+      "source_col": "udp:db-lsp-disc"
+    },
+    {
+      "spark_col": "f_0112",
+      "source_col": "udp:ecatf:data"
+    },
+    {
+      "spark_col": "f_0113",
+      "source_col": "udp:egd:data"
+    },
+    {
+      "spark_col": "f_0114",
+      "source_col": "udp:elasticsearch"
+    },
+    {
+      "spark_col": "f_0115",
+      "source_col": "udp:eth:ethertype:data"
+    },
+    {
+      "spark_col": "f_0116",
+      "source_col": "udp:gprs-ns"
+    },
+    {
+      "spark_col": "f_0117",
+      "source_col": "udp:hcrt"
+    },
+    {
+      "spark_col": "f_0118",
+      "source_col": "udp:isakmp"
+    },
+    {
+      "spark_col": "f_0119",
+      "source_col": "udp:isakmp:x509sat"
+    },
+    {
+      "spark_col": "f_0120",
+      "source_col": "udp:kdp"
+    },
+    {
+      "spark_col": "f_0121",
+      "source_col": "udp:kink"
+    },
+    {
+      "spark_col": "f_0122",
+      "source_col": "udp:llc:data"
+    },
+    {
+      "spark_col": "f_0123",
+      "source_col": "udp:llmnr"
+    },
+    {
+      "spark_col": "f_0124",
+      "source_col": "udp:lwapp:data"
+    },
+    {
+      "spark_col": "f_0125",
+      "source_col": "udp:manolito"
+    },
+    {
+      "spark_col": "f_0126",
+      "source_col": "udp:memcache"
+    },
+    {
+      "spark_col": "f_0127",
+      "source_col": "udp:mint"
+    },
+    {
+      "spark_col": "f_0128",
+      "source_col": "udp:nbdgm:smb:browser"
+    },
+    {
+      "spark_col": "f_0129",
+      "source_col": "udp:nbns"
+    },
+    {
+      "spark_col": "f_0130",
+      "source_col": "udp:ntp"
+    },
+    {
+      "spark_col": "f_0131",
+      "source_col": "udp:nxp_802154_sniffer:wpan"
+    },
+    {
+      "spark_col": "f_0132",
+      "source_col": "udp:pn_rt:pn_io"
+    },
+    {
+      "spark_col": "f_0133",
+      "source_col": "udp:quake2:data"
+    },
+    {
+      "spark_col": "f_0134",
+      "source_col": "udp:quake3:data"
+    },
+    {
+      "spark_col": "f_0135",
+      "source_col": "udp:quake:data"
+    },
+    {
+      "spark_col": "f_0136",
+      "source_col": "udp:quakeworld:data"
+    },
+    {
+      "spark_col": "f_0137",
+      "source_col": "udp:scop:data"
+    },
+    {
+      "spark_col": "f_0138",
+      "source_col": "udp:snmp"
+    },
+    {
+      "spark_col": "f_0139",
+      "source_col": "udp:syslog"
+    },
+    {
+      "spark_col": "f_0140",
+      "source_col": "udp:tzsp"
+    },
+    {
+      "spark_col": "f_0141",
+      "source_col": "udp:uaudp"
+    },
+    {
+      "spark_col": "f_0142",
+      "source_col": "udp:vuze-dht"
+    },
+    {
+      "spark_col": "f_0143",
+      "source_col": "udp:wisun.eapol_relay:eapol:data"
+    },
+    {
+      "spark_col": "f_0144",
+      "source_col": "vrrp"
+    }
+  ]
+}

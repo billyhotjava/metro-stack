@@ -1,0 +1,1 @@
+{"event_id": 1, "start_window_id": 3008, "end_window_id": 3013, "severity": "low", "root_cause_group": "tcp", "top_features": "tcp:mqtt,llc:data,udp:ntp,udp:bootp,tcp:tds", "top_feature_contributions": "tcp:mqtt:1.6259,llc:data:1.0016,udp:ntp:0.9543,udp:bootp:0.9288,tcp:tds:0.8727", "start_time": "2025-07-08T16:48:24", "end_time": "2025-07-08T16:52:03"}

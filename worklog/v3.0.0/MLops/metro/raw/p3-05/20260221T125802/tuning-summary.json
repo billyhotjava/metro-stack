@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-02-21T04:58:03Z",
+  "scoring_dir": "/opt/prod/dts-aistack/worklog/v3.0.0/MLops/metro/raw/p0-04/20260220T190538",
+  "candidate_count": 45,
+  "quantiles": [
+    0.99,
+    0.995,
+    0.997,
+    0.999,
+    0.9995
+  ],
+  "min_event_windows_list": [
+    2,
+    3,
+    4
+  ],
+  "max_gap_windows_list": [
+    0,
+    1,
+    2
+  ],
+  "target_alert_ratio": 0.02,
+  "target_events_per_hour": 0.5,
+  "best": {
+    "threshold_quantile": 0.99,
+    "threshold": 2.8278408691599988,
+    "min_event_windows": 2,
+    "max_gap_windows": 0,
+    "window_count": 614,
+    "alert_window_count": 11,
+    "alert_ratio": 0.017915309446254073,
+    "event_count": 2,
+    "events_per_hour": 0.5872756933115824,
+    "median_event_windows": 5.5,
+    "max_event_windows": 6,
+    "alert_ratio_cv": 1.233150906022776,
+    "objective_score": 0.3511128610351528
+  },
+  "apply_command": "THRESHOLD=2.827840869 MIN_EVENT_WINDOWS=2 MAX_GAP_WINDOWS=0 bash source/mlops/metro/scripts/run-p0-04-offline-score-alerts.sh \"worklog/v3.0.0/MLops/metro/raw/p0-02/20260220T161930\" \"worklog/v3.0.0/MLops/metro/raw/p0-03/20260220T185402\""
+}

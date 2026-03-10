@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.22.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250928-01_admin_orgs_change_requests.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250930-01_user_approvals_and_snapshots.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251005-01_portal_menu_seed.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251020-01_portal_menu_security_level.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251021-01_audit_resource_dictionary.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251220-01_audit_operation_mapping.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251021-02_audit_operation_mapping_enhance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251108-01_portal_menu_deleted_fix.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251112-01_portal_menu_deleted_repair.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251112-02_portal_menu_metadata_text.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115-01_change_request_enhancements.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251120-01_data_level_options.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251120-03_data_level_options_confidential.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251002-01_portal_menu_visibility.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251012-01_portal_menu_bind_all_roles.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251002-02_admin_custom_role_cleanup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251210-01_portal_menu_visibility_role_user_cleanup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251201-01_org_keycloak_mapping.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251220-02_audit_operation_mapping_seed.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-01_audit_operation_mapping_governance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-02_refactor_hardcoded_audit_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-03_refactor_admin_roles_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-04_refactor_login_audit_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-05_add_platform_audit_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251103-01_audit_operation_mapping_source_system_fix.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251104-01_update_modeling_standard_download_operation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251220-04_audit_operation_mapping_patch.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251220-05_audit_operation_mapping_patch2.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251230-01_drop_user_data_levels.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251230-02_remove_portal_viewer_roles.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251230-03_refine_catalog_explore_audit_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251230-06_admin_keycloak_user_mdm_enabled.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260105-01_audit_operation_mapping_platform_catalog.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260105-02_portal_menu_workbench_first.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260105-03_remove_visualization_workbench_menu.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-01_audit_operation_mapping_restore.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-02_organization_node_restore.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251015-03_remove_visualization_foundation_menus.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251224-01_portal_menu_reports.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251224-02_portal_menu_visualization_reports_seed.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251229-01_remove_portal_ops_security_menus.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251230-04_remove_portal_role_admin.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251230-05_portal_menu_visualization_analytics_seed.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251016-02_infra_data_source.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251016-03_infra_data_source_audit_columns.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20251016-04_infra_data_source_secrets.xml" relativeToChangelogFile="false"/>
+	    <include file="config/liquibase/changelog/20260321-01_infra_data_source_default.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260323-01_default_data_lake_fallback.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-06_add_infra_audit_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-07_add_audit_log_detail_rule.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-08_delete_all_secure_views.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251015-09_clean_secure_view_row_filters.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251017-01_remove_security_view_audit.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251017-04_audit_operation_mapping_source_system.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251017-02_extend_audit_operation_mapping.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251018-06_audit_operation_mapping_backfill.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251018-07_add_dataset_grant_audit_rule.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251024_01_admin_sessions_table.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260112-01_audit_dataset_preview_template.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260113-01_remove_portal_data_dev_roles.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260115-01_audit_resource_dictionary_user_api_alias.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260115-02_remove_portal_subject_domains_menu.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260115-03_remove_catalog_subject_domains_menu.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260127-01_portal_menu_disable_audit.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260117-02_portal_menu_workbench_home.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260117-03_portal_menu_workbench_home_order.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260222-02_remove_infra_datasource_audit_rules.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260117-04_remove_deprecated_portal_roles.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260127-02_audit_operation_mapping_change_request_types.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260305-01_audit_operation_mapping_source_system_backfill.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260305-02_organization_root_flag.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310-01_audit_operation_group_slug_fix.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260319-01_audit_entry_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260320-01_remove_portal_visualization_menu.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260320-02_remove_portal_visualization_menu_hard_delete.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261030-01_roles_local_storage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251116-01_personnel_master_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251117-01_org_mdm_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260116-01_workflow_config_tables.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260127-03_ops_config_enhancements.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260127-04_ops_config_cleanup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260129-01_ops_config_restore.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260127-06_force_all_editable.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260210-01_employee_menu_scope_cleanup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260212-01_admin_user_search_perf.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>
